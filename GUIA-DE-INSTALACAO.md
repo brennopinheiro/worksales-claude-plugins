@@ -21,8 +21,8 @@ O assistente de migração da WorkSales existe para o Claude Code e para o Codex
 
 1. Crie a pasta `migracao_worksales` dentro de Documentos.
 2. Abra o **Claude Desktop** ([baixar](https://claude.ai/download)), aba **Code**, e escolha essa pasta.
-3. Escreva `/plugin marketplace add brennopinheiro/worksales-claude-plugins` e aperte Enter.
-4. Escreva `/plugin install worksales-migracao@worksales` e aperte Enter.
+3. No menu **Plugins**, clique em **Adicionar › Adicionar marketplace**, digite `brennopinheiro/worksales-claude-plugins` e instale o **worksales-migracao**. Na janela do conector `origem`, cole a chave do seu CRM em **Chave de API** (fora do Front, cabeçalho extra `x-origem-crm` com o nome do sistema).
+4. No terminal (Claude Code): `/plugin marketplace add brennopinheiro/worksales-claude-plugins` e depois `/plugin install worksales-migracao@worksales`.
 5. Escreva `/mcp`, escolha **worksales** e entre com o seu login da WorkSales.
 6. Escreva **testar conexões**.
 

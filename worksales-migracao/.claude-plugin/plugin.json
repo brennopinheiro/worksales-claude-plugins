@@ -1,6 +1,6 @@
 {
   "name": "worksales-migracao",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Guia o cliente, passo a passo e em linguagem simples, na migração do CRM antigo para a WorkSales: setup e teste de conexões, desenho da operação, raio-x e limpeza dos dados, carga assistida com prévia e aprovação, canais, formulários, automações, agentes de IA e virada com segurança.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
@@ -16,47 +16,23 @@
   "homepage": "https://github.com/brennopinheiro/worksales-claude-plugins",
   "repository": "https://github.com/brennopinheiro/worksales-claude-plugins",
   "userConfig": {
-    "front_api_token": {
+    "crm_api_key": {
       "type": "string",
-      "title": "Chave do Front (opcional)",
-      "description": "Só se você vem do Front. No Front: Ajustes > Integrações > Integração via API > Novo. Começa com pn_. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
+      "title": "Chave do seu CRM",
+      "description": "A chave de API do sistema de onde você vem (Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive), de preferência de um administrador. Onde gerar: Front: Ajustes > Integrações > Integração via API > Novo (começa com pn_). Kommo: Configurações > Marketplace de integrações > Criar integração > Privada > Chaves e escopos > token de longa duração. Clint: Conta > API > Copiar. Datacrazy: Configurações > Chaves de API > Criar nova chave. RD Station CRM: seu perfil > Token da instância. Pipedrive: Preferências pessoais > API. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
       "sensitive": true
     },
-    "kommo_api_token": {
+    "crm_sistema": {
       "type": "string",
-      "title": "Chave do Kommo (opcional)",
-      "description": "Só se você vem do Kommo. Administrador: Configurações > Marketplace de integrações > Criar integração > Privada > Chaves e escopos > Gerar token de longa duração. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
-      "sensitive": true
+      "title": "Qual é o seu CRM",
+      "description": "Escreva o nome do sistema: Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive. No Front pode deixar vazio: a chave já diz que é Front.",
+      "sensitive": false
     },
     "kommo_subdominio": {
       "type": "string",
-      "title": "Endereço do Kommo (opcional)",
-      "description": "Só para Kommo: o começo do endereço da sua conta. Ex.: se você entra em minhaempresa.kommo.com, escreva minhaempresa.",
+      "title": "Endereço do Kommo (só Kommo)",
+      "description": "Só para Kommo: a parte antes de .kommo.com. Ex.: se você entra em minhaempresa.kommo.com, escreva minhaempresa.",
       "sensitive": false
-    },
-    "clint_api_token": {
-      "type": "string",
-      "title": "Chave da Clint (opcional)",
-      "description": "Só se você vem da Clint (plano Elite). Administrador: Conta (canto superior direito) > API > Copiar. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
-      "sensitive": true
-    },
-    "datacrazy_api_token": {
-      "type": "string",
-      "title": "Chave do Datacrazy (opcional)",
-      "description": "Só se você vem do Datacrazy. Configurações > Chaves de API > Criar nova chave, com data de expiração. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
-      "sensitive": true
-    },
-    "rdstation_api_token": {
-      "type": "string",
-      "title": "Chave do RD Station CRM (opcional)",
-      "description": "Só se você vem do RD Station CRM. No CRM: seu perfil > Token da instância > copiar. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
-      "sensitive": true
-    },
-    "pipedrive_api_token": {
-      "type": "string",
-      "title": "Chave do Pipedrive (opcional)",
-      "description": "Só se você vem do Pipedrive e não usa o conector oficial. Preferências pessoais > API > copiar o token (de preferência de um administrador). Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
-      "sensitive": true
     },
     "meta_api_token": {
       "type": "string",

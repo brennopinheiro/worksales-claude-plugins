@@ -49,19 +49,14 @@ A migração roda no **Claude Code**, no aplicativo Claude Desktop (aba **Code**
 
 ## Passo 2 · Instalar o assistente
 
-Na caixa de mensagem, escreva estas duas linhas, uma de cada vez, apertando Enter depois de cada uma:
+1. No app Claude (ou em claude.ai), abra **Plugins** no menu da esquerda.
+2. Clique em **Adicionar** e escolha **Adicionar marketplace**. Não escolha "Conector personalizado": esse é para outra coisa.
+3. Digite `brennopinheiro/worksales-claude-plugins` e confirme.
+4. Procure **worksales-migracao** na lista e clique em **Instalar**.
 
-```
-/plugin marketplace add brennopinheiro/worksales-claude-plugins
-```
+Pronto quando o plugin aparecer como instalado.
 
-```
-/plugin install worksales-migracao@worksales
-```
-
-Pronto quando aparecer que o plugin foi instalado.
-
-> No Cowork: **Plugins > Adicionar > Adicionar marketplace**, digite `brennopinheiro/worksales-claude-plugins` e instale o **worksales-migracao**.
+> Usa o Claude Code no terminal? Mande, uma de cada vez: `/plugin marketplace add brennopinheiro/worksales-claude-plugins` e depois `/plugin install worksales-migracao@worksales`.
 
 ## Passo 3 · Conectar a WorkSales
 
@@ -81,11 +76,11 @@ Veja na tabela da seção **"Como conectar o seu sistema antigo"**, mais abaixo,
 **Vem do Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive?** O conector já vem no assistente. Só falta a sua chave:
 
 1. Gere a chave no seu sistema, com um usuário administrador (o caminho de cada um está na tabela mais abaixo).
-2. No Claude, escreva `/plugin configure worksales-migracao@worksales` e aperte Enter.
-3. Cole a chave no campo do **seu** sistema e salve. No Kommo, preencha também o subdomínio: só a parte antes de `.kommo.com` (em `minhaempresa.kommo.com`, é `minhaempresa`). Depois de salvar, o campo aparece vazio: é normal, a chave ficou guardada.
-4. Abra uma **conversa nova** (aba **Code** › **Nova sessão** › pasta `migracao_worksales`). A chave só vale em conversa aberta depois de salvar.
+2. Ao instalar pelo menu **Plugins**, o Claude abre a janela **Adicionar conector personalizado** para o conector `origem`. Em **Chave de API**, cole a chave e clique em **Adicionar**. Se o seu sistema não for o Front, clique em **Adicionar cabeçalho extra**, escreva `x-origem-crm` no nome e o nome do sistema no valor (ex.: `Kommo`). No Kommo, mais um cabeçalho extra: `x-kommo-subdominio`, com só a parte antes de `.kommo.com` (em `minhaempresa.kommo.com`, é `minhaempresa`).
+3. Instalou pelo terminal? Escreva `/plugin configure worksales-migracao@worksales`, cole a chave em **Chave do seu CRM**, escreva o nome do sistema em **Qual é o seu CRM** (no Front pode deixar vazio) e salve. Depois de salvar, o campo aparece vazio: é normal, a chave ficou guardada.
+4. Abra uma **conversa nova** na pasta `migracao_worksales`. A chave só vale em conversa aberta depois de salvar.
 
-> **Nunca cole a chave na conversa.** Só no campo do passo 3.
+> **Nunca cole a chave na conversa.** Só na janela ou no campo dos passos 2 e 3.
 
 **Seu sistema não tem conexão** (Ploomes, Agendor, planilha...)? Pule este passo: na primeira conversa você passa a estrutura do sistema (funis, etapas, campos, etiquetas, quem usa e motivos de perda), uma pergunta por vez.
 

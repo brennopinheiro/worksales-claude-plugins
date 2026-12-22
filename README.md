@@ -18,7 +18,7 @@ Passo a passo para leigos: [Manual do cliente](worksales-migracao/MANUAL-DO-CLIE
 /plugin install worksales-migracao@worksales
 ```
 
-Depois: `/mcp` para entrar na WorkSales e, se vier de Front, Kommo, Clint, Datacrazy ou RD Station CRM, `/plugin configure worksales-migracao@worksales` para colar a chave.
+No app Claude ou em claude.ai: **Plugins › Adicionar › Adicionar marketplace** com `brennopinheiro/worksales-claude-plugins`. Depois: `/mcp` para entrar na WorkSales e, se vier de Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive, `/plugin configure worksales-migracao@worksales` para colar a chave em **Chave do seu CRM**.
 
 **Cowork** (no Claude Desktop, com a pasta `migracao_worksales` liberada): Plugins > Adicionar > Adicionar marketplace > `brennopinheiro/worksales-claude-plugins`, instale o **worksales-migracao** e conecte a WorkSales na seção Conectores do plugin.
 
