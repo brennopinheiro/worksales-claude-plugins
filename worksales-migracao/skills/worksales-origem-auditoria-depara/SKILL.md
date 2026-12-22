@@ -33,6 +33,8 @@ description: 'Faz o raio-x dos dados do CRM antigo (exports ou conexão de leitu
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap02-onde-isso-mora.md`, `references/cap12-anti-padroes.md`, `references/cap15-migracao.md`, `references/cap09-plano-de-tags.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
 
@@ -40,19 +42,19 @@ As regras completas, exemplos e exceções estão na skill `worksales-playbook-c
 Auditar os exports do CRM de origem, quantificar sujeira e duplicatas, barrar mapeamentos 1 para 1 que transportam bagunça e produzir a matriz de/para transformacional assinada pelo negócio. Use na Fase 3, somente após o gate `planta_aprovada`.
 
 ## Pré-requisitos e entradas
-- Gate `planta_aprovada` fechado e pasta `clientes/<cliente>/01-planta-casa-nova/` completa.
-- Exports datados e intocados do CRM de origem em `02-origem/` (contatos, cards/negócios, pipelines, etapas, campos, tags, usuários, automações, histórico).
+- Gate `planta_aprovada` fechado e pasta `3_documentos/planta_casa_nova/` completa.
+- Exports datados e intocados do CRM de origem em `1_sistema_antigo/leitura/` (contatos, cards/negócios, pipelines, etapas, campos, tags, usuários, automações, histórico).
 - Entrevistas curtas com quem opera o CRM antigo para validar o significado real de colunas e tags.
 
 ## Passo a passo executável
-1. **Ler origem:** se a origem for outra conta WorkSales, usar somente leitura (`crm_data_export`, `crm_pipeline_read`, `crm_opportunity_list`, `crm_contact_search`, `crm_record_history_read`, `crm_note_list`, `worksales_painel_consultar` com `field_catalog_context`, `contact_tag_usage`, `list_automations`). Se a origem for Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive e `origem_conexao` mostrar o sistema conectado, ler direto com as ferramentas `origem_*` (lista em `worksales-migracao-setup/references/origem-por-chave.md`) e salvar o lido em `02-origem/` como CSV datado. Para outro CRM externo, analisar os exports em `02-origem/`.
-2. **Gerar `02-origem/inventario-origem.csv`:** listar todo objeto antigo com tipo, volume de registros, percentual de preenchimento, valores distintos e diagnóstico de sujeira (duplicatas, telefones sem DDI/9º dígito, campos vazios, colunas-lixo, contatos sem dono).
+1. **Ler origem:** se a origem for outra conta WorkSales, usar somente leitura (`crm_data_export`, `crm_pipeline_read`, `crm_opportunity_list`, `crm_contact_search`, `crm_record_history_read`, `crm_note_list`, `worksales_painel_consultar` com `field_catalog_context`, `contact_tag_usage`, `list_automations`). Se a origem for Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive e `origem_conexao` mostrar o sistema conectado, ler direto com as ferramentas `origem_*` (lista em `worksales-migracao-setup/references/origem-por-chave.md`) e salvar o lido em `1_sistema_antigo/leitura/` como CSV datado. Para outro CRM externo, analisar os exports em `1_sistema_antigo/leitura/`.
+2. **Preencher a aba `inventario_origem` da `controle_migracao.xlsx`:** listar todo objeto antigo com tipo, volume de registros, percentual de preenchimento, valores distintos e diagnóstico de sujeira (duplicatas, telefones sem DDI/9º dígito, campos vazios, colunas-lixo, contatos sem dono).
 3. **Passar cada objeto no teste rápido e no detector de anti-padrões** (ver `references/regras-anti-padroes-depara.md`):
    - Colunas "No-show", "Reagendou", "Follow-up", "Aguardando" -> viram evento, campo de contagem ou tarefa.
    - Colunas "MQL", "SQL", "Cliente" -> viram mapeamento `journey_stage` (3 camadas), nunca coluna com nome de lifecycle.
    - Pipeline por campanha/lançamento ou vendedor -> vira campo `campanha_ativa` + tag `campaign_prd_<sigla>*` ou dono do Card (ou Modelo Híbrido de Lançamento).
    - Tags transitórias/com expiração, perfil, origem ou opt-out -> viram campos de lista fechada, origem nativa ou `crm_contact_privacy`.
-4. **Montar `03-depara.csv` linha a linha:** para cada objeto antigo, registrar decisão (`migrar como está`, `transformar`, `arquivar`, `descartar`), objeto novo (Contato, Card, etapa, campo, tag cumulativa, tarefa, privacidade), regra de transformação, exemplo real, dono, `status_existencia` (`existe`, `existe_diferente`, `proposto`) e `substituto_hoje`.
+4. **Montar a aba `de_para` da `controle_migracao.xlsx` linha a linha:** para cada objeto antigo, registrar decisão (`migrar como está`, `transformar`, `arquivar`, `descartar`), objeto novo (Contato, Card, etapa, campo, tag cumulativa, tarefa, privacidade), regra de transformação, exemplo real, dono, `status_existencia` (`existe`, `existe_diferente`, `proposto`) e `substituto_hoje`.
 5. **Tratar destinos que ainda não existem no produto:** marcar diário de eventos, `oportunidade` no `journey_stage` e escrita em campo personalizado no Flow Builder como `proposto`/`existe_diferente`, indicando o contorno de hoje.
 6. **Submeter para assinatura do negócio** (gate `depara_assinado`).
 
@@ -64,8 +66,8 @@ Auditar os exports do CRM de origem, quantificar sujeira e duplicatas, barrar ma
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- `02-origem/inventario-origem.csv` com números reais de volume, preenchimento e sujeira.
-- `03-depara.csv` com 100% dos objetos da origem classificados, sem linha órfã e com `status_existencia` + `substituto_hoje`.
+- Aba `inventario_origem` da `controle_migracao.xlsx` com números reais de volume, preenchimento e sujeira.
+- Aba `de_para` da `controle_migracao.xlsx` com 100% dos objetos da origem classificados, sem linha órfã e com `status_existencia` + `substituto_hoje`.
 - Zero anti-padrão aprovado silenciosamente (qualquer exceção exige justificativa escrita e assinatura do dono).
 - Gate `depara_assinado` aprovado pelo negócio.
 

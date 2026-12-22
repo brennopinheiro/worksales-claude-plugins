@@ -1,6 +1,6 @@
 # Planilha de modelos (v1.0)
 
-Arquivo único: `06-canais-comportamento/templates-whatsapp/planilha-modelos.csv`, uma linha por modelo. É o registro da migração: o assistente cria, o cliente decide, e a cada passo a mesma linha é atualizada. Mostre ao cliente um resumo (quantos ficam, quantos copiados, quantos aprovados), não a planilha inteira.
+Onde fica: aba `modelos_whatsapp` da `controle_migracao.xlsx`, uma linha por modelo. É o registro da migração: o assistente cria, o cliente decide, e a cada passo a mesma linha é atualizada. Mostre ao cliente um resumo (quantos ficam, quantos copiados, quantos aprovados), não a planilha inteira.
 
 ## Colunas
 

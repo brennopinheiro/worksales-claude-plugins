@@ -1,6 +1,6 @@
 ---
 name: worksales-migracao-setup
-description: 'Prepara e testa tudo que a migração para a WorkSales precisa antes de começar - conexão com a WorkSales, pasta do projeto e acesso ao sistema antigo (conector, exportação em planilha ou chave só de leitura) - e responde com sinal verde, amarelo ou vermelho para cada item. Só lê, nunca altera nada. Use quando o cliente disser "testar conexões", "conectar a WorkSales", "conectar meu CRM", "conectar meu sistema", "não está conectando", "acabei de instalar", "puxar meus contatos do HubSpot/RD/Pipedrive", quando colar ou oferecer uma chave, token, API key ou senha no chat, ou no primeiro uso do plugin de migração.'
+description: 'Prepara e testa tudo que a migração para a WorkSales precisa antes de começar - confere se o assistente está no computador, cria a pasta migracao_worksales em Documentos com a planilha de controle, testa a conexão com a WorkSales e o acesso ao sistema antigo (conector, exportação em planilha ou chave só de leitura) - e responde com sinal verde, amarelo ou vermelho para cada item. Só lê, nunca altera nada. Use quando o cliente disser "testar conexões", "conectar a WorkSales", "conectar meu CRM", "conectar meu sistema", "não está conectando", "acabei de instalar", "puxar meus contatos do HubSpot/RD/Pipedrive", quando colar ou oferecer uma chave, token, API key ou senha no chat, ou no primeiro uso do plugin de migração.'
 ---
 
 # WorkSales Migração: Setup e Teste de Conexões
@@ -8,7 +8,7 @@ description: 'Prepara e testa tudo que a migração para a WorkSales precisa ant
 ## Como conduzir a conversa
 **Onde estamos:** Etapa 1 · Preparar e conectar.
 
-**Abra assim:** "Antes de começar, vou conferir se consigo falar com a sua WorkSales, se temos uma pasta para guardar o projeto e como vou ler os dados do seu sistema atual. Eu só leio, não mudo nada. Leva uns 5 minutos."
+**Abra assim:** "Antes de começar, vou criar uma pasta no seu computador para guardar a migração, conferir se consigo falar com a sua WorkSales e ver como vou ler os dados do seu sistema atual. Nos sistemas eu só leio, não mudo nada. Leva uns 5 minutos."
 
 **Pergunte, uma por vez:**
 1. Qual sistema você usa hoje para vendas e atendimento? (Ex.: Front, Kommo, Clint, Datacrazy, HubSpot, RD Station, Pipedrive, ActiveCampaign, planilha.)
@@ -35,23 +35,29 @@ As regras completas, exemplos e exceções estão na skill `worksales-playbook-c
 - No sistema antigo, use só permissão de leitura. Esta skill nunca altera nada em nenhum sistema.
 
 ## Passo a passo executável
-1. **Testar a WorkSales (somente leitura):** chamar `worksales_contexto` e `onboarding_status_read`.
+0. **Conferir que está no computador:** a migração precisa criar e ler arquivos numa pasta da máquina. Se você não consegue gravar arquivos (assistente aberto no navegador), pare aqui: 🔴, explique que a migração roda no assistente instalado no computador (app de desktop ou terminal) e aponte o guia de instalação do plugin. Não siga com a versão do navegador.
+1. **Criar a pasta do projeto** (mapa completo em `references/pasta-do-projeto.md`):
+   - Diga ao cliente: "Vou criar a pasta `migracao_worksales` dentro de Documentos, em `<caminho completo>`. Tudo da migração fica nela. Pode ser aí ou prefere outro lugar?" Mostre o caminho completo do sistema dele (Mac: `/Users/<usuario>/Documents/migracao_worksales`; Windows: `C:\Users\<usuario>\Documents\migracao_worksales`, ou dentro de `OneDrive\Documentos` se for o caso).
+   - Se o assistente só grava na pasta liberada pelo cliente, peça para ele criar `migracao_worksales` em Documentos e liberar essa pasta.
+   - Crie as subpastas do mapa e copie de `assets/pasta-projeto/` o `LEIA-ME.md` e a `controle_migracao.xlsx`. Se a pasta já existe, só leia o `estado_do_projeto.yaml` e o `LEIA-ME.md` e continue de onde parou; nunca apague nada.
+   - Confirme: "Pasta criada em `<caminho>`. Quando baixar arquivos do sistema antigo, salve em `1_sistema_antigo`." 🟢
+2. **Testar a WorkSales (somente leitura):** chamar `worksales_contexto` e `onboarding_status_read`.
    - Responde com a empresa e a função da pessoa: 🟢. Confirme o nome da empresa com o cliente.
    - Ferramentas da WorkSales indisponíveis: 🔴. Oriente a conectar o conector WorkSales (no Cowork: página do plugin ou Personalizar > Conectores > Conectar; no Claude Code: comando `/mcp` e login no navegador). Detalhes no manual de setup.
    - Erro de permissão: 🟡. Explique o que a função não permite e quem na empresa pode dar acesso.
-2. **Testar a pasta do projeto:** confirmar que existe uma pasta de trabalho gravável (no Cowork, a pasta do projeto; no Claude Code, a pasta onde a sessão abriu). Criar `clientes/<slug-do-cliente>/` e um arquivo de teste. Sem pasta: 🟡, oriente a criar um projeto no Cowork com uma pasta ("Usar pasta existente" ou "Começar do zero").
 3. **Testar o sistema antigo:** consultar `references/conectores-por-sistema.md` e escolher o caminho:
    - **Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive:** o conector de origem já vem no plugin. Siga `references/origem-por-chave.md`: o cliente coloca a chave no campo do plugin (nunca no chat) e você testa com `origem_conexao` e `origem_resumo`.
    - **A · Conector com login:** se as ferramentas do conector estiverem disponíveis, fazer uma leitura pequena (ex.: contar contatos ou listar pipelines). Leu: 🟢.
-   - **C · Planilha:** pedir os exports listados na referência e conferir se abrem e têm cabeçalho. Arquivos ok: 🟢.
-   - **B · Chave só de leitura:** só no Claude Code e só com o técnico; confirmar que a variável de ambiente existe sem nunca imprimir o valor.
+   - **C · Planilha:** pedir os exports listados na referência, que o cliente salva em `1_sistema_antigo/`, e conferir se abrem e têm cabeçalho. Arquivos ok: 🟢.
+   - **B · Chave só de leitura:** só no assistente de terminal, com a chave numa variável de ambiente que o próprio cliente cria; confirmar que a variável de ambiente existe sem nunca imprimir o valor.
 4. **Ferramentas extras** (formulários, automações, WhatsApp oficial): só registrar quais existem e qual caminho cada uma vai usar. O teste completo acontece na frente paralela de cada uma.
-5. **Registrar:** criar ou atualizar `clientes/<slug>/00-estado.yaml` (modelo na skill orquestradora) com `crm_origem`, caminho de acesso por sistema e o gate `conexoes_testadas` (fechado só com WorkSales e pasta em verde e o sistema antigo em verde por conector ou planilha).
+5. **Registrar:** criar ou atualizar `estado_do_projeto.yaml` na pasta do projeto (modelo na skill orquestradora) com `pasta_do_projeto`, `crm_origem`, caminho de acesso por sistema e o gate `conexoes_testadas` (fechado só com WorkSales e pasta em verde e o sistema antigo em verde por conector ou planilha).
 
 ## Critérios de aceite (Definition of Done)
+- Pasta `migracao_worksales` criada no caminho que o cliente confirmou, com `LEIA-ME.md`, `controle_migracao.xlsx` e as subpastas do mapa.
 - Semáforo entregue ao cliente com WorkSales, pasta e sistema antigo.
 - Nenhuma chave ou senha passou pelo chat nem foi gravada em arquivo.
-- `00-estado.yaml` com `conexoes_testadas` registrado (quem, data e caminho de acesso por sistema).
+- `estado_do_projeto.yaml` com `conexoes_testadas` registrado (quem, data e caminho de acesso por sistema).
 
 ## Próxima skill recomendada
 - `worksales-migracao-orquestrador` (0), que mostra o mapa da jornada e inicia o desenho da casa nova.

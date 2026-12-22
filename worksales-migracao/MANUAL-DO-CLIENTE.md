@@ -20,20 +20,30 @@ Ele leva a sua operação comercial para a WorkSales com você, do começo ao fi
 
 Na primeira conversa, ele mesmo explica tudo isso. Para ver de novo, escreva **o que você faz?**.
 
+## Use no computador, não no navegador
+
+A migração roda no **Claude Code**, no aplicativo Claude Desktop (aba **Code**) ou no terminal. Ele cria e organiza a pasta da migração no seu computador e prepara as planilhas de importação ali.
+
+**Não use o Claude pelo navegador (claude.ai) para a migração.** Pelo navegador o assistente não consegue gravar arquivos no seu computador.
+
 ## Antes de começar
 
 - [ ] O aplicativo **Claude Desktop** instalado no computador ([baixar aqui](https://claude.ai/download)).
 - [ ] O seu login da WorkSales, de preferência de administrador.
 - [ ] O nome do sistema que você usa hoje (Front, HubSpot, RD Station, Pipedrive, Kommo, planilha...).
-- [ ] Uma pasta nova no computador só para a migração. Exemplo: `Migração WorkSales`.
+- [ ] A pasta `migracao_worksales` dentro de **Documentos** (Mac: `Documentos/migracao_worksales`; Windows: `C:\Users\<seu usuário>\Documents\migracao_worksales`). Tudo minúsculo, sem acento, com `_`.
 
 ## Passo 1 · Abrir a pasta no Claude
 
 1. Abra o **Claude Desktop**.
 2. Clique na aba **Code**.
-3. Escolha a pasta `Migração WorkSales`.
+3. Escolha a pasta `migracao_worksales`, em Documentos.
 
-> Use sempre essa mesma pasta. É nela que o Claude guarda onde vocês pararam.
+> Use sempre essa mesma pasta. É nela que o Claude guarda onde vocês pararam. No primeiro uso ele cria dentro dela:
+> - `controle_migracao.xlsx`: a planilha do projeto, que você compartilha com o time WorkSales no Google Drive;
+> - `1_sistema_antigo`: onde você salva o que baixar do sistema antigo;
+> - `2_importacao_worksales`: as planilhas prontas para subir na WorkSales, em **Contatos › Importações**, na ordem dos números;
+> - `3_documentos` e `4_registros`: textos do projeto e anotações do assistente.
 >
 > Prefere o **Cowork**? Funciona também: crie um projeto com **Usar pasta existente** e escolha a mesma pasta.
 

@@ -21,7 +21,7 @@ Plugin que guia o cliente, em português simples e uma pergunta por vez, na migr
 
 1. Escreva "testar conexões".
 2. Depois, "quero começar minha migração para a WorkSales". Para retomar: "onde paramos?". Para levar como está: "quero importar do jeito que está".
-3. O andamento fica na pasta, em `clientes/<cliente>/00-estado.yaml`.
+3. O andamento fica na pasta `migracao_worksales` (em Documentos), com a planilha `controle_migracao.xlsx` e o `estado_do_projeto.yaml`. Use no computador (Claude Code), não no navegador.
 
 ## Jornada
 

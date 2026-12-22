@@ -33,6 +33,8 @@ description: 'Oferece modelos prontos de pipeline (vendas, onboarding, CS, cobra
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap10-modelos-por-funil.md`, `references/cap10b-mapa-6-faixas.md`, `references/cap10c-catalogo-alem-de-vendas.md`, `references/cap19-biblioteca-templates.md`, `references/anexo-a-csvs.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
 
@@ -46,7 +48,7 @@ Fornecer e instanciar modelos padronizados de pipelines (vendas e além de venda
 
 ## Passo a passo executável
 1. **Selecionar o arquétipo e os processos:** cruzar o discovery com os 6 modelos comerciais e os 9 templates holísticos em `references/catalogo-templates-v5.md`.
-2. **Instanciar cópia para o cliente:** copiar e adaptar os templates selecionados para `clientes/<cliente>/01-planta-casa-nova/`, nunca editando o padrão global.
+2. **Instanciar cópia para o cliente:** copiar e adaptar os templates selecionados para `3_documentos/planta_casa_nova/`, nunca editando o padrão global.
 3. **Aplicar o contrato mínimo em cada template:**
    - Nome no padrão `[Área] Processo` e definição clara do que o **Card** representa.
    - Etapas por marco (nunca por tempo), critério de entrada/saída, SLA da etapa (em horas, até 120h em `crm_pipeline_stages_propose`) e `journey_stage` (sem `pagamento`, intermediárias em `mantem`). Pipelines não comerciais não usam probabilidade de ganho.
@@ -67,7 +69,7 @@ Fornecer e instanciar modelos padronizados de pipelines (vendas e além de venda
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- Todos os templates necessários instanciados em `01-planta-casa-nova/` com ajustes do cliente registrados.
+- Todos os templates necessários instanciados em `3_documentos/planta_casa_nova/` com ajustes do cliente registrados.
 - Zero violação do Cap. 9 (tags cumulativas) e do Cap. 7 (lifecycle em 3 camadas).
 - Todos os campos classificados em Contato ou Card com `status_existencia`.
 - Mapa de 6 faixas gerado para cada pipeline escolhida.

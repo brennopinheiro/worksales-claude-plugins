@@ -9,7 +9,7 @@
 1. Registro com compra confirmada ou contrato ativo ganha.
 2. Em empate, registro com mais campos preenchidos ganha.
 3. Em empate, registro atualizado mais recentemente ganha.
-4. Conflito de significado (ex.: donos diferentes em Cards ativos) vai para `conflitos.csv` com decisão humana.
+4. Conflito de significado (ex.: donos diferentes em Cards ativos) vai para `2_importacao_worksales/conferencia/conflitos.csv` com decisão humana.
 
 ## Modelos oficiais da tela de importação [FATO]
 Os modelos ficam em `assets/modelos-importacao/` desta skill. **Gere sempre com o cabeçalho exato do modelo, na mesma ordem.** Não invente colunas nem renomeie.
@@ -33,5 +33,10 @@ Os modelos ficam em `assets/modelos-importacao/` desta skill. **Gere sempre com 
 - **Identidade:** mantenha os mesmos `external_id` da origem em todas as planilhas relacionadas. É o que liga a oportunidade e a conversa ao contato certo.
 - Campo personalizado sem coluna no modelo: acrescente uma coluna com o nome do campo no fim do arquivo e avise o cliente que ela é ligada ao campo no passo **Mapeamento** da tela. Confira no teste pequeno antes do piloto.
 - Linhas repetidas pelo mesmo e-mail ou telefone dentro do mesmo arquivo são puladas. Deduplique antes.
+
+**Nome, pasta e divisão dos arquivos**
+- Tudo em `2_importacao_worksales/`, numerado na ordem de subida: `01_campos.csv`, `02_tags.csv`, `03_contatos_parte01.csv`, `04_oportunidades_parte01.csv`, `05_conversas_parte01.csv`. Teste pequeno: `00_teste_<tipo>.csv`. Piloto: `piloto_<tipo>.csv`.
+- **Até 20 mil linhas por arquivo** (sem contar o cabeçalho), com o mesmo cabeçalho em todas as partes. Se a tela recusar ou travar, refaça em partes de 10 mil. Divida contatos e oportunidades na mesma ordem (por data de criação), para cada oportunidade entrar depois do contato dela.
+- Onde subir: WorkSales, **Contatos › Importações**, um arquivo por vez, na ordem dos números. Cada arquivo vira uma linha na aba `importacoes` da `controle_migracao.xlsx`.
 
 **Ordem:** Campos personalizados e Tags (se forem importados pela tela) → Contatos → Oportunidades → Conversas. Tarefas futuras não têm modelo de importação: entram depois, pela estrutura de tarefas, ou viram próxima tarefa do card.

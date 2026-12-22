@@ -35,6 +35,8 @@ description: 'Monta na conta WorkSales o que foi aprovado (pipelines, etapas, ca
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap15-migracao.md`, `references/cap14-checklist-implantacao.md`, `references/cap03-regras-colunas.md`, `references/cap07-ciclo-de-vida.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
 
@@ -44,9 +46,9 @@ Duas partes, nesta ordem:
 2. **Importar os dados (Etapa 5):** **quem importa é o cliente, no módulo de importação da WorkSales (menu Importações).** O assistente entrega as planilhas prontas, orienta o que escolher na tela, acompanha cada lote em modo leitura e confere o resultado. Use após `planta_aprovada`, `estrutura_criada` e `regras_limpeza_aprovadas`.
 
 ## Pré-requisitos e entradas
-- `01-planta-casa-nova/` aprovada, `04-carga/` com as planilhas e `04-carga/manifesto-carga.yaml`.
+- `3_documentos/planta_casa_nova/` aprovada, `2_importacao_worksales/` com as planilhas e a aba `importacoes` da `controle_migracao.xlsx`.
 - Confirmação verificada de que todas as automações, sequências, campanhas e agentes estão **desligados**.
-- Export de backup do estado atual da conta WorkSales de destino salvo em `05-execucao/`.
+- Export de backup do estado atual da conta WorkSales de destino salvo em `4_registros/`.
 
 ## Passo a passo executável
 1. **Checklist antes de montar:** consultar `worksales_painel_consultar` (`list_automations`) e `crm_data_export` para provar automações desligadas e guardar backup do destino.
@@ -57,13 +59,13 @@ Duas partes, nesta ordem:
    - Distribuição (somente se aprovada na planta): `crm_distribution_pipeline_save` e `crm_distribution_team_rules_save`.
 3. **Reler tudo pelo MCP para provar que ficou como pedido:** chamar `crm_pipeline_read`, `crm_pipeline_setup_read`, `crm_account_catalog_read` e `worksales_painel_consultar` (`field_catalog_context`). Comparar item a item com a planta e fechar o gate `estrutura_criada`.
 4. **Conferir que times, canais e modelos de mensagem estão prontos** (frentes A e B) antes de liberar a importação.
-5. **Teste pequeno, feito pelo cliente:** entregar a planilha de teste (1 contato com 1 card completo, ou poucas linhas), no modelo oficial, e o roteiro da tela:
+5. **Teste pequeno, feito pelo cliente:** entregar a planilha de teste (`2_importacao_worksales/00_teste_contatos.csv` e `00_teste_oportunidades.csv`: 1 contato com 1 card completo, ou poucas linhas), no modelo oficial, e o roteiro da tela:
    - Caminho: **Contatos › Importações › Nova importação**. A tela tem 4 passos: **1. Tipo, 2. Arquivo, 3. Mapeamento, 4. Conferência**. Nada é gravado antes da conferência.
    - Tipo: **Contatos** primeiro; depois **Oportunidades**; por último **Conversas**. Em contatos, escolher **Só contatos** ou **Contatos e oportunidades** (cada contato vira um card) conforme a planta.
    - Mapeamento: conferir com o cliente que cada coluna caiu no campo certo, inclusive as colunas de campos personalizados.
    - Conferência: ler os números antes de confirmar. Depois que o cliente importar, ler o resultado com `crm_import_read` e conferir na tela, com o cliente, cada campo, vínculo e etapa.
-6. **Piloto (50 a 200 registros com casos feios), feito pelo cliente:** mesma rotina, cobrindo duplicado, sem dono, cliente que também é lead e grafia atípica. Ler erros e linhas ignoradas com `crm_import_read`, registrar em `05-execucao/log-execucao.md`, propor a correção na planilha e fechar o gate `piloto_aprovado`.
-7. **Restante em lotes, feito pelo cliente, na ordem:** Empresas (se houver) → Contatos → lista de quem não quer receber mensagens (privacidade nativa) → Cards → Tarefas futuras → Histórico/Mensagens. Um lote por vez, conferido antes do próximo.
+6. **Piloto (50 a 200 registros com casos feios), feito pelo cliente:** mesma rotina, cobrindo duplicado, sem dono, cliente que também é lead e grafia atípica. Ler erros e linhas ignoradas com `crm_import_read`, registrar em `4_registros/log_execucao.md`, propor a correção na planilha e fechar o gate `piloto_aprovado`.
+7. **Restante em lotes, feito pelo cliente, na ordem:** Empresas (se houver) → Contatos → lista de quem não quer receber mensagens (privacidade nativa) → Cards → Tarefas futuras → Histórico/Mensagens. Os arquivos ficam em `2_importacao_worksales/`, numerados na ordem de subida e divididos em partes de até 20 mil linhas (`03_contatos_parte01.csv`, `03_contatos_parte02.csv`…; regras em `worksales-higienizacao-carga/references/regras-dedup-e-layouts.md`). Diga ao cliente qual arquivo subir agora e o próximo. Um arquivo por vez, conferido antes do próximo, e cada um registrado na aba `importacoes` da `controle_migracao.xlsx` (linhas, importadas, ignoradas e motivo).
 8. **Delta da virada:** o cliente sobe o lote final com o que entrou na origem entre o corte e o Dia D.
 
 ## Regras invioláveis
@@ -80,7 +82,7 @@ Duas partes, nesta ordem:
 - Estrutura criada, relida pelo MCP e idêntica à planta (gate `estrutura_criada`).
 - Times, canais e modelos de mensagem prontos antes da importação.
 - Teste pequeno e piloto importados pelo cliente e conferidos (gate `piloto_aprovado`).
-- Lotes restantes e delta importados pelo cliente, com `05-execucao/log-execucao.md`, ids de importação e relatório de linhas ignoradas salvos.
+- Lotes restantes e delta importados pelo cliente, com `4_registros/log_execucao.md`, ids de importação e relatório de linhas ignoradas salvos.
 
 ## Próxima skill recomendada
 - Após o piloto e após o último lote: `worksales-validacao-golive` (2.7).

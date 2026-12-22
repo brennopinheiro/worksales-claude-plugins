@@ -34,6 +34,8 @@ description: 'Planeja os canais na mudança: WhatsApp (app Business, API oficial
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap16-canais-consentimento.md`, `references/cap05-entrou-contatado-whatsapp.md`, `references/cap15-migracao.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
 
@@ -47,10 +49,10 @@ Inventariar canais e comportamentos no início do projeto, definir a estratégia
 
 ## Passo a passo executável
 1. **Ler estado atual na WorkSales (somente leitura):** `crm_inbox_list`, `whatsapp_template_catalog_read`, `automation_catalog_read`, `ai_agent_lifecycle_read`, `crm_distribution_read`, `crm_webhook_read`, `crm_import_read` e `worksales_painel_consultar` (`list_connected_channel_accounts`, `get_whatsapp_admin_snapshot`, `email_channel`, `whatsapp_coexistence`, `list_automations`, `list_automation_runs`, `list_deal_operational_slas`).
-2. **Gerar `06-canais-comportamento/inventario-canais.md`:** documentar modelo de conta WhatsApp (novo modelo Meta de 23/09/2026 usa compartilhamento aditivo com o novo parceiro, não migração de número), limites do Instagram (20 mensagens recentes por conversa, token 60 dias) e DNS de e-mail (SPF, DKIM, DMARC e aquecimento).
+2. **Gerar `3_documentos/canais/inventario_canais.md`:** documentar modelo de conta WhatsApp (novo modelo Meta de 23/09/2026 usa compartilhamento aditivo com o novo parceiro, não migração de número), limites do Instagram (20 mensagens recentes por conversa, token 60 dias) e DNS de e-mail (SPF, DKIM, DMARC e aquecimento).
 3. **Definir plano por número de WhatsApp:** escolher entre compartilhamento de conta, coexistência (número no app Business: 180 dias de texto 1:1, mídia só dos últimos 14 dias, sem grupos, janela de 24h para iniciar sincronização) ou corte limpo. Incluir checagem de **Conversation Routing** no Meta Business Suite e teste com mensagem real de número próprio após conectar.
 4. **Decidir histórico de mensagens (gate `historico_mensagens_decidido`):** alinhar com o cliente (migrar, arquivar consultável ou assumir perda). Exportar o bruto antes de qualquer troca (Cloud API retém no máximo 30 dias). Quando migrar, transformar no payload `messages` para `crm_import` (`kind: messages`), rodar `preview-messages`, testar 1 conversa, piloto e carga (sempre após contatos).
-5. **Montar `ledger-comportamento.csv` e webhooks em modo sombra:** classificar cada comportamento antigo (redesenhar, aposentar, adiar). Planejar webhooks de gateway (Hotmart, Kiwify, Stripe, Asaas) em modo sombra por 3 a 7 dias testando os 5 eventos críticos com idempotência.
+5. **Montar a aba `canais` da `controle_migracao.xlsx` e webhooks em modo sombra:** classificar cada comportamento antigo (redesenhar, aposentar, adiar). Planejar webhooks de gateway (Hotmart, Kiwify, Stripe, Asaas) em modo sombra por 3 a 7 dias testando os 5 eventos críticos com idempotência.
 6. **Planejar religamento em ondas:** automações e agentes ficam desligados na carga e voltam um por vez após o Go/No-Go, verificando regra de "lead já tem dono" antes de ligar rodízio.
 
 ## Regras invioláveis
@@ -61,7 +63,7 @@ Inventariar canais e comportamentos no início do projeto, definir a estratégia
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- `06-canais-comportamento/inventario-canais.md`, `ledger-comportamento.csv` e plano de religamento em ondas prontos.
+- `3_documentos/canais/inventario_canais.md`, aba `canais` da `controle_migracao.xlsx` e plano de religamento em ondas prontos.
 - Decisão de histórico formalizada (gate `historico_mensagens_decidido`) e bruto exportado antes da troca de parceiro.
 - Teste de Conversation Routing e webhooks em modo sombra previstos no runbook de virada.
 

@@ -33,6 +33,8 @@ description: 'Transforma os materiais do cliente (PDFs, documentos, páginas de 
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap18-automacoes-chatbots-ia.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
 
@@ -40,21 +42,21 @@ As regras completas, exemplos e exceções estão na skill `worksales-playbook-c
 Transformar materiais brutos de um agente ou operação antiga (PDFs, documentos, páginas de vendas, FAQs soltos, textos de objeções e prompt gigante legado) em arquivos Markdown limpos, temáticos e otimizados para busca semântica (RAG) na WorkSales, separando corretamente o que pertence à tela de Contexto. Use na frente paralela F10, antes da skill 2.12 e antes do Playground.
 
 ## Pré-requisitos e entradas
-- Materiais brutos do cliente (arquivos e URLs) salvos intocados em `agentes-ia/base-conhecimento/bruto/`.
+- Materiais brutos do cliente (arquivos e URLs) salvos intocados em `3_documentos/base_conhecimento/bruto/`.
 - Prompt gigante do agente antigo, quando houver, e lista de produtos/planos ativos.
-- `fluxos/triagem-4-baldes.csv` quando houver fluxos no Balde 2.
+- `3_documentos/fluxos/triagem_4_baldes.csv` quando houver fluxos no Balde 2.
 
 ## Passo a passo executável
-1. **Ler Contexto e bases atuais (somente leitura):** chamar `context_read` nas 6 seções (`empresa`, `experts`, `publicos`, `links`, `variaveis`, `regras`), `ai_agent_lifecycle_read` e `ai_agent_design_context_read` para não duplicar o que já está cadastrado. Se `contexto_aprovado` já estiver fechado (skill `worksales-contexto-empresa`), use a ficha `01-contexto/ficha-contexto.md` e só complete o que faltar para o agente.
-2. **Ingestão e extração limpa:** extrair texto/Markdown limpo de PDFs (ex.: `pdftotext`/poppler), documentos e URLs em `agentes-ia/base-conhecimento/extraido/`, removendo cabeçalhos/rodapés repetidos, tabelas quebradas e copy institucional sem resposta útil. Separar o prompt legado em instrução de conversa (vai para a 2.12) e conteúdo de consulta (fica na 2.10).
-3. **Triagem Contexto x Base de Conhecimento (`triagem-contexto-x-base.csv` e `contexto-proposto.yaml`):**
+1. **Ler Contexto e bases atuais (somente leitura):** chamar `context_read` nas 6 seções (`empresa`, `experts`, `publicos`, `links`, `variaveis`, `regras`), `ai_agent_lifecycle_read` e `ai_agent_design_context_read` para não duplicar o que já está cadastrado. Se `contexto_aprovado` já estiver fechado (skill `worksales-contexto-empresa`), use a ficha `3_documentos/contexto_empresa/ficha_contexto.md` e só complete o que faltar para o agente.
+2. **Ingestão e extração limpa:** extrair texto/Markdown limpo de PDFs (ex.: `pdftotext`/poppler), documentos e URLs em `3_documentos/base_conhecimento/extraido/`, removendo cabeçalhos/rodapés repetidos, tabelas quebradas e copy institucional sem resposta útil. Separar o prompt legado em instrução de conversa (vai para a 2.12) e conteúdo de consulta (fica na 2.10).
+3. **Triagem Contexto x Base de Conhecimento (`3_documentos/base_conhecimento/triagem_contexto_x_base.csv` e `3_documentos/contexto_empresa/contexto_proposto.yaml`):**
    - **Vai para Contexto (fonte única estruturada):** `empresa`, `experts`, `publicos`, `links` oficiais, `variaveis` (`{{workspace.chave}}`) e `regras` (incluindo limites comerciais: desconto até 50, parcelas até 24, garantia até 90 dias; texto até 280 chars).
    - **Vai para Base de Conhecimento:** FAQ, biblioteca de objeções e respostas por assunto, detalhes profundos de entrega, cronograma, políticas e suporte. Nunca duplicar na base preço, parcelamento, links ou regras que moram no Contexto.
 4. **Reestruturar em Q&A + Fichas autocontidas e fatiar por tema** (ver `references/contexto-vs-base-e-padrao-qa.md`):
    - Converter FAQ, objeções e políticas em blocos Q&A de **100 a 300 palavras**, autocontidos, **repetindo o nome do produto ou plano dentro de cada bloco** (pergunta escrita como o lead pergunta no WhatsApp).
    - Converter detalhes de entrega/cronograma em fichas estruturadas curtas por produto.
-   - Salvar arquivos `.md` temáticos em `agentes-ia/base-conhecimento/final/` (ex.: `01_faq_e_objecoes_qa.md`, `02_fichas_produtos_e_entrega.md`, `03_politicas_e_suporte.md`), na faixa prática de **5 a 20 mil caracteres** por arquivo, e gerar `manifesto-fontes.yaml` agrupando em lotes de até 5 fontes por chamada de `ai_knowledge_base_save`.
-5. **Auditoria zero contradição e entrega para aprovação:** gerar `auditoria-conflitos-lacunas.md` listando conflitos (preços divergentes, links velhos, promessas fora da regra, produto descontinuado) e lacunas. Submeter para revisão (gates `base_conhecimento_aprovada` e `contexto_proposto_aprovado`).
+   - Salvar arquivos `.md` temáticos em `3_documentos/base_conhecimento/final/` (ex.: `01_faq_e_objecoes_qa.md`, `02_fichas_produtos_e_entrega.md`, `03_politicas_e_suporte.md`), na faixa prática de **5 a 20 mil caracteres** por arquivo, e gerar `3_documentos/base_conhecimento/manifesto_fontes.yaml` agrupando em lotes de até 5 fontes por chamada de `ai_knowledge_base_save`.
+5. **Auditoria zero contradição e entrega para aprovação:** gerar `3_documentos/base_conhecimento/auditoria_conflitos_lacunas.md` listando conflitos (preços divergentes, links velhos, promessas fora da regra, produto descontinuado) e lacunas. Submeter para revisão (gates `base_conhecimento_aprovada` e `contexto_proposto_aprovado`).
 6. **Subida e conferência (somente após aprovação explícita):** propor `context_company_save`, `context_expert_save`, `context_audience_save`, `context_link_save`, `context_variable_save`, `context_rule_save` e `ai_knowledge_base_save` (com prévia e confirmação). Após leitura da fila, reler via `context_read`, `ai_agent_lifecycle_read` e testar recuperação com `knowledge_search`.
 
 ## Regras invioláveis
@@ -67,7 +69,7 @@ Transformar materiais brutos de um agente ou operação antiga (PDFs, documentos
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
 - 0 PDFs crus no pacote final; arquivos temáticos entre 5 e 20 mil caracteres (ou justificativa registrada).
 - 100% dos blocos Q&A autocontidos com nome do produto/plano; 0 duplicações com o Contexto.
-- Todos os conflitos de `auditoria-conflitos-lacunas.md` com decisão do cliente.
+- Todos os conflitos de `3_documentos/base_conhecimento/auditoria_conflitos_lacunas.md` com decisão do cliente.
 - Lista de temas da base entregue para a skill 2.12 montar os gatilhos de consulta do prompt.
 
 ## Próxima skill recomendada

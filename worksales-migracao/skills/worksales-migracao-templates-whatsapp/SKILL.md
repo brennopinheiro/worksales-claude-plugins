@@ -32,6 +32,8 @@ description: 'Audita os modelos de mensagem do WhatsApp oficial (templates) da c
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap16-canais-consentimento.md`, `references/cap18-automacoes-chatbots-ia.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
 
@@ -45,7 +47,7 @@ Auditar o catálogo de templates de WhatsApp da API oficial do cliente, eliminar
 
 ## Passo a passo executável
 1. **Guardar o catálogo antigo e ler destino (somente leitura):** primeiro salve o catálogo antigo (`references/ler-modelos-antigos.md`); com a chave da Meta, use `meta_contas` e `meta_modelos`. No novo modelo da Meta (23/09/2026), templates ficam na conta de mensagens (separada do número). Consultar `whatsapp_template_catalog_read` (filtros `account_id`, `status`, `query`), `automation_catalog_read` e `campaign_whatsapp_read` na WorkSales.
-2. **Montar a planilha e classificar (`06-canais-comportamento/templates-whatsapp/planilha-modelos.csv`, colunas em `references/planilha-modelos.md`):** puxar `name`, `language`, `category`, `components`, `status`, `quality_score`, `rejected_reason`, `previous_category` e `correct_category`. Cruzar com uso real e classificar: `migra`, `recria como rascunho` ou `descarta` (duplicados, campanhas antigas, rejeitados sem uso). Identificar o cenário (A, B ou C) e fechar gate `templates_whatsapp_auditados`.
+2. **Montar a planilha e classificar (aba `modelos_whatsapp` da `controle_migracao.xlsx`, colunas em `references/planilha-modelos.md`):** puxar `name`, `language`, `category`, `components`, `status`, `quality_score`, `rejected_reason`, `previous_category` e `correct_category`. Cruzar com uso real e classificar: `migra`, `recria como rascunho` ou `descarta` (duplicados, campanhas antigas, rejeitados sem uso). Identificar o cenário (A, B ou C) e fechar gate `templates_whatsapp_auditados`.
 3. **Executar o cenário escolhido** (ver `references/cenarios-templates-whatsapp.md`):
    - **Cenário A (mesma conta de mensagens):** conferir na WorkSales via `whatsapp_template_catalog_read`; recriar como rascunho apenas o que faltar ou estiver rejeitado.
    - **Cenário B (entre contas de WhatsApp do mesmo Meta Business):** com a chave da Meta, o cliente copia os elegíveis (`APPROVED` com qualidade `GREEN` ou `UNKNOWN`) com `meta_modelos_copiar`: primeiro a prévia, depois `confirmar: true` só após o sim. Gravar IDs novos e falhas na planilha; cada falha é corrigida e copiada de novo (`modelo_ids`) ou recriada como rascunho. Explique que a Meta recria (não move), que as cópias têm IDs novos e começam com qualidade `UNKNOWN` por 24h. Sem a chave, siga como C.
@@ -61,7 +63,7 @@ Auditar o catálogo de templates de WhatsApp da API oficial do cliente, eliminar
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- `planilha-modelos.csv` completa (origem, decisão e destino) e cenário justificado.
+- Aba `modelos_whatsapp` da `controle_migracao.xlsx` completa (origem, decisão e destino) e cenário justificado.
 - Todos os `failed_templates` (se cenário B) e rejeitados tratados.
 - 100% dos templates usados por automações e disparos confirmados como `approved` em `whatsapp_template_catalog_read` antes do Dia D.
 

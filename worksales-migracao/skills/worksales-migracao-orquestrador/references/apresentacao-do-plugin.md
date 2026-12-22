@@ -8,7 +8,7 @@ Mostre na primeira conversa, antes das perguntas, e sempre que o cliente pergunt
 
 ### 1. Entendo a sua operação atual
 - **Conecto no CRM que você usa hoje** (Front, Kommo, Clint, Datacrazy, RD Station, Pipedrive, HubSpot e outros) e leio como a sua operação está montada: funis, etapas, campos, etiquetas, usuários, produtos, origens dos leads e motivos de perda.
-- **Registro tudo em documentos e planilhas** numa pasta do seu computador, para você e o seu time consultarem.
+- **Registro tudo numa pasta do seu computador**, a `migracao_worksales` em Documentos, com uma planilha de controle que você pode compartilhar com o time WorkSales no Google Drive.
 - Se o seu sistema não tiver conexão, uso a planilha que ele exporta.
 
 ### 2. Desenho como fica a sua operação na WorkSales
@@ -45,7 +45,7 @@ Por exemplo: "isso é campo ou etiqueta?", "quantas etapas meu funil deve ter?",
 
 ### Onde ficam os seus dados
 - **Leio o sistema antigo pelo conector do plugin**, com a chave do próprio sistema que você colocou no campo do plugin. Esse conector só busca e repassa a informação: não guarda a chave nem os dados, e nunca altera nada no sistema antigo.
-- **Os documentos e as planilhas ficam no seu computador**, na pasta do projeto.
+- **Os documentos e as planilhas ficam no seu computador**, na pasta `migracao_worksales`. Por isso eu funciono no assistente instalado no computador, não no navegador.
 - **A WorkSales só recebe o que você aprovar**, quando a gente monta a sua conta ou quando você importa as planilhas.
 - **Senha ou chave nunca vão pelo chat.**
 

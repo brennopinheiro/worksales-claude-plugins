@@ -1,6 +1,6 @@
 # Ficha de contexto (modelo)
 
-Salve em `clientes/<slug>/01-contexto/ficha-contexto.md`. Cada linha termina com a fonte entre colchetes: [WorkSales], [memória], [outro assistente], [site], [sistema antigo], [você disse]. Item em conflito: ⚠️ com as duas versões. Lacuna: ❓.
+Salve em `3_documentos/contexto_empresa/ficha_contexto.md`. Cada linha termina com a fonte entre colchetes: [WorkSales], [memória], [outro assistente], [site], [sistema antigo], [você disse]. Item em conflito: ⚠️ com as duas versões. Lacuna: ❓.
 
 | Parte da ficha | Campos | Onde grava na WorkSales |
 | --- | --- | --- |

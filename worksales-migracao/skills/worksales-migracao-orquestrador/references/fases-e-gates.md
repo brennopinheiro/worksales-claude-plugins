@@ -42,7 +42,7 @@
 - **F11 `worksales-migracao-templates-whatsapp`:** auditoria cedo; todos `approved` na Meta antes do Dia D. Gates: `templates_whatsapp_auditados`, `templates_whatsapp_aprovados`.
 - **F12 `worksales-geracao-prompt-agente`:** depois da base (F10); rascunho aprovado antes do Playground. Gates: `prompt_agente_aprovado`, `agente_playground_validado`.
 
-## Modelo de `00-estado.yaml`
+## Modelo de `estado_do_projeto.yaml`
 ```yaml
 cliente: "<slug-do-cliente>"
 crm_origem: "<origem>"
@@ -85,10 +85,5 @@ gates:
   crm_antigo_desligavel: { status: aberto, por: null, data: null }
 ```
 
-## Pasta do cliente
-- `01-contexto/` (ficha de contexto e fontes), `01-discovery.md`, `01-planta-casa-nova/`
-- `02-origem/`, `03-depara.csv`
-- `04-limpeza/`, `04-carga/`, `05-execucao/`
-- `06-canais-comportamento/` (inclui `historico-mensagens/` e `templates-whatsapp/`)
-- `07-validacao/` (inclui `pos-virada/`)
-- `formularios/`, `fluxos/`, `agentes-ia/base-conhecimento/`, `agentes-ia/prompt/<agente>/`
+## Pasta do projeto
+Tudo fica em `migracao_worksales/`, criada pela skill `worksales-migracao-setup`. O mapa completo (pastas, abas da `controle_migracao.xlsx`, planilhas de importação) está em `worksales-migracao-setup/references/pasta-do-projeto.md`. Nenhuma skill cria pasta ou planilha fora desse mapa.

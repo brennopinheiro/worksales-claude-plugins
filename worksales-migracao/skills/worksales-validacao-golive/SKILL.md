@@ -33,6 +33,8 @@ description: 'Confere se tudo chegou certo na WorkSales, conduz a decisão de vi
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap15-migracao.md`, `references/cap13-metricas-governanca.md`, `references/cap10c-catalogo-alem-de-vendas.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
 
@@ -40,19 +42,19 @@ As regras completas, exemplos e exceções estão na skill `worksales-playbook-c
 Validar a integridade dos dados migrados após o piloto e a carga total, conduzir o gate formal de Go/No-Go com plano de rollback concreto, acompanhar o hipercare (2 a 4 semanas) e garantir a visão 360 de receita pós-virada até o desligamento seguro do CRM antigo. Use na Fase 7.
 
 ## Pré-requisitos e entradas
-- Contagens esperadas em `04-carga/manifesto-carga.yaml` e ids de importação de `05-execucao/`.
+- Contagens esperadas na aba `importacoes` da `controle_migracao.xlsx` e ids de importação de `4_registros/`.
 - Critérios de aceite do Go/No-Go e dono formal da assinatura.
 - Plano de rollback e acesso ao CRM antigo mantido em leitura até a auditoria final.
 
 ## Passo a passo executável
-1. **Reconciliar números via MCP (somente leitura):** consultar `crm_import_read`, `crm_opportunity_list`, `crm_data_export`, `crm_contact_search`, `crm_contact_read360`, `crm_metrics_read`, `crm_hotmart_sales_read`, `crm_task_list`, `crm_record_history_read`, `crm_note_list` e `worksales_painel_consultar` (`list_deal_operational_slas`). Gerar `07-validacao/reconciliacao.csv` comparando origem x destino por pipeline, etapa, tag, responsável e valor.
+1. **Reconciliar números via MCP (somente leitura):** consultar `crm_import_read`, `crm_opportunity_list`, `crm_data_export`, `crm_contact_search`, `crm_contact_read360`, `crm_metrics_read`, `crm_hotmart_sales_read`, `crm_task_list`, `crm_record_history_read`, `crm_note_list` e `worksales_painel_consultar` (`list_deal_operational_slas`). Preencher a aba `reconciliacao` da `controle_migracao.xlsx` comparando origem x destino por pipeline, etapa, tag, responsável e valor.
 2. **Amostra na tela e merge pós-carga:** conferir amostra real com o time comercial (incluindo formulários e fluxos recriados). Listar órfãos e duplicados residuais; executar merge de contatos apenas com prévia aprovada (mantendo a rede de segurança de desfazer merge).
-3. **Fechar Go/No-Go e Rollback:** preencher os 8 critérios de aceite em `07-validacao/go-nogo.md` e o plano concreto em `07-validacao/rollback.md` (voltar à origem, desfazer merges, corrigir registros via `external_id`). Sem assinatura no gate `go_nogo`, não religar automações.
+3. **Fechar Go/No-Go e Rollback:** preencher os 8 critérios de aceite em `3_documentos/validacao/go_nogo.md` e o plano concreto em `3_documentos/validacao/rollback.md` (voltar à origem, desfazer merges, corrigir registros via `external_id`). Sem assinatura no gate `go_nogo`, não religar automações.
 4. **Conferir Pós-Virada 360 de Receita (Cap. 15, seção 9 e itens 18 a 20 do Cap. 14)** (ver `references/pos-virada-360-e-rollback.md`):
-   - **Receita líquida x bruta (`07-validacao/pos-virada/receita-liquida.md`):** conferir webhooks de `reembolso`, `chargeback`, `assinatura_cancelada` e `parcela_atrasada` atualizando `status_cliente_prd` no Contato + evento (sem remover tags cumulativas), abrindo **Card novo** em Cobrança/Recuperação na inadimplência sem reabrir Card comercial, e separando receita líquida de bruta para comissão/BI (no MCP, Card tem apenas `open`, `won` e `lost`).
-   - **Motor de renovação e expansão (`07-validacao/pos-virada/renovacao-expansao.md`):** validar gatilho de 60 a 90 dias antes do vencimento (ou marco/NPS alto no CS) abrindo **Card novo** em Renovação/Expansão com histórico do CS, sem misturar CS com vendas.
-   - **Governança das semanas 1 a 4 (`07-validacao/pos-virada/governanca-semanas-1-4.md`):** monitorar SLA de 1º atendimento e conduzir ritual semanal (15 a 30 min) para zerar Cards sem próxima tarefa, Cards parados acima do SLA e motivos de perda genéricos.
-5. **Sinal verde para desligar o CRM antigo (`07-validacao/pos-virada/sinal-verde-desligamento.md`):** só após 14 a 30 dias estáveis validando os 4 critérios obrigatórios (webhooks 100% na WorkSales, templates/agentes validados, histórico/backup fora do CRM antigo e time 100% na WorkSales).
+   - **Receita líquida x bruta (`3_documentos/validacao/pos_virada/receita_liquida.md`):** conferir webhooks de `reembolso`, `chargeback`, `assinatura_cancelada` e `parcela_atrasada` atualizando `status_cliente_prd` no Contato + evento (sem remover tags cumulativas), abrindo **Card novo** em Cobrança/Recuperação na inadimplência sem reabrir Card comercial, e separando receita líquida de bruta para comissão/BI (no MCP, Card tem apenas `open`, `won` e `lost`).
+   - **Motor de renovação e expansão (`3_documentos/validacao/pos_virada/renovacao_expansao.md`):** validar gatilho de 60 a 90 dias antes do vencimento (ou marco/NPS alto no CS) abrindo **Card novo** em Renovação/Expansão com histórico do CS, sem misturar CS com vendas.
+   - **Governança das semanas 1 a 4 (`3_documentos/validacao/pos_virada/governanca_semanas_1_4.md`):** monitorar SLA de 1º atendimento e conduzir ritual semanal (15 a 30 min) para zerar Cards sem próxima tarefa, Cards parados acima do SLA e motivos de perda genéricos.
+5. **Sinal verde para desligar o CRM antigo (`3_documentos/validacao/pos_virada/sinal_verde_desligamento.md`):** só após 14 a 30 dias estáveis validando os 4 critérios obrigatórios (webhooks 100% na WorkSales, templates/agentes validados, histórico/backup fora do CRM antigo e time 100% na WorkSales).
 
 ## Regras invioláveis
 - Leitura é livre; **nunca executar merge, desfazer merge, alterar ou apagar dados sem prévia e aprovação explícita** + releitura pelo MCP.
@@ -62,8 +64,8 @@ Validar a integridade dos dados migrados após o piloto e a carga total, conduzi
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- `07-validacao/reconciliacao.csv`, `go-nogo.md` assinado e `rollback.md` prontos.
-- Pasta `07-validacao/pos-virada/` com os 4 artefatos preenchidos e gates `receita_liquida_definida`, `renovacao_expansao_configurada`, `governanca_semanas_1_4_cumprida` e `crm_antigo_desligavel` fechados.
+- Aba `reconciliacao` da `controle_migracao.xlsx`, `3_documentos/validacao/go_nogo.md` assinado e `3_documentos/validacao/rollback.md` prontos.
+- Pasta `3_documentos/validacao/pos_virada/` com os 4 artefatos preenchidos e gates `receita_liquida_definida`, `renovacao_expansao_configurada`, `governanca_semanas_1_4_cumprida` e `crm_antigo_desligavel` fechados.
 - Hipercare de 2 a 4 semanas encerrado (gate `hipercare_encerrado`) e revisões 30/60/90 agendadas.
 
 ## Próxima skill recomendada

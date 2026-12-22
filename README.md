@@ -9,9 +9,9 @@ Marketplace com o plugin **worksales-migracao**: guia o cliente, passo a passo e
 
 ## Instalar
 
-Passo a passo para leigos: [Manual do cliente](worksales-migracao/MANUAL-DO-CLIENTE.md). Claude e ChatGPT lado a lado: [Guia de instalação](GUIA-DE-INSTALACAO.md).
+Passo a passo para leigos: [Manual do cliente](worksales-migracao/MANUAL-DO-CLIENTE.md). Claude Code e Codex lado a lado: [Guia de instalação](GUIA-DE-INSTALACAO.md).
 
-**Claude Desktop, aba Code (recomendado), ou Claude Code**, aberto numa pasta só para a migração:
+**Claude Code** (Claude Desktop, aba Code, ou terminal), aberto na pasta `migracao_worksales`, em Documentos:
 
 ```
 /plugin marketplace add brennopinheiro/worksales-claude-plugins
@@ -20,7 +20,9 @@ Passo a passo para leigos: [Manual do cliente](worksales-migracao/MANUAL-DO-CLIE
 
 Depois: `/mcp` para entrar na WorkSales e, se vier de Front, Kommo, Clint, Datacrazy ou RD Station CRM, `/plugin configure worksales-migracao@worksales` para colar a chave.
 
-**Cowork e claude.ai:** Plugins > Adicionar > Adicionar marketplace > `brennopinheiro/worksales-claude-plugins`, instale o **worksales-migracao** e conecte a WorkSales na seção Conectores do plugin.
+**Cowork** (no Claude Desktop, com a pasta `migracao_worksales` liberada): Plugins > Adicionar > Adicionar marketplace > `brennopinheiro/worksales-claude-plugins`, instale o **worksales-migracao** e conecte a WorkSales na seção Conectores do plugin.
+
+**Não use o claude.ai no navegador para a migração:** ele não grava arquivos no computador.
 
 **Pelo arquivo:** baixe `worksales-migracao.zip` em [Releases](https://github.com/brennopinheiro/worksales-claude-plugins/releases) e envie em Plugins > Adicionar > Upload plugin.
 

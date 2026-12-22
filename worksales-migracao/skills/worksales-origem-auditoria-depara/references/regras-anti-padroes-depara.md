@@ -1,6 +1,6 @@
 # Anti-Padrões e Regras de Transformação (v1.0)
 
-## Colunas obrigatórias de `03-depara.csv`
+## Colunas obrigatórias da aba `de_para` da `controle_migracao.xlsx`
 `objeto_antigo;tipo_antigo;volume;decisao;objeto_novo;tipo_novo;regra_transformacao;exemplo;dono_aprovador;status;status_existencia;substituto_hoje`
 
 ## Transformações padrão obrigatórias

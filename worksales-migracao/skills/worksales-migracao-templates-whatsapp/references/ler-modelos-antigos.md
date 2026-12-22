@@ -1,4 +1,4 @@
-# Como ler os modelos de mensagem antigos (v1.2)
+# Como ler os modelos de mensagem antigos (v1.3)
 
 Guarde o catálogo antigo **antes** de mexer no número: depois de trocar de empresa ou de conta, ele pode sumir. Tente nesta ordem e pare no primeiro que trouxer a lista completa. Nenhum caminho pede token no chat.
 
@@ -6,7 +6,7 @@ Guarde o catálogo antigo **antes** de mexer no número: depois de trocar de emp
 |---|---|
 | 0. Chave da Meta no plugin (recomendado) | Traz tudo: ID, categoria, status, qualidade e conta de cada modelo, e permite a cópia entre contas do mesmo Meta Business. O gestor de tráfego ou de automações do cliente cria em uns 10 minutos: `chave-da-meta.md`. |
 | 1. Sistema antigo | Funciona no Front (testado: 37 modelos lidos), Kommo e Clint. RD Station, Pipedrive e Datacrazy não entregam modelos pela API. |
-| 2. Conector oficial da Meta | Lista e abre modelos, mas também exige um app da Meta e não copia entre contas. Não testado com conta de cliente. |
+| 2. Conector oficial da Meta | Testado em 22/12/2026 (15 contas, 613 modelos): lê empresas, contas, números e modelos, mas a lista traz só ID, nome, idioma, categoria e status; texto, qualidade e botões só abrindo um modelo por vez, com limite de cerca de 20 leituras por minuto. Não copia entre contas. Serve para poucos modelos. |
 | 3. Prints do cliente | Sempre funciona. |
 | WorkSales | Só para conferir depois de conectar o número. Não é fonte do catálogo antigo. |
 
@@ -20,6 +20,7 @@ Se a chave do sistema antigo está no plugin, leia com `origem_templates`. Traz 
 - Endereço: `https://mcp.facebook.com/whatsapp_business_tools`. Entra com a conta do Facebook, sem chave. Adicionar no Claude: Configurações > Conectores > Adicionar conector personalizado, colar o endereço e clicar em Conectar. No Claude Code: `claude mcp add --transport http whatsapp-meta https://mcp.facebook.com/whatsapp_business_tools` e depois `/mcp`. Guia oficial: https://developers.facebook.com/documentation/mcp/connect-an-mcp-client
 - **O que ele lê:** a lista de modelos de uma conta e o conteúdo de cada um. **Não lê conversas nem histórico de mensagens**: não existe ferramenta para isso, só para enviar.
 - **Por que pode não funcionar:** a Meta diz que a maioria das funções exige ser administrador do Meta Business **e** de um app da Meta com WhatsApp. Quem conectou o WhatsApp por um CRM normalmente não tem esse app; o app é do CRM. Além disso, o conector ainda está em teste e é liberado aos poucos.
+- **O que o teste mostrou (22/12/2026):** funciona com login de administrador. A lista de modelos não traz texto, qualidade nem botões: é preciso abrir um por um, e acima de cerca de 20 leituras por minuto a Meta devolve erro de limite (espere um minuto e continue). Com centenas de modelos, prefira a chave da Meta. O login só enxerga as empresas que a pessoa marcou na tela de permissão; se faltar alguma, refaça o login marcando todas.
 - Teste antes de prometer: peça a lista de empresas e de contas de WhatsApp. Se a lista de modelos vier com erro de permissão ou vazia, vá para o caminho 3 sem insistir.
 - Use só para **ler**. Ele também cria, apaga e envia mensagens: nunca use essas ações na migração.
 

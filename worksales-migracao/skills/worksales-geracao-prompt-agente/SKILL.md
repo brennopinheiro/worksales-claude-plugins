@@ -33,6 +33,8 @@ description: 'Cria ou refaz as instruções de um agente de IA da WorkSales (SDR
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap18-automacoes-chatbots-ia.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
 
@@ -41,12 +43,12 @@ Criar do zero ou refatorar um prompt gigante legado para agentes de SDR, Closer,
 
 ## Pré-requisitos e entradas
 - Papel e objetivo do agente (SDR, Closer, Atendimento, Suporte ou CS) e prompt legado, quando houver.
-- Temas da base e triagem da skill 2.10 (`agentes-ia/base-conhecimento/triagem-contexto-x-base.csv`).
-- Fluxos do Balde 2 (`fluxos/triagem-4-baldes.csv`), quando houver.
+- Temas da base e triagem da skill 2.10 (`3_documentos/base_conhecimento/triagem_contexto_x_base.csv`).
+- Fluxos do Balde 2 (`3_documentos/fluxos/triagem_4_baldes.csv`), quando houver.
 - Consentimento explícito do cliente se for usar amostra de tom do WhatsApp ou conversas reais.
 
 ## Passo a passo executável
-1. **Ler contexto e estado do agente (somente leitura):** chamar `context_read` (principalmente `regras`), `ai_agent_lifecycle_read` (Skills, bases, times e `publish_blockers`) e `ai_agent_design_context_read` (amostra de tom do WhatsApp só com consentimento explícito). Se houver prompt legado, gerar `agentes-ia/prompt/<agente>/diagnostico-prompt-legado.md` separando o que vai para `Contexto > Regras`, Skills, Base (2.10) e System Prompt.
+1. **Ler contexto e estado do agente (somente leitura):** chamar `context_read` (principalmente `regras`), `ai_agent_lifecycle_read` (Skills, bases, times e `publish_blockers`) e `ai_agent_design_context_read` (amostra de tom do WhatsApp só com consentimento explícito). Se houver prompt legado, gerar `3_documentos/agentes_ia/<agente>/diagnostico_prompt_legado.md` separando o que vai para `Contexto > Regras`, Skills, Base (2.10) e System Prompt.
 2. **Validar especialização e 4 camadas (`mapa-camadas-e-tools.md`):** conferir se o agente tem escopo especialista e poucas tools essenciais (ver `references/arquitetura-4-camadas-e-anti-slop.md`). Nunca montar super agente com 20 a 30 tools nem repetir manual de tool no prompt; se acumular papéis ou procedimentos demais (além das 8 Skills revisadas), propor divisão por papel ou fluxo determinístico.
 3. **Escrever `system_prompt.md` enxuto:**
    - Papel e objetivo em 2 a 3 linhas.
