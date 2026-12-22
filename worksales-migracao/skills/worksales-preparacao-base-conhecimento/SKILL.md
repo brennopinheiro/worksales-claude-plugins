@@ -15,7 +15,7 @@ description: 'Transforma os materiais do cliente (PDFs, documentos, páginas de 
 2. Quais produtos e planos estão ativos hoje, com preço e condições?
 3. Tem algo que o agente nunca pode prometer (desconto, prazo, garantia)?
 
-**Quem decide:** O cliente aprova o conteúdo da base e as regras do Contexto. O CS confere na call as contradições encontradas (preço diferente em dois lugares, link velho).
+**Quem decide:** O cliente aprova o conteúdo da base e as regras do Contexto. Mostre ao cliente as contradições encontradas (preço diferente em dois lugares, link velho) para ele resolver.
 
 **Traduza os termos quando aparecerem:**
 - **Base de conhecimento**: o material que o agente consulta para responder.
@@ -31,7 +31,6 @@ description: 'Transforma os materiais do cliente (PDFs, documentos, páginas de 
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook

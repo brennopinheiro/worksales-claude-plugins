@@ -15,7 +15,7 @@ description: 'Encontra os formulários que o cliente usa fora da WorkSales (Type
 2. Algum formulário tem pontuação, perguntas que pulam conforme a resposta ou envia dados para outro sistema?
 3. Quais estão ativos hoje e quais são de campanhas que já acabaram?
 
-**Quem decide:** O cliente decide quais formulários seguem e aprova cada rascunho. O CS confere na call o destino de cada pergunta (Contato ou Card) e o que precisa ser ajustado na tela.
+**Quem decide:** O cliente decide quais formulários seguem e aprova cada rascunho. Mostre ao cliente o destino de cada pergunta (Contato ou Card) e o que ele vai ajustar na tela.
 
 **Traduza os termos quando aparecerem:**
 - **Rascunho**: o formulário fica pronto na WorkSales, mas fora do ar até você aprovar.
@@ -30,7 +30,6 @@ description: 'Encontra os formulários que o cliente usa fora da WorkSales (Type
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook

@@ -15,7 +15,7 @@ description: 'Confere se tudo chegou certo na WorkSales, conduz a decisão de vi
 2. Quem dá a palavra final para virar a chave?
 3. Os pagamentos (Hotmart, Kiwify, Stripe, Asaas) já estão avisando a WorkSales sobre reembolso e atraso?
 
-**Quem decide:** O cliente decide virar a chave e, depois, desligar o sistema antigo; essas decisões são sempre humanas. O CS conduz na call a conferência da amostra e o checklist de virada.
+**Quem decide:** O cliente decide virar a chave e, depois, desligar o sistema antigo; essas decisões são sempre humanas. O cliente confere a amostra e o checklist de virada, com o assistente guiando item por item.
 
 **Traduza os termos quando aparecerem:**
 - **Go/No-Go**: a decisão formal de virar a chave ou esperar, com critérios claros.
@@ -31,7 +31,6 @@ description: 'Confere se tudo chegou certo na WorkSales, conduz a decisão de vi
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook

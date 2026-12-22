@@ -1,6 +1,6 @@
 {
   "name": "worksales-migracao",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "description": "Guia o cliente, passo a passo e em linguagem simples, na migração do CRM antigo para a WorkSales: setup e teste de conexões, desenho da operação, raio-x e limpeza dos dados, carga assistida com prévia e aprovação, canais, formulários, automações, agentes de IA e virada com segurança.",
   "author": {
     "name": "Brenno Pinheiro"
@@ -55,6 +55,12 @@
       "type": "string",
       "title": "Chave do Pipedrive (opcional)",
       "description": "Só se você vem do Pipedrive e não usa o conector oficial. Preferências pessoais > API > copiar o token (de preferência de um administrador).",
+      "sensitive": true
+    },
+    "meta_api_token": {
+      "type": "string",
+      "title": "Chave da Meta (opcional)",
+      "description": "Para ler e copiar os modelos de mensagem do WhatsApp. Quem cria é o administrador do Meta Business (gestor de tráfego ou de automações): Configurações do negócio > Usuários do sistema > Gerar token, com whatsapp_business_management e business_management.",
       "sensitive": true
     }
   }

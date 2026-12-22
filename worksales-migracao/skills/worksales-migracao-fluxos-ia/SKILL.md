@@ -15,7 +15,7 @@ description: 'Levanta as automações, chatbots e agentes que o cliente usa fora
 2. Quais desses robôs realmente estão rodando e trazendo resultado?
 3. Algum faz coisa muito específica, com código ou integrações próprias?
 
-**Quem decide:** O cliente aprova a separação nos 4 destinos e cada rascunho. O CS valida na call os casos de agente de IA e o que fica fora conectado.
+**Quem decide:** O cliente aprova a separação nos 4 destinos e cada rascunho. Mostre ao cliente os casos de agente de IA e o que fica fora conectado, para ele confirmar.
 
 **Traduza os termos quando aparecerem:**
 - **Automação**: regra fixa, "quando acontecer X, faça Y".
@@ -31,7 +31,6 @@ description: 'Levanta as automações, chatbots e agentes que o cliente usa fora
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook

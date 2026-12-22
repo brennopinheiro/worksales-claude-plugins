@@ -17,7 +17,7 @@ description: 'Monta na conta WorkSales o que foi aprovado (pipelines, etapas, ca
 2. Quem do seu time vai subir as planilhas? Precisa ser dono ou administrador da conta WorkSales.
 3. Qual é a data e hora do corte? (Tudo que entrar no sistema antigo depois disso vai no último lote.)
 
-**Quem decide e quem faz:** O cliente aprova cada prévia de estrutura e **sobe os dados na tela de importação**. O assistente prepara as planilhas e confere cada lote. O especialista em migração valida as planilhas e acompanha o piloto na call.
+**Quem decide e quem faz:** O cliente aprova cada prévia de estrutura e **sobe os dados na tela de importação**. O assistente prepara as planilhas e confere cada lote.
 
 **Traduza os termos quando aparecerem:**
 - **Prévia**: o resumo do que vai mudar, antes de mudar.
@@ -33,7 +33,6 @@ description: 'Monta na conta WorkSales o que foi aprovado (pipelines, etapas, ca
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook

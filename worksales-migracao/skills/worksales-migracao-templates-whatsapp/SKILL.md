@@ -3,7 +3,7 @@ name: worksales-migracao-templates-whatsapp
 description: 'Audita os modelos de mensagem do WhatsApp oficial (templates) da conta do cliente, descarta os que não servem, leva ou recria os que ficam e acompanha a aprovação na Meta, para que tudo esteja aprovado antes da virada. Use quando o cliente perguntar "meus templates do WhatsApp", "modelos de mensagem aprovados", "vou perder meus templates", ou quando houver WhatsApp API oficial na operação.'
 ---
 
-# WorkSales Migração: Templates de WhatsApp (API Oficial) (v1.0)
+# WorkSales Migração: Templates de WhatsApp (API Oficial) (v1.1)
 
 ## Como conduzir a conversa
 **Onde estamos:** Frente paralela B · Modelos de mensagem do WhatsApp.
@@ -13,9 +13,9 @@ description: 'Audita os modelos de mensagem do WhatsApp oficial (templates) da c
 **Pergunte, uma por vez:**
 1. Vocês usam a API oficial do WhatsApp? Por qual empresa?
 2. Quais mensagens automáticas vocês mandam hoje (boas-vindas, lembrete, cobrança, recuperação)?
-3. Quem consegue entrar no Meta Business para revisar e enviar os modelos? (Essa pessoa também pode ligar o conector oficial da Meta para eu ler os modelos antigos.)
+3. Quem administra o Meta Business de vocês? Normalmente é o gestor de tráfego ou de automações. Essa pessoa cria, uma vez só, a chave da Meta que me deixa ler todos os modelos e copiá-los para a conta nova.
 
-**Quem decide:** O cliente decide quais modelos ficam e envia cada um para a Meta pela tela da WorkSales. O CS confere na call a categoria e as variáveis dos modelos.
+**Quem decide e quem faz:** O cliente faz tudo: cria a chave da Meta, decide quais modelos ficam, aprova a cópia e envia os rascunhos para a Meta pela tela da WorkSales. O assistente lê, monta a planilha, mostra cada prévia e confere. Antes de cada envio, mostre ao cliente a categoria e as variáveis do modelo para ele conferir.
 
 **Traduza os termos quando aparecerem:**
 - **Template (modelo)**: mensagem pré-aprovada pela Meta para iniciar conversa.
@@ -30,7 +30,6 @@ description: 'Audita os modelos de mensagem do WhatsApp oficial (templates) da c
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook
@@ -41,28 +40,28 @@ Auditar o catálogo de templates de WhatsApp da API oficial do cliente, eliminar
 
 ## Pré-requisitos e entradas
 - Identificação da conta de mensagens (WABA) de origem, da conta que a WorkSales vai usar e do Meta Business de cada uma.
-- Catálogo antigo guardado antes de mexer no número, lido sem pedir token: pelo sistema antigo, pelo conector oficial da Meta ou por prints do cliente, nesta ordem. Nunca assuma que os modelos aparecem na WorkSales ao conectar o número: confira. Como fazer cada um em `references/ler-modelos-antigos.md`.
+- Catálogo antigo guardado antes de mexer no número. Caminho recomendado: chave da Meta no campo do plugin (`references/chave-da-meta.md`). Sem ela: sistema antigo, conector oficial da Meta ou prints, nesta ordem. Token nunca no chat. Nunca assuma que os modelos aparecem na WorkSales ao conectar o número: confira. Como fazer cada um em `references/ler-modelos-antigos.md`.
 - Lista de automações, cadências e campanhas que dependem de cada template.
 
 ## Passo a passo executável
-1. **Guardar o catálogo antigo e ler destino (somente leitura):** primeiro salve o catálogo antigo (`references/ler-modelos-antigos.md`). no novo modelo da Meta (23/09/2026), templates ficam na conta de mensagens (separada do número). Consultar `whatsapp_template_catalog_read` (filtros `account_id`, `status`, `query`), `automation_catalog_read` e `campaign_whatsapp_read` na WorkSales.
-2. **Auditar origem e classificar (`06-canais-comportamento/templates-whatsapp/catalogo-origem.csv` e `triagem-templates.csv`):** puxar `name`, `language`, `category`, `components`, `status`, `quality_score`, `rejected_reason`, `previous_category` e `correct_category`. Cruzar com uso real e classificar: `migra`, `recria como rascunho` ou `descarta` (duplicados, campanhas antigas, rejeitados sem uso). Identificar o cenário (A, B ou C) e fechar gate `templates_whatsapp_auditados`.
+1. **Guardar o catálogo antigo e ler destino (somente leitura):** primeiro salve o catálogo antigo (`references/ler-modelos-antigos.md`); com a chave da Meta, use `meta_contas` e `meta_modelos`. No novo modelo da Meta (23/09/2026), templates ficam na conta de mensagens (separada do número). Consultar `whatsapp_template_catalog_read` (filtros `account_id`, `status`, `query`), `automation_catalog_read` e `campaign_whatsapp_read` na WorkSales.
+2. **Montar a planilha e classificar (`06-canais-comportamento/templates-whatsapp/planilha-modelos.csv`, colunas em `references/planilha-modelos.md`):** puxar `name`, `language`, `category`, `components`, `status`, `quality_score`, `rejected_reason`, `previous_category` e `correct_category`. Cruzar com uso real e classificar: `migra`, `recria como rascunho` ou `descarta` (duplicados, campanhas antigas, rejeitados sem uso). Identificar o cenário (A, B ou C) e fechar gate `templates_whatsapp_auditados`.
 3. **Executar o cenário escolhido** (ver `references/cenarios-templates-whatsapp.md`):
    - **Cenário A (mesma conta de mensagens):** conferir na WorkSales via `whatsapp_template_catalog_read`; recriar como rascunho apenas o que faltar ou estiver rejeitado.
-   - **Cenário B (entre WABAs do mesmo Meta Business):** só com o time técnico da WorkSales e após ok explícito (sem isso, siga como C), copiar elegíveis (`APPROVED` com qualidade `GREEN` ou `UNKNOWN`) via `POST /{destination_waba_id}/migrate_message_templates` em lotes de até 500; ler `migrated_templates` e `failed_templates` (`failed-templates.csv`); corrigir categoria/formatação e recriar os que falharam como rascunho ou reenviar com `template_ids`. Lembrar que duplicados passam por rechecagem de categoria e iniciam com qualidade `UNKNOWN` por 24h.
+   - **Cenário B (entre contas de WhatsApp do mesmo Meta Business):** com a chave da Meta, o cliente copia os elegíveis (`APPROVED` com qualidade `GREEN` ou `UNKNOWN`) com `meta_modelos_copiar`: primeiro a prévia, depois `confirmar: true` só após o sim. Gravar IDs novos e falhas na planilha; cada falha é corrigida e copiada de novo (`modelo_ids`) ou recriada como rascunho. Explique que a Meta recria (não move), que as cópias têm IDs novos e começam com qualidade `UNKNOWN` por 24h. Sem a chave, siga como C.
    - **Cenário C (troca de Meta Business ou limpeza de legado):** filtrar só o que performa, limpar variáveis/categoria/botões e preparar rascunhos.
 4. **Subir rascunhos na WorkSales (somente após aprovação explícita):** chamar `whatsapp_template_draft_create` (`account_id`, `name`, `language`, `category`, `components`) com prévia e confirmação humana, e reler via `whatsapp_template_catalog_read`.
-5. **Revisão humana na Meta e validação pré-Dia D:** orientar o humano a revisar e enviar cada rascunho para a Meta **visualmente na tela do canal da WorkSales** (o MCP não submete nem aprova na Meta). Acompanhar `status-aprovacao.csv` via `whatsapp_template_catalog_read` até 100% dos necessários estarem `approved` (gate `templates_whatsapp_aprovados`).
+5. **Revisão do cliente na Meta e validação pré-Dia D:** orientar o cliente a revisar e enviar cada rascunho para a Meta **visualmente na tela do canal da WorkSales** (o MCP não submete nem aprova na Meta). Acompanhar a coluna `destino_status` da planilha via `whatsapp_template_catalog_read` até 100% dos necessários estarem `approved` (gate `templates_whatsapp_aprovados`).
 
 ## Regras invioláveis
-- Leitura é livre; **nunca chamar `whatsapp_template_draft_create` ou a Template Migration API da Meta sem aprovação explícita** + releitura pelo MCP.
+- Leitura é livre; **nunca chamar `whatsapp_template_draft_create` nem `meta_modelos_copiar` com `confirmar: true` sem a prévia e o sim do cliente** + releitura.
 - O MCP **não envia nem aprova templates na Meta**; nunca afirmar que submeteu um template à Meta.
 - Não contar com duplicação automática de templates na migração de número entre parceiros.
 - Bloquear `automation_publish` e `campaign_whatsapp_draft_save` enquanto qualquer template necessário não estiver `approved`.
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- `catalogo-origem.csv`, `triagem-templates.csv`, cenário justificado e `status-aprovacao.csv` salvos.
+- `planilha-modelos.csv` completa (origem, decisão e destino) e cenário justificado.
 - Todos os `failed_templates` (se cenário B) e rejeitados tratados.
 - 100% dos templates usados por automações e disparos confirmados como `approved` em `whatsapp_template_catalog_read` antes do Dia D.
 

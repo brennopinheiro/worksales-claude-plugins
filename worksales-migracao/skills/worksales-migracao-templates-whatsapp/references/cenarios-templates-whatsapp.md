@@ -1,23 +1,35 @@
-# Cenários A, B e C de Migração de Templates WhatsApp (v1.0)
+# Cenários A, B e C de Migração de Templates WhatsApp (v1.1)
+
+Quem executa cada passo é o cliente, com o assistente guiando. Tudo é registrado em `planilha-modelos.md`.
 
 ## Regra de ouro [FATO]
+
 - `automation_publish` bloqueia automações com template não aprovado pela Meta.
 - `campaign_whatsapp_draft_save` exige template `approved`.
-- `whatsapp_template_draft_create` cria apenas **rascunho** no editor oficial; revisão e envio à Meta são visuais na tela do canal.
+- `whatsapp_template_draft_create` cria apenas **rascunho** no editor oficial; revisão e envio à Meta são feitos pelo cliente na tela do canal.
 
 ## Cenário A: Mesma conta de mensagens (WABA)
-1. Confirmar que a WABA conectada à WorkSales é a mesma que guarda os templates.
-2. Listar os modelos antigos pelos caminhos de `ler-modelos-antigos.md`.
-3. Conferir via `whatsapp_template_catalog_read`; recriar via `whatsapp_template_draft_create` apenas ausentes ou rejeitados.
 
-## Cenário B: Duas WABAs no mesmo Meta Business
-1. Conferir limite de templates e método de pagamento no destino.
-2. Filtrar elegíveis: `status: APPROVED` e `quality_score` `GREEN` ou `UNKNOWN`.
-3. Copiar em lotes de até 500: `POST /{destination_waba_id}/migrate_message_templates` (`source_waba_id`, `page_number`, `count <= 500`, `template_ids <= 500`).
-4. Tratar `failed_templates` (ex.: "Incorrect category", "Formatting error - dangling parameter") corrigindo e recriando via `whatsapp_template_draft_create` ou repetindo com `template_ids`.
-5. Conferir rechecagem de categoria (`status: rejected`) e qualidade `UNKNOWN` nas primeiras 24h (rampa de 2 a 4 semanas).
+1. Confirmar com `meta_contas` (ou com o cliente) que a conta de WhatsApp conectada à WorkSales é a mesma que guarda os modelos.
+2. Conferir via `whatsapp_template_catalog_read`; recriar via `whatsapp_template_draft_create` apenas ausentes ou rejeitados.
+
+## Cenário B: Duas contas de WhatsApp no mesmo Meta Business
+
+Exige a chave da Meta no plugin (`chave-da-meta.md`), com o usuário do sistema ligado às duas contas.
+
+**Explique ao cliente antes:** "A Meta faz cópias dos seus modelos aprovados na conta nova. Os originais continuam onde estão. As cópias ganham IDs novos, podem passar por nova checagem de categoria e começam com qualidade em avaliação. Só são copiados os aprovados sem alerta de qualidade; os outros, se ainda fizerem falta, viram rascunho."
+
+1. Conferir no destino o limite de modelos e a forma de pagamento (sem ela, a conta não envia modelos).
+2. Prévia: `meta_modelos_copiar` sem `confirmar` mostra o que vai e o que não entra. Mostre ao cliente em palavras simples e espere o sim.
+3. Cópia: `meta_modelos_copiar` com `confirmar: true`. Mais de 500 modelos: um pedido por bloco (`pagina` 0, 1...). Se demorar e der erro de tempo, reduza `quantidade`.
+4. Falhas: cada uma vem com motivo e o que fazer. "Incorrect category": acertar a categoria. "Formatting error - dangling parameter": variável solta no começo ou no fim do texto. O cliente escolhe corrigir e copiar de novo só esses (`modelo_ids`) ou recriar como rascunho na WorkSales.
+5. Gravar IDs novos e falhas na planilha. Acompanhar a rechecagem de categoria (`rejected`) e a qualidade `UNKNOWN` nas primeiras 24h.
+6. Automações e disparos que usavam o modelo antigo passam a usar o novo, só depois de aprovado.
 
 ## Cenário C: Troca de Meta Business ou limpeza de legado
-1. Guardar o catálogo antigo antes de perder acesso (caminhos de `ler-modelos-antigos.md`).
+
+A cópia da Meta não funciona entre empresas diferentes.
+
+1. Guardar o catálogo antigo antes de perder acesso (`ler-modelos-antigos.md`).
 2. Descartar duplicados, campanhas encerradas e rejeitados antigos; limpar variáveis, categoria e botões.
-3. Subir rascunhos via `whatsapp_template_draft_create` (1 por template, com confirmação humana) e enviar na tela do canal.
+3. Subir rascunhos via `whatsapp_template_draft_create` (1 por modelo, com prévia e sim do cliente) e o cliente envia na tela do canal.

@@ -14,7 +14,8 @@
         "x-clint-token": "${user_config.clint_api_token}",
         "x-datacrazy-token": "${user_config.datacrazy_api_token}",
         "x-rdstation-token": "${user_config.rdstation_api_token}",
-        "x-pipedrive-token": "${user_config.pipedrive_api_token}"
+        "x-pipedrive-token": "${user_config.pipedrive_api_token}",
+        "x-meta-token": "${user_config.meta_api_token}"
       }
     }
   }

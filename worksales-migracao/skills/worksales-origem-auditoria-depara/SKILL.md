@@ -15,7 +15,7 @@ description: 'Faz o raio-x dos dados do CRM antigo (exports ou conexão de leitu
 2. Quem do time usa esse sistema no dia a dia e pode me explicar o que significa cada coluna e tag estranha?
 3. Tem alguma informação que vocês consideram sagrada e não pode se perder?
 
-**Quem decide:** O cliente (dono do negócio) aprova o mapa de/para. O CS confere na call as transformações delicadas: colunas de espera, pipelines por campanha, tags de estado e opt-outs.
+**Quem decide:** O cliente (dono do negócio) aprova o mapa de/para. Antes de aprovar, mostre ao cliente as transformações delicadas: colunas de espera, pipelines por campanha, tags de estado e opt-outs.
 
 **Traduza os termos quando aparecerem:**
 - **De/para**: a tabela que diz "isto do sistema antigo vira aquilo na WorkSales".
@@ -31,7 +31,6 @@ description: 'Faz o raio-x dos dados do CRM antigo (exports ou conexão de leitu
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook

@@ -15,7 +15,7 @@ description: 'Limpa e prepara os dados antes de entrar na WorkSales: junta dupli
 2. Até quantos dias atrás uma negociação ainda conta como viva? (O comum é 30 a 60 dias.)
 3. Você tem lista de quem pediu para não receber mensagens ou e-mails? Ela entra protegida.
 
-**Quem decide:** O cliente aprova as regras de conflito e a lista de quem não quer receber mensagens. O CS valida na call os números da amostra antes de seguir.
+**Quem decide:** O cliente aprova as regras de conflito e a lista de quem não quer receber mensagens. Antes de seguir, mostre ao cliente os números da amostra para ele conferir.
 
 **Traduza os termos quando aparecerem:**
 - **Duplicado**: a mesma pessoa cadastrada mais de uma vez.
@@ -31,7 +31,6 @@ description: 'Limpa e prepara os dados antes de entrar na WorkSales: junta dupli
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook

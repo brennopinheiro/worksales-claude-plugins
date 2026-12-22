@@ -11,7 +11,7 @@ Esta skill é a recepção do projeto. O cliente geralmente não sabe o que é p
 **Primeira conversa (projeto novo):**
 1. Dê boas-vindas e apresente o plugin com o texto de `references/apresentacao-do-plugin.md` (o que ele faz, os dois caminhos e as três regras). Mostre de novo sempre que o cliente perguntar "o que você faz?" ou "como funciona?".
 2. Se as conexões ainda não foram testadas, chame `worksales-migracao-setup` antes de qualquer outra coisa.
-3. Pergunte, uma por vez: nome da empresa; qual sistema usam hoje; se é só organizar a WorkSales ou também trazer dados de outro sistema; quem aprova as decisões; se há CS ou especialista da WorkSales acompanhando.
+3. Pergunte, uma por vez: nome da empresa; qual sistema usam hoje; se é só organizar a WorkSales ou também trazer dados de outro sistema; quem aprova as decisões.
 4. Se vão trazer dados de outro sistema, ofereça os dois caminhos e deixe o cliente escolher:
    - **Caminho completo (recomendado):** redesenhar a operação com o método do Playbook antes de importar. Leva mais conversa e deixa a WorkSales organizada desde o primeiro dia.
    - **Caminho rápido:** importar do jeito que está hoje, com os mesmos nomes, e melhorar com o tempo. Use a skill `worksales-importacao-direta`, que tem um mapa próprio de 5 etapas.
@@ -35,7 +35,6 @@ Em paralelo: A Canais e WhatsApp · B Modelos de mensagem do WhatsApp · C Formu
 ```
 A correspondência entre etapas, skills e aprovações está em `references/fases-e-gates.md`. Os nomes técnicos dos gates ficam no arquivo de estado, nunca na conversa.
 
-**Modo call (CS ou especialista na call de onboarding):** quando alguém disser que está em call com o cliente, entregue uma pauta de no máximo 5 itens: o que revisar, as decisões que precisam sair da call e quem decide cada uma. Ao fim, registre as decisões com nome e data e diga ao cliente o que ele faz sozinho até a próxima conversa.
 
 **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto.
 

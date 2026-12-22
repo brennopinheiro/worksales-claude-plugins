@@ -17,7 +17,7 @@ description: 'Desenha com o cliente como a operação comercial vai funcionar na
 4. O que acontece depois da venda (onboarding, acompanhamento, renovação)?
 5. Onde hoje mais se perde venda ou se esquece de alguém?
 
-**Quem decide:** O cliente aprova o desenho final da operação. O CS ou especialista valida na call o número de pipelines (teste das 6 coisas), o ciclo de vida e os campos do Card.
+**Quem decide:** O cliente aprova o desenho final da operação. O assistente aplica o teste das 6 coisas ao número de pipelines, ao ciclo de vida e aos campos do Card e explica o resultado ao cliente.
 
 **Traduza os termos quando aparecerem:**
 - **Pipeline**: o caminho que um tipo de atendimento percorre, do começo ao fim.
@@ -35,7 +35,6 @@ description: 'Desenha com o cliente como a operação comercial vai funcionar na
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook

@@ -16,7 +16,7 @@ description: 'Planeja os canais na mudança: WhatsApp (app Business, API oficial
 3. As conversas antigas precisam vir para a WorkSales, ficar guardadas fora ou podem ficar para trás?
 4. Vocês usam Instagram Direct e e-mail com clientes? Por qual domínio enviam e-mail?
 
-**Quem decide:** O cliente decide o destino do histórico e o plano do número. O CS valida na call o modelo de conta Meta e o teste com mensagem real depois de conectar.
+**Quem decide:** O cliente decide o destino do histórico e o plano do número. O cliente confere o modelo de conta da Meta e faz o teste com mensagem real depois de conectar, com o assistente guiando.
 
 **Traduza os termos quando aparecerem:**
 - **Coexistência**: usar o mesmo número no app Business e na WorkSales ao mesmo tempo.
@@ -32,7 +32,6 @@ description: 'Planeja os canais na mudança: WhatsApp (app Business, API oficial
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook

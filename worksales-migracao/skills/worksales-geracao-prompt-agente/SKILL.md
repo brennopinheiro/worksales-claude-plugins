@@ -15,7 +15,7 @@ description: 'Cria ou refaz as instruções de um agente de IA da WorkSales (SDR
 2. Quando ele deve passar para uma pessoa do time?
 3. Posso usar conversas reais de vocês como exemplo de tom? (Só com a sua autorização.)
 
-**Quem decide:** O cliente aprova as instruções e o resultado dos testes. O CS acompanha na call os testes de objeção, de pergunta fora do assunto e de passagem para humano.
+**Quem decide:** O cliente aprova as instruções e o resultado dos testes. O cliente faz os testes de objeção, de pergunta fora do assunto e de passagem para humano, com o roteiro que o assistente prepara.
 
 **Traduza os termos quando aparecerem:**
 - **Prompt**: as instruções que dizem ao agente quem ele é e como se comporta.
@@ -31,7 +31,6 @@ description: 'Cria ou refaz as instruções de um agente de IA da WorkSales (SDR
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook

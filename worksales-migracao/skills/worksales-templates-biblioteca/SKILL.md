@@ -15,7 +15,7 @@ description: 'Oferece modelos prontos de pipeline (vendas, onboarding, CS, cobra
 2. Além de vender, quais rotinas você quer acompanhar (onboarding, suporte, cobrança, renovação)?
 3. Qual nome as pessoas do time usam para cada etapa hoje? (Mantemos o vocabulário de vocês quando não for um problema.)
 
-**Quem decide:** O cliente escolhe o modelo e aprova os ajustes. O CS confere se os ajustes não quebram as regras do guia (etapa por marco, estado em campo, lançamento como campanha).
+**Quem decide:** O cliente escolhe o modelo e aprova os ajustes. Antes de aprovar, o assistente confere se os ajustes não quebram as regras do guia (etapa por marco, estado em campo, lançamento como campanha) e explica ao cliente.
 
 **Traduza os termos quando aparecerem:**
 - **Modelo**: um desenho de pipeline pronto para adaptar, não algo que já vai para a conta.
@@ -31,7 +31,6 @@ description: 'Oferece modelos prontos de pipeline (vendas, onboarding, CS, cobra
 - Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
-- **Modo call:** se o CS ou especialista disser que está em call com o cliente, entregue uma pauta curta com as decisões que precisam sair da call, registre quem decidiu e siga com o cliente depois.
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
 ## Base no playbook

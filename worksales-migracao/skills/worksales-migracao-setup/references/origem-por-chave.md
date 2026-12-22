@@ -5,7 +5,7 @@ O plugin traz o conector `origem` (`https://mcp-origem.worksales.app/mcp`). Ele 
 ## Como o cliente coloca a chave (nunca no chat)
 1. Gerar a chave no sistema dele (tabela abaixo). Peça a de um administrador: a chave enxerga só o que o dono dela vê.
 2. **Claude (aba Code ou Claude Code):** digitar `/plugin configure worksales-migracao@worksales`, colar a chave no campo do sistema dele e salvar. Kommo também pede o endereço da conta (só o começo, ex.: `minhaempresa`). Depois, digitar `/mcp` e reconectar `origem`.
-3. **Codex:** o técnico guarda a chave na variável de ambiente do sistema (`FRONT_API_TOKEN`, `KOMMO_API_TOKEN` + `KOMMO_SUBDOMINIO`, `CLINT_API_TOKEN`, `DATACRAZY_API_TOKEN`, `RDSTATION_API_TOKEN` ou `PIPEDRIVE_API_TOKEN`) antes de abrir o Codex.
+3. **Codex:** o cliente guarda a chave na variável de ambiente do sistema (`FRONT_API_TOKEN`, `KOMMO_API_TOKEN` + `KOMMO_SUBDOMINIO`, `CLINT_API_TOKEN`, `DATACRAZY_API_TOKEN`, `RDSTATION_API_TOKEN` ou `PIPEDRIVE_API_TOKEN`; a da Meta em `META_API_TOKEN`) antes de abrir o Codex.
 4. ChatGPT no navegador e Cowork sem o campo: usar a exportação em planilha (Caminho C).
 
 | Sistema | Onde gera a chave |
@@ -16,6 +16,8 @@ O plugin traz o conector `origem` (`https://mcp-origem.worksales.app/mcp`). Ele 
 | Datacrazy | Configurações › Chaves de API › Criar nova chave, com data de expiração (aparece uma vez só). |
 | RD Station CRM | Nome no canto superior direito › Perfil › Token da instância › Gerar Token › copiar. |
 | Pipedrive | Preferências pessoais › API › copiar o token. Prefira o conector oficial do Pipedrive (botão Conectar). |
+
+**Chave da Meta (modelos do WhatsApp):** campo próprio, **Chave da Meta**, que vale junto com a do CRM. Quem cria é o gestor de tráfego ou de automações do cliente; passo a passo em `worksales-migracao-templates-whatsapp/references/chave-da-meta.md`. Com ela, `origem_conexao` mostra `meta_conectada: true` e aparecem `meta_contas`, `meta_modelos` e `meta_modelos_copiar`.
 
 Nenhum desses sistemas tem chave só de leitura: o conector só faz leitura, mas a chave em si pode tudo. Peça ao cliente para apagar a chave depois da virada.
 

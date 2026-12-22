@@ -1,13 +1,17 @@
-# Como ler os modelos de mensagem antigos (v1.1)
+# Como ler os modelos de mensagem antigos (v1.2)
 
 Guarde o catálogo antigo **antes** de mexer no número: depois de trocar de empresa ou de conta, ele pode sumir. Tente nesta ordem e pare no primeiro que trouxer a lista completa. Nenhum caminho pede token no chat.
 
 | Caminho | Situação |
 |---|---|
+| 0. Chave da Meta no plugin (recomendado) | Traz tudo: ID, categoria, status, qualidade e conta de cada modelo, e permite a cópia entre contas do mesmo Meta Business. O gestor de tráfego ou de automações do cliente cria em uns 10 minutos: `chave-da-meta.md`. |
 | 1. Sistema antigo | Funciona no Front (testado: 37 modelos lidos), Kommo e Clint. RD Station, Pipedrive e Datacrazy não entregam modelos pela API. |
-| 2. Conector oficial da Meta | Tem a função de listar e abrir modelos, mas pode não funcionar para o cliente (veja abaixo). Não testado com conta de cliente. |
+| 2. Conector oficial da Meta | Lista e abre modelos, mas também exige um app da Meta e não copia entre contas. Não testado com conta de cliente. |
 | 3. Prints do cliente | Sempre funciona. |
 | WorkSales | Só para conferir depois de conectar o número. Não é fonte do catálogo antigo. |
+
+## 0. Pela chave da Meta
+Com a chave no campo do plugin, leia `meta_contas` (empresas, contas de WhatsApp e números) e `meta_modelos` de cada conta, e monte a planilha (`planilha-modelos.md`).
 
 ## 1. Pelo sistema antigo
 Se a chave do sistema antigo está no plugin, leia com `origem_templates`. Traz nome, texto e canal de cada modelo. Respostas rápidas sem canal não são modelos da Meta: separe na triagem. Se o sistema não trouxer categoria, idioma ou status, complete pelo caminho 2 ou 3.
@@ -26,4 +30,4 @@ Peça para abrir o Gerenciador do WhatsApp (business.facebook.com > WhatsApp > M
 Os modelos ficam guardados na conta de WhatsApp da Meta, não no número. **Não assuma que eles aparecem na WorkSales**: isso só acontece quando a WorkSales é ligada à mesma conta de WhatsApp em que os modelos foram criados, e nem sempre é o caso (por exemplo, quando a conta antiga pertence ao CRM ou o número muda de conta na migração). Depois de conectar, leia com `whatsapp_template_catalog_read` e compare com o catálogo guardado: o que faltar é recriado como rascunho.
 
 ## Cenário B (copiar entre contas da mesma empresa)
-A cópia em lote da Meta (`migrate_message_templates`) exige acesso técnico à conta. Faça só com o time técnico da WorkSales e com o ok do cliente. Sem isso, trate como Cenário C: recrie como rascunho na WorkSales o que vale a pena manter.
+A cópia em lote da Meta só existe pela chave da Meta. O próprio cliente faz, pelo plugin, depois de ver a prévia: `cenarios-templates-whatsapp.md`. Sem a chave, trate como Cenário C: recrie como rascunho na WorkSales o que vale a pena manter.
