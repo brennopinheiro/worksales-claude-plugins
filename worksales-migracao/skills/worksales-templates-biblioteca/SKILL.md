@@ -33,7 +33,7 @@ description: 'Oferece modelos prontos de pipeline (vendas, onboarding, CS, cobra
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
-**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). **Trava:** antes de qualquer leitura ou pergunta, confira se a pasta existe e se o `estado_do_projeto.yaml` tem o gate `conexoes_testadas`. Se faltar qualquer um, pare e chame `worksales-migracao-setup`, mesmo que o pedido seja direto. Nunca grave em pasta temporária, de notas ou de outro projeto. **Onde parou:** depois de cada passo concluído ou resposta do cliente que muda o rumo, regrave, no bloco `onde_parou` do `estado_do_projeto.yaml`, só a entrada desta conversa (skill, passo, feito, próximo, pendente do cliente, data e hora). É ele que deixa o cliente parar a qualquer momento e voltar com `/worksales-migracao:onde-paramos` exatamente do mesmo ponto. Nunca peça print de tela ao cliente: use a leitura do conector, a exportação do sistema ou peça para ele descrever em poucas palavras. O que a leitura não traz (chatbots, sequências, automações, regras de distribuição) não se pede no raio-x: fica para a etapa de automações (`worksales-migracao-fluxos-ia`). Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap10-modelos-por-funil.md`, `references/cap10b-mapa-6-faixas.md`, `references/cap10c-catalogo-alem-de-vendas.md`, `references/cap19-biblioteca-templates.md`, `references/anexo-a-csvs.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
@@ -59,7 +59,7 @@ Fornecer e instanciar modelos padronizados de pipelines (vendas e além de venda
 4. **Aplicar regra especial de Lançamento e Inadimplência:**
    - Lançamento: Modelo Híbrido (pré-pipeline no Contato + pipeline de recuperação de carrinho opcional sem colunas de Inscrito/Engajado).
    - Inadimplência: ao regularizar, atualizar campo `status_cliente_prd` de `inadimplente` para `ativo`, nunca remover tag cumulativa.
-5. **Gerar artefatos finais:** entregar em YAML (fonte de verdade) e CSV (separador `;`, UTF-8 com BOM) para revisão do cliente ou pacote `especificacao-nativa/` para produto.
+5. **Gerar artefatos finais:** passar o modelo adaptado para as abas `pipelines`, `campos` e `tags` da `controle_migracao.xlsx` (é a versão que o cliente lê e aprova). Detalhes longos ficam em `3_documentos/planta_casa_nova/`.
 
 ## Regras invioláveis
 - Esta skill trabalha **somente com arquivos** (e leitura opcional via `crm_pipeline_setup_read`). Nunca aplica template direto na WorkSales.
@@ -69,7 +69,7 @@ Fornecer e instanciar modelos padronizados de pipelines (vendas e além de venda
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- Todos os templates necessários instanciados em `3_documentos/planta_casa_nova/` com ajustes do cliente registrados.
+- Todos os templates necessários nas abas `pipelines`, `campos` e `tags` da `controle_migracao.xlsx`, com ajustes do cliente registrados.
 - Zero violação do Cap. 9 (tags cumulativas) e do Cap. 7 (lifecycle em 3 camadas).
 - Todos os campos classificados em Contato ou Card com `status_existencia`.
 - Mapa de 6 faixas gerado para cada pipeline escolhida.

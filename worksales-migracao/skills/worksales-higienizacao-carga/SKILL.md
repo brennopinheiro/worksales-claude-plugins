@@ -11,9 +11,10 @@ description: 'Limpa e prepara os dados antes de entrar na WorkSales: junta dupli
 **Abra assim:** "Antes de importar, vamos limpar. Vou juntar contatos repetidos, arrumar telefones e separar o que ainda está vivo do que é só histórico. Nada entra na WorkSales nesta etapa: eu gero as planilhas e você aprova as regras. Depois, quem sobe as planilhas é você, na tela de importação."
 
 **Pergunte, uma por vez:**
-1. Quando dois cadastros da mesma pessoa discordam, qual vale mais: o de quem já comprou, o mais completo ou o mais recente? (O padrão é nessa ordem.)
-2. Até quantos dias atrás uma negociação ainda conta como viva? (O comum é 30 a 60 dias.)
-3. Você tem lista de quem pediu para não receber mensagens ou e-mails? Ela entra protegida.
+1. Agora sim: exporte do sistema antigo os contatos, as oportunidades e, se formos levar o histórico, as conversas, e salve em `1_sistema_antigo/` sem mexer nos arquivos. (É a primeira vez que pedimos dados de pessoas; a estrutura já está aprovada.)
+2. Quando dois cadastros da mesma pessoa discordam, qual vale mais: o de quem já comprou, o mais completo ou o mais recente? (O padrão é nessa ordem.)
+3. Até quantos dias atrás uma negociação ainda conta como viva? (O comum é 30 a 60 dias.)
+4. Você tem lista de quem pediu para não receber mensagens ou e-mails? Ela entra protegida.
 
 **Quem decide:** O cliente aprova as regras de conflito e a lista de quem não quer receber mensagens. Antes de seguir, mostre ao cliente os números da amostra para ele conferir.
 
@@ -33,7 +34,7 @@ description: 'Limpa e prepara os dados antes de entrar na WorkSales: junta dupli
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
-**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). **Trava:** antes de qualquer leitura ou pergunta, confira se a pasta existe e se o `estado_do_projeto.yaml` tem o gate `conexoes_testadas`. Se faltar qualquer um, pare e chame `worksales-migracao-setup`, mesmo que o pedido seja direto. Nunca grave em pasta temporária, de notas ou de outro projeto. **Onde parou:** depois de cada passo concluído ou resposta do cliente que muda o rumo, regrave, no bloco `onde_parou` do `estado_do_projeto.yaml`, só a entrada desta conversa (skill, passo, feito, próximo, pendente do cliente, data e hora). É ele que deixa o cliente parar a qualquer momento e voltar com `/worksales-migracao:onde-paramos` exatamente do mesmo ponto. Nunca peça print de tela ao cliente: use a leitura do conector, a exportação do sistema ou peça para ele descrever em poucas palavras. O que a leitura não traz (chatbots, sequências, automações, regras de distribuição) não se pede no raio-x: fica para a etapa de automações (`worksales-migracao-fluxos-ia`). Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap15-migracao.md`, `references/cap16-canais-consentimento.md`, `references/anexo-a-csvs.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
@@ -43,7 +44,7 @@ Transformar os exports brutos da origem em arquivos limpos, deduplicados e valid
 
 ## Pré-requisitos e entradas
 - Aba `de_para` da `controle_migracao.xlsx` assinado (gate `depara_assinado`).
-- Exports intocados em `1_sistema_antigo/leitura/`.
+- Exportação de contatos, oportunidades e conversas, pedida nesta etapa (nunca antes), intocada em `1_sistema_antigo/`.
 - Regras de consentimento/LGPD e lista de supressão do cliente.
 - Decisão da regra dos 3 baldes do Dia D (vivos abertos, encerrados recentes e arquivo histórico).
 
@@ -54,7 +55,7 @@ Transformar os exports brutos da origem em arquivos limpos, deduplicados e valid
    - Aplicar regra de sobrevivência em conflito: 1º registro com compra/cliente confirmado; 2º campo mais completo; 3º mais recente. Conflitos de significado vão para `2_importacao_worksales/conferencia/conflitos.csv` com decisão humana.
 3. **Aplicar a regra dos 3 baldes do Dia D:** separar Cards vivos (ex.: 30 a 60 dias, entram abertos com dono), encerrados recentes (para métricas/cohort) e legado morto (arquivado fora, sem poluir o Kanban). Remover dados de teste e inativos.
 4. **Garantir consentimento e opt-out:** gerar `2_importacao_worksales/conferencia/consentimento.csv` mapeando opt-in, opt-out e supressão por canal para a privacidade nativa `crm_contact_privacy`. Nunca descartar opt-out nem transformar em tag comum.
-5. **Gerar os arquivos finais em `2_importacao_worksales/`:** separar por entidade no formato da importação da WorkSales (contatos, cards, campos, tags cumulativas e, se decidido na F6, mensagens) copiando o cabeçalho exato dos modelos em `assets/modelos-importacao/` (regras de formato em `references/regras-dedup-e-layouts.md`). Ler os exports que o cliente salvou em `1_sistema_antigo/` sem alterar os originais. Nomear na ordem de subida (`01_campos.csv`, `02_tags.csv`, `03_contatos_parte01.csv`, `04_oportunidades_parte01.csv`, `05_conversas_parte01.csv`) e dividir em partes de até 20 mil linhas, com o cabeçalho em cada parte.
+5. **Gerar os arquivos finais em `2_importacao_worksales/`:** separar por entidade no formato da importação da WorkSales (contatos, cards, campos, tags cumulativas e, se decidido na F6, mensagens) copiando o cabeçalho exato dos modelos em `assets/modelos-importacao/` (regras de formato em `references/regras-dedup-e-layouts.md`). Ler os exports que o cliente salvou em `1_sistema_antigo/` sem alterar os originais. Nomear na ordem de subida (`01_campos.csv`, `02_tags.csv`, `03_contatos_parte01.csv`, `04_oportunidades_parte01.csv`, `05_conversas_parte01.csv`) e dividir em partes de 19 mil linhas (nunca mais de 19.950; o limite da tela é 20 mil) e até 10 MB, com o cabeçalho em cada parte.
 6. **Preencher a aba `importacoes` da `controle_migracao.xlsx` (uma linha por arquivo) e o log de transformações em `4_registros/`:** documentar ordem de carga, política de `contatos_existentes` (`preserve` por padrão; `fill_empty` para completar lacunas; `update` só com ok explícito), contagens esperadas por pipeline/etapa/tag/valor e recorte de 1 registro + piloto (50 a 200 registros com casos feios).
 7. **Submeter para aprovação** das regras de conflito e da lista de supressão (gate `regras_limpeza_aprovadas`).
 

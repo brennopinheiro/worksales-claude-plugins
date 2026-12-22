@@ -1,18 +1,18 @@
 ---
 name: worksales-migracao-fluxos-ia
-description: 'Levanta as automações, chatbots e agentes que o cliente usa fora (ManyChat, n8n, Make, Landbot, Chatfuel, FrontCRM), separa em 4 destinos (vira automação na WorkSales, vira agente de IA, continua fora conectado, ou sai) e recria em rascunho. Use quando o cliente disser "tenho robô no ManyChat", "automação no n8n", "meu chatbot", "quero trazer minhas automações", ou quando houver fluxos na operação.'
+description: 'Levanta as automações, chatbots e agentes que o cliente usa fora (ManyChat, n8n, Make, Landbot, Chatfuel, FrontCRM), separa em 4 destinos (vira automação na WorkSales, vira agente de IA, continua fora conectado, ou sai) e recria em rascunho. Use quando o cliente disser "tenho chatbot no ManyChat", "automação no n8n", "meu chatbot", "quero trazer minhas automações", ou quando houver fluxos na operação.'
 ---
 
 # WorkSales Migração: Fluxos, Automações e Agentes de IA (v1.0)
 
 ## Como conduzir a conversa
-**Onde estamos:** Frente paralela D · Automações e robôs.
+**Onde estamos:** Frente paralela D · Automações e chatbots.
 
-**Abra assim:** "Vamos ver todas as automações e robôs que trabalham por você hoje. Cada um vai para um de quatro destinos: vira automação na WorkSales, vira agente de IA, continua onde está mas conectado, ou é desligado. Nada vai para o ar sem o seu ok."
+**Abra assim:** "Vamos ver todas as automações e chatbots que trabalham por você hoje. Cada um vai para um de quatro destinos: vira automação na WorkSales, vira agente de IA, continua onde está mas conectado, ou é desligado. Nada vai para o ar sem o seu ok."
 
 **Pergunte, uma por vez:**
 1. Quais ferramentas de automação ou chatbot vocês usam hoje?
-2. Quais desses robôs realmente estão rodando e trazendo resultado?
+2. Quais dessas automações realmente estão rodando e trazendo resultado?
 3. Algum faz coisa muito específica, com código ou integrações próprias?
 
 **Quem decide:** O cliente aprova a separação nos 4 destinos e cada rascunho. Mostre ao cliente os casos de agente de IA e o que fica fora conectado, para ele confirmar.
@@ -33,7 +33,7 @@ description: 'Levanta as automações, chatbots e agentes que o cliente usa fora
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
-**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). **Trava:** antes de qualquer leitura ou pergunta, confira se a pasta existe e se o `estado_do_projeto.yaml` tem o gate `conexoes_testadas`. Se faltar qualquer um, pare e chame `worksales-migracao-setup`, mesmo que o pedido seja direto. Nunca grave em pasta temporária, de notas ou de outro projeto. **Onde parou:** depois de cada passo concluído ou resposta do cliente que muda o rumo, regrave, no bloco `onde_parou` do `estado_do_projeto.yaml`, só a entrada desta conversa (skill, passo, feito, próximo, pendente do cliente, data e hora). É ele que deixa o cliente parar a qualquer momento e voltar com `/worksales-migracao:onde-paramos` exatamente do mesmo ponto. Nunca peça print de tela ao cliente: use a leitura do conector, a exportação do sistema ou peça para ele descrever em poucas palavras. O que a leitura não traz (chatbots, sequências, automações, regras de distribuição) não se pede no raio-x: fica para a etapa de automações (`worksales-migracao-fluxos-ia`). Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap18-automacoes-chatbots-ia.md`, `references/cap09-plano-de-tags.md`, `references/apendice-b-eventos-hoje.md`, `references/cap06-evento.md`. Se um resumo desta skill divergir do playbook, vale o playbook.

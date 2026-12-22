@@ -30,4 +30,4 @@ Quando os modelos estiverem aprovados na WorkSales, oriente o cliente a apagar o
 
 ## Sem chave
 
-Se ninguém da empresa puder criar o app, leia os modelos pelo sistema antigo, pelo conector oficial da Meta (que também exige um app) ou por prints, e recrie como rascunho na WorkSales. A cópia automática da Meta só existe com chave.
+Se ninguém da empresa puder criar o app, leia os modelos pelo sistema antigo, pelo conector oficial da Meta (que também exige um app) ou pelo texto que o cliente copiar, e recrie como rascunho na WorkSales. A cópia automática da Meta só existe com chave.

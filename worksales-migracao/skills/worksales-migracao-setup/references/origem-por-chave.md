@@ -1,6 +1,6 @@
 # Origem lida pelo plugin, com a chave do cliente
 
-O plugin traz o conector `origem` (`https://mcp-origem.worksales.app/mcp`). Ele **só lê** e serve para **Front (wts.chat, Helena, FlwChat), Kommo, Clint, Datacrazy, RD Station CRM e Pipedrive**. Lê o sistema cuja chave o cliente colocou no campo do plugin. Sem chave, ele só tem `origem_conexao`.
+O plugin traz o conector `origem` (`https://mcp-origem.worksales.app/mcp`). Ele **só lê** e serve para **Front, Kommo, Clint, Datacrazy, RD Station CRM e Pipedrive**. Lê o sistema cuja chave o cliente colocou no campo do plugin. Sem chave, ele só tem `origem_conexao`.
 
 ## Como o cliente coloca a chave (nunca no chat)
 1. Gerar a chave no sistema dele (tabela abaixo). Peça a de um administrador: a chave enxerga só o que o dono dela vê.

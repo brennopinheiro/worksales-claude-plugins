@@ -1,7 +1,8 @@
 {
   "name": "worksales-migracao",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Guia o cliente, passo a passo e em linguagem simples, na migração do CRM antigo para a WorkSales: setup e teste de conexões, desenho da operação, raio-x e limpeza dos dados, carga assistida com prévia e aprovação, canais, formulários, automações, agentes de IA e virada com segurança.",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Brenno Pinheiro"
   },
@@ -18,13 +19,13 @@
     "front_api_token": {
       "type": "string",
       "title": "Chave do Front (opcional)",
-      "description": "Só se você vem do Front (wts.chat / Helena). No Front: Ajustes > Integrações > Integração via API > Novo. Começa com pn_.",
+      "description": "Só se você vem do Front. No Front: Ajustes > Integrações > Integração via API > Novo. Começa com pn_. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
       "sensitive": true
     },
     "kommo_api_token": {
       "type": "string",
       "title": "Chave do Kommo (opcional)",
-      "description": "Só se você vem do Kommo. Administrador: Configurações > Marketplace de integrações > Criar integração > Privada > Chaves e escopos > Gerar token de longa duração.",
+      "description": "Só se você vem do Kommo. Administrador: Configurações > Marketplace de integrações > Criar integração > Privada > Chaves e escopos > Gerar token de longa duração. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
       "sensitive": true
     },
     "kommo_subdominio": {
@@ -36,31 +37,31 @@
     "clint_api_token": {
       "type": "string",
       "title": "Chave da Clint (opcional)",
-      "description": "Só se você vem da Clint (plano Elite). Administrador: Conta (canto superior direito) > API > Copiar.",
+      "description": "Só se você vem da Clint (plano Elite). Administrador: Conta (canto superior direito) > API > Copiar. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
       "sensitive": true
     },
     "datacrazy_api_token": {
       "type": "string",
       "title": "Chave do Datacrazy (opcional)",
-      "description": "Só se você vem do Datacrazy. Configurações > Chaves de API > Criar nova chave, com data de expiração.",
+      "description": "Só se você vem do Datacrazy. Configurações > Chaves de API > Criar nova chave, com data de expiração. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
       "sensitive": true
     },
     "rdstation_api_token": {
       "type": "string",
       "title": "Chave do RD Station CRM (opcional)",
-      "description": "Só se você vem do RD Station CRM. No CRM: seu perfil > Token da instância > copiar.",
+      "description": "Só se você vem do RD Station CRM. No CRM: seu perfil > Token da instância > copiar. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
       "sensitive": true
     },
     "pipedrive_api_token": {
       "type": "string",
       "title": "Chave do Pipedrive (opcional)",
-      "description": "Só se você vem do Pipedrive e não usa o conector oficial. Preferências pessoais > API > copiar o token (de preferência de um administrador).",
+      "description": "Só se você vem do Pipedrive e não usa o conector oficial. Preferências pessoais > API > copiar o token (de preferência de um administrador). Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
       "sensitive": true
     },
     "meta_api_token": {
       "type": "string",
       "title": "Chave da Meta (opcional)",
-      "description": "Para ler e copiar os modelos de mensagem do WhatsApp. Quem cria é o administrador do Meta Business (gestor de tráfego ou de automações): Configurações do negócio > Usuários do sistema > Gerar token, com whatsapp_business_management e business_management.",
+      "description": "Para ler e copiar os modelos de mensagem do WhatsApp. Quem cria é o administrador do Meta Business (gestor de tráfego ou de automações): Configurações do negócio > Usuários do sistema > Gerar token, com whatsapp_business_management e business_management. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
       "sensitive": true
     }
   }

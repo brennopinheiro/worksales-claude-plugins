@@ -13,8 +13,10 @@
 | A. Canais e WhatsApp | `worksales-canais-coexistencia` | `historico_mensagens_decidido` |
 | B. Modelos de mensagem do WhatsApp | `worksales-migracao-templates-whatsapp` | `templates_whatsapp_auditados`, `templates_whatsapp_aprovados` |
 | C. Formulários | `worksales-migracao-formularios` | `formularios_catalogados`, `formularios_triados`, `rascunhos_formularios_aprovados` |
-| D. Automações e robôs | `worksales-migracao-fluxos-ia` | `fluxos_inventariados`, `fluxos_triados_4_baldes`, `rascunhos_fluxos_aprovados` |
+| D. Automações e chatbots | `worksales-migracao-fluxos-ia` | `fluxos_inventariados`, `fluxos_triados_4_baldes`, `rascunhos_fluxos_aprovados` |
 | E. Agentes de IA | `worksales-preparacao-base-conhecimento` + `worksales-geracao-prompt-agente` | `base_conhecimento_aprovada`, `contexto_proposto_aprovado`, `prompt_agente_aprovado`, `agente_playground_validado` |
+
+**Ordem dos dados:** até a estrutura nova estar aprovada (abas `pipelines`, `campos` e `tags`) e o de/para assinado, o assistente trabalha só com a estrutura do sistema antigo (funis, etapas, campos, etiquetas, usuários, motivos de perda e quantidades), lida pelo conector ou listada pelo cliente. Nunca peça exportação de contatos, oportunidades ou conversas antes disso: ela é pedida só na etapa 5, pela skill `worksales-higienizacao-carga`.
 
 ## Caminho rápido (importar como está)
 | Etapa que o cliente vê | Skill | Aprovação |
@@ -54,6 +56,19 @@ aprovadores:
   lgpd: "<nome>"
   go_nogo: "<nome>"
 fase_atual: "F1"
+onde_parou: # uma entrada por conversa (ver conversas-do-projeto.md); cada conversa atualiza só a sua, depois de cada passo
+  principal:
+    skill: "worksales-migracao-setup"
+    passo: "Passo 3 de 6 · Gerar a chave"
+    feito: "Pasta criada e CRM registrado (Front)"
+    proximo: "Gerar a chave no Front e colocar no plugin"
+    pendente_do_cliente: null # ex.: "aprovar o de/para na aba de_para"
+    atualizado_em: "AAAA-MM-DD HH:MM"
+  canais: null # mesma forma, quando a conversa de canais começar
+  modelos_whatsapp: null
+  formularios: null
+  automacoes: null
+  agentes_ia: null
 cs_responsavel: "<nome ou null>"
 gates:
   conexoes_testadas: { status: aberto, por: null, data: null }

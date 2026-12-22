@@ -1,6 +1,6 @@
 ---
 name: worksales-canais-coexistencia
-description: 'Planeja os canais na mudança: WhatsApp (app Business, API oficial, coexistência e compartilhamento de conta Meta), Instagram e e-mail, o histórico de conversas e a ordem de religar robôs e automações sem perder mensagem. Use quando o cliente perguntar "o que acontece com meu WhatsApp", "vou perder minhas conversas", "posso usar o mesmo número", "como ligo o Instagram", ou logo no começo do projeto.'
+description: 'Planeja os canais na mudança: WhatsApp (app Business, API oficial, coexistência e compartilhamento de conta Meta), Instagram e e-mail, o histórico de conversas e a ordem de religar as automações e os chatbots sem perder mensagem. Use quando o cliente perguntar "o que acontece com meu WhatsApp", "vou perder minhas conversas", "posso usar o mesmo número", "como ligo o Instagram", ou logo no começo do projeto.'
 ---
 
 # WorkSales Migração: Canais, Coexistência e Histórico (v1.0)
@@ -21,7 +21,7 @@ description: 'Planeja os canais na mudança: WhatsApp (app Business, API oficial
 **Traduza os termos quando aparecerem:**
 - **Coexistência**: usar o mesmo número no app Business e na WorkSales ao mesmo tempo.
 - **Histórico**: as conversas antigas; algumas plataformas guardam só por pouco tempo, por isso exportamos antes.
-- **Religar em ondas**: ligar robôs e automações um de cada vez, depois da virada.
+- **Religar em ondas**: ligar automações e chatbots uma de cada vez, depois da virada.
 
 **Feche assim:** Entregue o plano por canal em linguagem simples (o que muda, quando, o que o cliente precisa fazer) e registre a decisão do histórico.
 
@@ -34,7 +34,7 @@ description: 'Planeja os canais na mudança: WhatsApp (app Business, API oficial
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
-**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). **Trava:** antes de qualquer leitura ou pergunta, confira se a pasta existe e se o `estado_do_projeto.yaml` tem o gate `conexoes_testadas`. Se faltar qualquer um, pare e chame `worksales-migracao-setup`, mesmo que o pedido seja direto. Nunca grave em pasta temporária, de notas ou de outro projeto. **Onde parou:** depois de cada passo concluído ou resposta do cliente que muda o rumo, regrave, no bloco `onde_parou` do `estado_do_projeto.yaml`, só a entrada desta conversa (skill, passo, feito, próximo, pendente do cliente, data e hora). É ele que deixa o cliente parar a qualquer momento e voltar com `/worksales-migracao:onde-paramos` exatamente do mesmo ponto. Nunca peça print de tela ao cliente: use a leitura do conector, a exportação do sistema ou peça para ele descrever em poucas palavras. O que a leitura não traz (chatbots, sequências, automações, regras de distribuição) não se pede no raio-x: fica para a etapa de automações (`worksales-migracao-fluxos-ia`). Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap16-canais-consentimento.md`, `references/cap05-entrou-contatado-whatsapp.md`, `references/cap15-migracao.md`. Se um resumo desta skill divergir do playbook, vale o playbook.

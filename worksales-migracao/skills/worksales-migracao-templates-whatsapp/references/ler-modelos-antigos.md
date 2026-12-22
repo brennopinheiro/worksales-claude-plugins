@@ -7,7 +7,7 @@ Guarde o catálogo antigo **antes** de mexer no número: depois de trocar de emp
 | 0. Chave da Meta no plugin (recomendado) | Traz tudo: ID, categoria, status, qualidade e conta de cada modelo, e permite a cópia entre contas do mesmo Meta Business. O gestor de tráfego ou de automações do cliente cria em uns 10 minutos: `chave-da-meta.md`. |
 | 1. Sistema antigo | Funciona no Front (testado: 37 modelos lidos), Kommo e Clint. RD Station, Pipedrive e Datacrazy não entregam modelos pela API. |
 | 2. Conector oficial da Meta | Testado em 22/12/2026 (15 contas, 613 modelos): lê empresas, contas, números e modelos, mas a lista traz só ID, nome, idioma, categoria e status; texto, qualidade e botões só abrindo um modelo por vez, com limite de cerca de 20 leituras por minuto. Não copia entre contas. Serve para poucos modelos. |
-| 3. Prints do cliente | Sempre funciona. |
+| 3. Texto copiado pelo cliente | Sempre funciona. |
 | WorkSales | Só para conferir depois de conectar o número. Não é fonte do catálogo antigo. |
 
 ## 0. Pela chave da Meta
@@ -25,7 +25,7 @@ Se a chave do sistema antigo está no plugin, leia com `origem_templates`. Traz 
 - Use só para **ler**. Ele também cria, apaga e envia mensagens: nunca use essas ações na migração.
 
 ## 3. Pelo próprio cliente
-Peça para abrir o Gerenciador do WhatsApp (business.facebook.com > WhatsApp > Modelos de mensagem) e mandar prints, ou copiar o texto de cada modelo que ainda usa. Para a triagem bastam nome, categoria, idioma, texto, variáveis e botões. Se quem tem acesso é o CRM antigo, peça ao suporte dele a lista de modelos.
+Peça para abrir o Gerenciador do WhatsApp (business.facebook.com > WhatsApp > Modelos de mensagem) e copiar o texto de cada modelo que ainda usa. Para a triagem bastam nome, categoria, idioma, texto, variáveis e botões. Se quem tem acesso é o CRM antigo, peça ao suporte dele a lista de modelos.
 
 ## Conferir na WorkSales depois de conectar o número
 Os modelos ficam guardados na conta de WhatsApp da Meta, não no número. **Não assuma que eles aparecem na WorkSales**: isso só acontece quando a WorkSales é ligada à mesma conta de WhatsApp em que os modelos foram criados, e nem sempre é o caso (por exemplo, quando a conta antiga pertence ao CRM ou o número muda de conta na migração). Depois de conectar, leia com `whatsapp_template_catalog_read` e compare com o catálogo guardado: o que faltar é recriado como rascunho.

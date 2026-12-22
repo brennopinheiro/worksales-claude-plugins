@@ -44,8 +44,12 @@ O modelo vem em `assets/pasta-projeto/controle_migracao.xlsx` desta skill. Cada 
 
 | Aba                 | Quem preenche                       | Para que serve                                                  |
 | ------------------- | ----------------------------------- | --------------------------------------------------------------- |
+| `leia_me`           | vem pronta                          | o que cada aba mostra, quem preenche e quando, com exemplo      |
 | `resumo`            | todas                               | etapa, situação, quem aprovou, data e próximo passo             |
-| `inventario_origem` | origem e de/para                    | o que existe no sistema antigo e quantos registros              |
+| `inventario_origem` | setup, origem e de/para             | a estrutura do sistema antigo (sem dados de pessoas)            |
+| `pipelines`         | nivelamento e modelos prontos       | a estrutura nova: uma linha por etapa de cada pipeline          |
+| `campos`            | nivelamento e modelos prontos       | cada campo: Contato ou Oportunidade, tipo, pipelines e etapa    |
+| `tags`              | nivelamento e modelos prontos       | cada etiqueta: o que marca, quem aplica, pipeline e etapa       |
 | `de_para`           | origem e de/para, importação direta | cada item antigo e para onde vai na WorkSales                   |
 | `importacoes`       | limpeza e carga, execução           | cada arquivo de importação, linhas, situação e linhas ignoradas |
 | `modelos_whatsapp`  | modelos do WhatsApp                 | origem, decisão e destino de cada modelo                        |
@@ -60,14 +64,14 @@ Se o ambiente não conseguir editar `.xlsx`, grave a aba como `controle_migracao
 
 ## Planilhas de importação
 
-1. **Antes:** o cliente baixa os exports do sistema antigo e salva em `1_sistema_antigo/` (ou o assistente lê pelo conector e grava em `1_sistema_antigo/leitura/`).
+1. **Antes, só na etapa 5:** com a estrutura aprovada e o de/para assinado, o cliente exporta contatos, oportunidades e (se for levar) conversas do sistema antigo e salva em `1_sistema_antigo/`. O conector lê só a estrutura, não esses dados. Nunca peça essa exportação antes.
 2. **Preparar:** o assistente gera os arquivos no modelo oficial (`worksales-higienizacao-carga/assets/modelos-importacao/`), em `2_importacao_worksales/`, com número na ordem de subida:
    - `01_campos.csv`, `02_tags.csv`
    - `03_contatos_parte01.csv`, `03_contatos_parte02.csv`…
    - `04_oportunidades_parte01.csv`…
    - `05_conversas_parte01.csv`…
    - `00_teste_contatos.csv` e `00_teste_oportunidades.csv` para o teste pequeno; `piloto_*` para o piloto.
-3. **Dividir:** cada arquivo com até **20 mil linhas** (sem contar o cabeçalho), com o cabeçalho repetido em todas as partes. Se a tela recusar ou travar, divida em partes de 10 mil. Contatos de uma oportunidade sempre entram antes dela.
+3. **Dividir:** cada arquivo com **19 mil linhas** (sem contar o cabeçalho; nunca mais de **19.950**) e até **10 MB**. O limite da tela de importação da WorkSales é 20 mil linhas e 10 MB; os 19 mil deixam margem de segurança e contas redondas, com o cabeçalho repetido em todas as partes. Se passar de 10 MB (muitas colunas ou textos longos) ou a tela recusar, divida em partes menores. Contatos de uma oportunidade sempre entram antes dela.
 4. **Onde importar:** na WorkSales, menu **Contatos › Importações**. O cliente sobe um arquivo por vez, na ordem dos números, confere o resultado e só então sobe o próximo.
 5. **Registrar:** cada arquivo vira uma linha na aba `importacoes` (arquivo, tipo, linhas, data, situação, linhas ignoradas e motivo).
 

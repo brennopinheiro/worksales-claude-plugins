@@ -4,7 +4,7 @@ Onde fica: aba `modelos_whatsapp` da `controle_migracao.xlsx`, uma linha por mod
 
 ## Colunas
 
-**Origem** (preenchida pela leitura: `meta_modelos` e `meta_contas`, ou sistema antigo/prints)
+**Origem** (preenchida pela leitura: `meta_modelos` e `meta_contas`, ou sistema antigo ou texto copiado pelo cliente)
 `origem_business_id`, `origem_business_nome`, `origem_conta_whatsapp_id`, `origem_numero`, `modelo_id`, `nome`, `idioma`, `categoria` (MARKETING, UTILITY = utilidade, AUTHENTICATION = autenticação), `status`, `qualidade` (GREEN, YELLOW, RED, UNKNOWN), `motivo_rejeicao`, `texto`, `variaveis`, `botoes`, `elegivel_para_copia` (sim/não).
 
 **Decisão** (o cliente)

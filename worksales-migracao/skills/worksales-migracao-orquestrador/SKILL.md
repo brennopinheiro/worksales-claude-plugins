@@ -9,18 +9,17 @@ description: 'Porta de entrada da migração para a WorkSales. Recebe o cliente,
 Esta skill é a recepção do projeto. O cliente geralmente não sabe o que é pipeline, de/para ou gate, e nem precisa saber.
 
 **Primeira conversa (projeto novo):**
-1. Dê boas-vindas e apresente o plugin com o texto de `references/apresentacao-do-plugin.md` (o que ele faz, os dois caminhos e as três regras). Mostre de novo sempre que o cliente perguntar "o que você faz?" ou "como funciona?".
-2. Se a pasta do projeto ainda não existe ou as conexões ainda não foram testadas, chame `worksales-migracao-setup` antes de qualquer outra coisa. Ele confere se o assistente está no computador (no navegador a migração não roda) e cria a pasta `migracao_worksales`.
-3. Pergunte, uma por vez: nome da empresa; qual sistema usam hoje; se é só organizar a WorkSales ou também trazer dados de outro sistema; quem aprova as decisões.
+1. Dê boas-vindas em duas frases e chame **na hora** `worksales-migracao-setup`, se a pasta `migracao_worksales` ou o gate `conexoes_testadas` ainda não existem. Nada vem antes do setup: nem raio-x, nem leitura, nem perguntas sobre a empresa, mesmo que o pedido inicial seja outro. O setup cria a pasta, pergunta o sistema atual, ensina a gerar e colocar a chave, conecta a WorkSales e já grava a leitura do sistema antigo na planilha.
+2. Com o setup verde, apresente o plugin com o texto de `references/apresentacao-do-plugin.md` (o que ele faz, os dois caminhos e as três regras). Mostre de novo sempre que o cliente perguntar "o que você faz?" ou "como funciona?".
+3. Pergunte, uma por vez (o sistema atual já veio do setup): nome da empresa; se é só organizar a WorkSales ou também trazer dados do sistema antigo; quem aprova as decisões.
 4. Se vão trazer dados de outro sistema, ofereça os dois caminhos e deixe o cliente escolher:
    - **Caminho completo (recomendado):** redesenhar a operação com o método do Playbook antes de importar. Leva mais conversa e deixa a WorkSales organizada desde o primeiro dia.
    - **Caminho rápido:** importar do jeito que está hoje, com os mesmos nomes, e melhorar com o tempo. Use a skill `worksales-importacao-direta`, que tem um mapa próprio de 5 etapas.
    Registre a escolha em `caminho` no estado do projeto. O cliente pode trocar do rápido para o completo a qualquer momento.
-   Se o sistema de hoje for **Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive**, diga que o plugin lê direto, sem exportar planilha, depois que ele colocar a chave no campo do plugin (passo a passo em `worksales-migracao-setup/references/origem-por-chave.md`).
 5. Nos dois caminhos, logo depois do setup, chame `worksales-contexto-empresa` para cadastrar empresa, produtos, públicos e regras. Ela aproveita a memória do assistente, o outro assistente que o cliente usa, o site e o sistema antigo, e quase não precisa de perguntas.
 6. No caminho completo, mostre o mapa da jornada (abaixo) com a etapa atual marcada e diga qual é o próximo passo e quanto tempo costuma levar.
 
-**Projeto em andamento ("onde paramos?"):** leia o `estado_do_projeto.yaml` e o `LEIA-ME.md` da pasta `migracao_worksales` (inclusive `caminho`: no rápido, use o mapa da skill `worksales-importacao-direta`) e responda com o mapa, as aprovações pendentes (em palavras simples, com quem precisa aprovar) e uma única recomendação de próximo passo.
+**Projeto em andamento ("onde paramos?" ou `/worksales-migracao:comecar` numa pasta que já tem projeto):** comece pelo bloco `onde_parou` do `estado_do_projeto.yaml`: diga em uma linha por conversa o que já foi feito e o próximo passo, e pergunte se continua dali. **Uma conversa por tema:** o assistente não abre conversas; ele diz ao cliente quando abrir uma nova, nesta mesma pasta, e qual comando mandar (lista e regras em `references/conversas-do-projeto.md`). Depois leia o resto do `estado_do_projeto.yaml` e o `LEIA-ME.md` da pasta `migracao_worksales` (inclusive `caminho`: no rápido, use o mapa da skill `worksales-importacao-direta`) e responda com o mapa, as aprovações pendentes (em palavras simples, com quem precisa aprovar) e uma única recomendação de próximo passo.
 
 **Mapa da jornada (mostre sempre assim, marcando a etapa atual com ▶ e as concluídas com ✓):**
 ```
@@ -31,7 +30,7 @@ Esta skill é a recepção do projeto. O cliente geralmente não sabe o que é p
 5. Importar os dados (o cliente sobe na tela de importação, aos poucos)
 6. Virar a chave
 7. Primeiras semanas
-Em paralelo: A Canais e WhatsApp · B Modelos de mensagem do WhatsApp · C Formulários · D Automações e robôs · E Agentes de IA
+Em paralelo: A Canais e WhatsApp · B Modelos de mensagem do WhatsApp · C Formulários · D Automações e chatbots · E Agentes de IA
 ```
 A correspondência entre etapas, skills e aprovações está em `references/fases-e-gates.md`. Os nomes técnicos dos gates ficam no arquivo de estado, nunca na conversa.
 
@@ -40,7 +39,7 @@ A correspondência entre etapas, skills e aprovações está em `references/fase
 
 **Regras de conversa:** português simples; uma pergunta por vez, com exemplo; nunca mostrar nome de ferramenta, comando ou gate; prévia em palavras simples antes de qualquer mudança; aprovação é o cliente dizer por escrito que concorda, registrada com nome e data.
 
-**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). Leia o `estado_do_projeto.yaml` antes de começar; se a pasta não existir, chame `worksales-migracao-setup`. Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). **Trava:** antes de qualquer leitura ou pergunta, confira se a pasta existe e se o `estado_do_projeto.yaml` tem o gate `conexoes_testadas`. Se faltar qualquer um, pare e chame `worksales-migracao-setup`, mesmo que o pedido seja direto. Nunca grave em pasta temporária, de notas ou de outro projeto. **Onde parou:** depois de cada passo concluído ou resposta do cliente que muda o rumo, regrave, no bloco `onde_parou` do `estado_do_projeto.yaml`, só a entrada desta conversa (skill, passo, feito, próximo, pendente do cliente, data e hora). É ele que deixa o cliente parar a qualquer momento e voltar com `/worksales-migracao:onde-paramos` exatamente do mesmo ponto. Nunca peça print de tela ao cliente: use a leitura do conector, a exportação do sistema ou peça para ele descrever em poucas palavras. O que a leitura não traz (chatbots, sequências, automações, regras de distribuição) não se pede no raio-x: fica para a etapa de automações (`worksales-migracao-fluxos-ia`). Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap14-checklist-implantacao.md`, `references/cap15-migracao.md`, `references/glossario.md`. Se um resumo desta skill divergir do playbook, vale o playbook.

@@ -36,7 +36,7 @@ Os modelos ficam em `assets/modelos-importacao/` desta skill. **Gere sempre com 
 
 **Nome, pasta e divisão dos arquivos**
 - Tudo em `2_importacao_worksales/`, numerado na ordem de subida: `01_campos.csv`, `02_tags.csv`, `03_contatos_parte01.csv`, `04_oportunidades_parte01.csv`, `05_conversas_parte01.csv`. Teste pequeno: `00_teste_<tipo>.csv`. Piloto: `piloto_<tipo>.csv`.
-- **Até 20 mil linhas por arquivo** (sem contar o cabeçalho), com o mesmo cabeçalho em todas as partes. Se a tela recusar ou travar, refaça em partes de 10 mil. Divida contatos e oportunidades na mesma ordem (por data de criação), para cada oportunidade entrar depois do contato dela.
+- **Partes de 19 mil linhas e até 10 MB por arquivo** (sem contar o cabeçalho; nunca mais de 19.950 linhas). O limite da tela de importação da WorkSales é 20 mil linhas e 10 MB; os 19 mil são margem de segurança, com o mesmo cabeçalho em todas as partes. Confira o tamanho de cada parte: se passar de 10 MB ou a tela recusar, refaça em partes menores. Divida contatos e oportunidades na mesma ordem (por data de criação), para cada oportunidade entrar depois do contato dela.
 - Onde subir: WorkSales, **Contatos › Importações**, um arquivo por vez, na ordem dos números. Cada arquivo vira uma linha na aba `importacoes` da `controle_migracao.xlsx`.
 
 **Ordem:** Campos personalizados e Tags (se forem importados pela tela) → Contatos → Oportunidades → Conversas. Tarefas futuras não têm modelo de importação: entram depois, pela estrutura de tarefas, ou viram próxima tarefa do card.

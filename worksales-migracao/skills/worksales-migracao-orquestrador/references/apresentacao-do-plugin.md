@@ -30,9 +30,9 @@ Entrego as planilhas no formato da tela de importação da WorkSales, com **cont
 
 ### 5. Cuido do resto da operação
 - **WhatsApp e canais:** como ligar o número na WorkSales sem perder conversas.
-- **Modelos de mensagem do WhatsApp:** guardo os que você tem hoje antes de mexer no número (pelo sistema antigo, pelo conector oficial da Meta ou por prints seus), separo os que valem a pena, recrio na WorkSales e acompanho a aprovação da Meta.
+- **Modelos de mensagem do WhatsApp:** guardo os que você tem hoje antes de mexer no número (pelo sistema antigo, pelo conector oficial da Meta ou pelo texto que você copiar), separo os que valem a pena, recrio na WorkSales e acompanho a aprovação da Meta.
 - **Formulários** (Typeform, Tally, Fillout e outros): listo e recrio na WorkSales.
-- **Automações e robôs** (ManyChat, n8n, Make e outros): faço o inventário e traduzo para as automações da WorkSales.
+- **Automações e chatbots** (ManyChat, n8n, Make e outros): faço o inventário e traduzo para as automações da WorkSales.
 - **Agentes de IA:** monto a base de conhecimento do agente, escrevo as instruções dele e te ajudo a testar antes de colocar para atender.
 
 Para ler essas ferramentas, te ajudo a ligar o conector de cada uma, quando existir.
@@ -49,4 +49,31 @@ Por exemplo: "isso é campo ou etiqueta?", "quantas etapas meu funil deve ter?",
 - **A WorkSales só recebe o que você aprovar**, quando a gente monta a sua conta ou quando você importa as planilhas.
 - **Senha ou chave nunca vão pelo chat.**
 
-**Para começar, escreva:** "conectar meu sistema", "cadastrar minha empresa", "quero importar do jeito que está" ou "onde paramos?".
+**Para começar:** digite `/worksales-migracao:comecar`. Para voltar de onde parou: `/worksales-migracao:onde-paramos`. Para ver todos os comandos: `/worksales-migracao:ajuda`. Também dá para escrever o pedido com as suas palavras, como "cadastrar minha empresa" ou "quero importar do jeito que está".
+
+<!-- comandos:inicio -->
+### Todos os comandos
+
+| Etapa | No Claude | No Codex, escreva | Para que serve |
+| --- | --- | --- | --- |
+| Começo | `/worksales-migracao:comecar` | "começar migração WorkSales" | Primeiro comando. Faz o setup guiado e, nas próximas vezes, retoma de onde parou. |
+| Começo | `/worksales-migracao:onde-paramos` | "onde paramos?" | Mostra a etapa atual, o que falta aprovar e o próximo passo. |
+| Começo | `/worksales-migracao:ajuda` | "o que você faz?" | Explica o que o assistente faz e lista todos os comandos. |
+| 1 · Preparar e conectar | `/worksales-migracao:conectar` | "testar conexões" | Cria ou confere a pasta, a chave do CRM antigo e a conexão com a WorkSales, e grava a leitura do CRM na planilha. |
+| 2 · Mapear a empresa | `/worksales-migracao:empresa` | "cadastrar minha empresa" | Cadastra empresa, produtos e ofertas, públicos, tom de voz, links e regras de atendimento. |
+| 2 · Mapear a empresa | `/worksales-migracao:processo` | "desenhar minha operação" | Desenha como a operação vai funcionar: funis, etapas, campos, etiquetas e prazos. |
+| 2 · Mapear a empresa | `/worksales-migracao:modelos-prontos` | "ver modelos prontos de funil" | Mostra modelos prontos de funil, etiquetas, campos e motivos de perda para adaptar. |
+| 3 · Fazer o de/para | `/worksales-migracao:raio-x` | "fazer o raio-x do meu CRM" | Raio-x dos dados do CRM antigo e de/para: para onde vai cada funil, campo e etiqueta. |
+| 3 · Fazer o de/para | `/worksales-migracao:importacao-rapida` | "quero importar do jeito que está" | Caminho rápido: leva tudo do jeito que está hoje, com os mesmos nomes. |
+| 4 · Montar a WorkSales | `/worksales-migracao:montar` | "montar minha conta WorkSales" | Cria na WorkSales o que foi aprovado (funis, etapas, campos, motivos de perda), sempre com prévia. |
+| 5 · Importar os dados | `/worksales-migracao:planilhas` | "preparar as planilhas de importação" | Limpa os dados e prepara as planilhas de importação, numeradas e divididas. |
+| 5 · Importar os dados | `/worksales-migracao:importar` | "acompanhar a importação" | Acompanha cada importação que você sobe e confere o resultado. |
+| 6 e 7 · Virar a chave | `/worksales-migracao:virada` | "conferir e virar a chave" | Confere se tudo chegou, conduz o dia da virada e acompanha as primeiras semanas. |
+| Em paralelo | `/worksales-migracao:canais` | "planejar meus canais" | Planeja WhatsApp, Instagram e e-mail na mudança, sem perder conversas. |
+| Em paralelo | `/worksales-migracao:modelos-whatsapp` | "migrar meus modelos do WhatsApp" | Guarda, revisa e recria os modelos de mensagem do WhatsApp oficial. |
+| Em paralelo | `/worksales-migracao:formularios` | "migrar meus formulários" | Encontra os formulários que você usa fora e recria na WorkSales. |
+| Em paralelo | `/worksales-migracao:automacoes` | "migrar minhas automações" | Levanta chatbots e automações de fora (ManyChat, n8n, Make, Front) e traduz para a WorkSales. |
+| Em paralelo | `/worksales-migracao:base-conhecimento` | "preparar a base de conhecimento" | Transforma seus materiais na base de conhecimento dos agentes de IA. |
+| Em paralelo | `/worksales-migracao:agente-ia` | "criar um agente de IA" | Escreve as instruções de um agente de IA (SDR, closer, atendimento, suporte ou CS). |
+| A qualquer hora | `/worksales-migracao:duvida-crm` | "tenho uma dúvida de CRM" | Tira dúvidas de CRM pelo Playbook: campo ou etiqueta, quantas etapas, como organizar. |
+<!-- comandos:fim -->

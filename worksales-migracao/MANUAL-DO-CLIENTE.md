@@ -12,7 +12,7 @@ Ele leva a sua operação comercial para a WorkSales com você, do começo ao fi
 2. **Desenha como fica a sua operação na WorkSales.** Você escolhe: levar do jeito que está ou melhorar com as boas práticas do Playbook de CRM. Ele entrega o de/para (para onde vai cada coisa), os funis e as etapas, o plano de campos, o plano de etiquetas, os motivos de perda, os times e a distribuição de leads.
 3. **Faz o setup da sua operação na WorkSales:** cria funis, etapas, campos, etiquetas, motivos de perda e times, e cadastra o que a WorkSales precisa saber da empresa (produtos com preço, público, tom de voz e regras de atendimento). Sempre com uma prévia e o seu "sim".
 4. **Prepara as planilhas de carga para a importação:** contatos, negócios (cards), etiquetas, campos e histórico de conversas, já limpos. Você sobe aos poucos e ele confere cada lote.
-5. **Cuida do resto:** WhatsApp e canais, modelos de mensagem do WhatsApp, formulários, automações e robôs (ManyChat, n8n, Make) e agentes de IA, com base de conhecimento e instruções prontas para testar.
+5. **Cuida do resto:** WhatsApp e canais, modelos de mensagem do WhatsApp, formulários, automações de chatbot e fluxos (ManyChat, n8n, Make) e agentes de IA, com base de conhecimento e instruções prontas para testar.
 6. **Vira a chave com você** e acompanha as primeiras semanas.
 7. **Tira dúvidas de CRM** a qualquer hora.
 
@@ -113,7 +113,7 @@ Primeiro, ache o seu sistema na tabela. Depois siga a coluna **O que fazer**.
 
 | Seu sistema | Tem conector? | O que fazer |
 | --- | --- | --- |
-| **Front** (wts.chat, Helena) | Sim, já vem no assistente | Gere a chave em **Ajustes > Integrações > Integração via API > Novo** e siga o Passo 4. |
+| **Front** | Sim, já vem no assistente | Gere a chave em **Ajustes > Integrações > Integração via API > Novo** e siga o Passo 4. |
 | **HubSpot** | Sim, oficial | Abra [o conector do HubSpot](https://claude.ai/directory/875dee50-9b3f-452b-af8c-fbc839966273), clique em **Conectar** e entre com a sua conta HubSpot. [Ajuda do HubSpot](https://www.hubspot.com/claude/connector) |
 | **Pipedrive** | Sim, oficial | Abra [o conector do Pipedrive](https://claude.ai/directory/pipedrive-mcp), clique em **Conectar** e autorize. [Ajuda do Pipedrive](https://support.pipedrive.com/article/mcp-claude) |
 | **ActiveCampaign** | Sim, oficial | Abra [o conector do ActiveCampaign](https://claude.ai/directory/adf5273a-9e9f-414c-a213-2b64a4aa36ae), clique em **Conectar** e digite o nome da sua conta (o que vem antes de `.activehosted.com`). Precisa ser administrador. [Ajuda](https://developers.activecampaign.com/page/connect-claude) |
