@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "worksales": {
+      "type": "http",
+      "url": "https://hub.worksales.app/mcp"
+    },
+    "origem": {
+      "type": "http",
+      "url": "https://mcp-origem.worksales.app/mcp",
+      "headers": {
+        "x-front-token": "${user_config.front_api_token}",
+        "x-kommo-token": "${user_config.kommo_api_token}",
+        "x-kommo-subdominio": "${user_config.kommo_subdominio}",
+        "x-clint-token": "${user_config.clint_api_token}",
+        "x-datacrazy-token": "${user_config.datacrazy_api_token}",
+        "x-rdstation-token": "${user_config.rdstation_api_token}",
+        "x-pipedrive-token": "${user_config.pipedrive_api_token}"
+      }
+    }
+  }
+}

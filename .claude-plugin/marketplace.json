@@ -1,0 +1,13 @@
+{
+  "name": "worksales",
+  "owner": { "name": "WorkSales" },
+  "metadata": { "description": "Plugins da WorkSales para o Claude" },
+  "plugins": [
+    {
+      "name": "worksales-migracao",
+      "source": "./worksales-migracao",
+      "description": "Guia o cliente, passo a passo e em linguagem simples, na migração do CRM antigo para a WorkSales.",
+      "version": "1.2.3"
+    }
+  ]
+}

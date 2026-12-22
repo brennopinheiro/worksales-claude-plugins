@@ -1,0 +1,61 @@
+{
+  "name": "worksales-migracao",
+  "version": "1.2.3",
+  "description": "Guia o cliente, passo a passo e em linguagem simples, na migração do CRM antigo para a WorkSales: setup e teste de conexões, desenho da operação, raio-x e limpeza dos dados, carga assistida com prévia e aprovação, canais, formulários, automações, agentes de IA e virada com segurança.",
+  "author": {
+    "name": "Brenno Pinheiro"
+  },
+  "keywords": [
+    "worksales",
+    "crm",
+    "migracao",
+    "onboarding"
+  ],
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/brennopinheiro/worksales-claude-plugins",
+  "repository": "https://github.com/brennopinheiro/worksales-claude-plugins",
+  "userConfig": {
+    "front_api_token": {
+      "type": "string",
+      "title": "Chave do Front (opcional)",
+      "description": "Só se você vem do Front (wts.chat / Helena). No Front: Ajustes > Integrações > Integração via API > Novo. Começa com pn_.",
+      "sensitive": true
+    },
+    "kommo_api_token": {
+      "type": "string",
+      "title": "Chave do Kommo (opcional)",
+      "description": "Só se você vem do Kommo. Administrador: Configurações > Marketplace de integrações > Criar integração > Privada > Chaves e escopos > Gerar token de longa duração.",
+      "sensitive": true
+    },
+    "kommo_subdominio": {
+      "type": "string",
+      "title": "Endereço do Kommo (opcional)",
+      "description": "Só para Kommo: o começo do endereço da sua conta. Ex.: se você entra em minhaempresa.kommo.com, escreva minhaempresa.",
+      "sensitive": false
+    },
+    "clint_api_token": {
+      "type": "string",
+      "title": "Chave da Clint (opcional)",
+      "description": "Só se você vem da Clint (plano Elite). Administrador: Conta (canto superior direito) > API > Copiar.",
+      "sensitive": true
+    },
+    "datacrazy_api_token": {
+      "type": "string",
+      "title": "Chave do Datacrazy (opcional)",
+      "description": "Só se você vem do Datacrazy. Configurações > Chaves de API > Criar nova chave, com data de expiração.",
+      "sensitive": true
+    },
+    "rdstation_api_token": {
+      "type": "string",
+      "title": "Chave do RD Station CRM (opcional)",
+      "description": "Só se você vem do RD Station CRM. No CRM: seu perfil > Token da instância > copiar.",
+      "sensitive": true
+    },
+    "pipedrive_api_token": {
+      "type": "string",
+      "title": "Chave do Pipedrive (opcional)",
+      "description": "Só se você vem do Pipedrive e não usa o conector oficial. Preferências pessoais > API > copiar o token (de preferência de um administrador).",
+      "sensitive": true
+    }
+  }
+}

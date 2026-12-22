@@ -1,0 +1,29 @@
+# Plugins WorkSales para o Claude
+
+Marketplace com o plugin **worksales-migracao**: guia o cliente, passo a passo e em português simples, na migração do CRM antigo para a WorkSales. Traz 17 skills (jornada de migração, cadastro do contexto da empresa, caminho rápido "importar como está" e o Playbook de CRM WorkSales v6, de Brenno Pinheiro) e dois conectores:
+
+| Conector                     | Endereço                              | Como entra                                                                    |
+| ---------------------------- | ------------------------------------- | ----------------------------------------------------------------------------- |
+| WorkSales                    | `https://hub.worksales.app/mcp`       | Login da WorkSales (OAuth), botão Conectar                                    |
+| Origem (Front, Kommo, Clint, Datacrazy, RD Station CRM, Pipedrive) | `https://mcp-origem.worksales.app/mcp` | Chave do sistema antigo no campo do plugin. Opcional, só leitura |
+
+## Instalar
+
+Passo a passo para leigos: [Manual do cliente](worksales-migracao/MANUAL-DO-CLIENTE.md). Claude e ChatGPT lado a lado: [Guia de instalação](GUIA-DE-INSTALACAO.md).
+
+**Claude Desktop, aba Code (recomendado), ou Claude Code**, aberto numa pasta só para a migração:
+
+```
+/plugin marketplace add brennopinheiro/worksales-claude-plugins
+/plugin install worksales-migracao@worksales
+```
+
+Depois: `/mcp` para entrar na WorkSales e, se vier de Front, Kommo, Clint, Datacrazy ou RD Station CRM, `/plugin configure worksales-migracao@worksales` para colar a chave.
+
+**Cowork e claude.ai:** Plugins > Adicionar > Adicionar marketplace > `brennopinheiro/worksales-claude-plugins`, instale o **worksales-migracao** e conecte a WorkSales na seção Conectores do plugin.
+
+**Pelo arquivo:** baixe `worksales-migracao.zip` em [Releases](https://github.com/brennopinheiro/worksales-claude-plugins/releases) e envie em Plugins > Adicionar > Upload plugin.
+
+## Licença
+
+Todos os direitos reservados. Veja `LICENSE`.
