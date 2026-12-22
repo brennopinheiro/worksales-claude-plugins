@@ -1,6 +1,6 @@
 {
   "name": "worksales-migracao",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Guia o cliente, passo a passo e em linguagem simples, na migração do CRM antigo para a WorkSales: setup e teste de conexões, desenho da operação, raio-x e limpeza dos dados, carga assistida com prévia e aprovação, canais, formulários, automações, agentes de IA e virada com segurança.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
@@ -61,7 +61,7 @@
     "meta_api_token": {
       "type": "string",
       "title": "Chave da Meta (opcional)",
-      "description": "Para ler e copiar os modelos de mensagem do WhatsApp. Quem cria é o administrador do Meta Business (gestor de tráfego ou de automações): Configurações do negócio > Usuários do sistema > Gerar token, com whatsapp_business_management e business_management. Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
+      "description": "Para ler os modelos de mensagem do WhatsApp e copiá-los só entre contas do mesmo Meta Business; se a empresa (Meta Business) muda, os modelos são recriados e passam por nova aprovação da Meta. Quem cria é o administrador do Meta Business (gestor de tráfego ou de automações). Antes do token é preciso criar um app da empresa na Meta e um usuário do sistema: siga o passo a passo completo que o assistente mostra (criar o app, criar o usuário do sistema, atribuir o app e as contas, gerar o token com whatsapp_business_management e business_management). Depois de salvar, o campo aparece vazio: é normal, a chave fica guardada em segurança. O assistente confirma se ela chegou.",
       "sensitive": true
     }
   }

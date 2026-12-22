@@ -1,15 +1,27 @@
 # Regras de Deduplicação e Layouts de Carga (v1.0)
 
 ## Normalização de identidade (Brasil)
-- **Telefone:** E.164 (`+55` + DDD 2 dígitos + 9 dígitos para celular). Unificar variantes com e sem o 9º dígito antes de deduplicar para não criar 2 contatos da mesma pessoa.
+- **Telefone (E.164):**
+  1. Tirar tudo que não é dígito, lembrando se o original começava com `+` ou `00`.
+  2. DDI de outro país (começa com `+` ou `00` e não é 55): estrangeiro, mantém o DDI como veio.
+  3. `+55` só quando o tamanho bate com número brasileiro: 10 ou 11 dígitos (DDD + número) ou 12 ou 13 já com o 55.
+  4. Sem DDD (8 ou 9 dígitos) ou tamanho que não bate: não adivinhar; vai para `2_importacao_worksales/conferencia/conflitos.csv` com motivo `sem_ddd` ou `tamanho_invalido`.
+  5. **9º dígito só para celular:** depois do DDD, 8 dígitos começando com 6 a 9 é celular antigo e ganha o 9; começando com 2 a 5 é fixo e fica com 8 dígitos.
+  6. Contar e mostrar: normalizados, estrangeiros, enviados para conflitos e descartados, por motivo.
+- **Dedup:** celular com e sem o 9º dígito é o mesmo quando DDD e os 8 dígitos finais batem. Chave principal: telefone normalizado; segunda: e-mail.
 - **E-mail:** `trim()` + minúsculas.
-- **Chave externa:** preservar `external_id` original em todo contato, Card e conversa para rastreabilidade e rollback.
+- **Chave externa:** preservar `external_id` original em todo contato, oportunidade e conversa para rastreabilidade e rollback.
 
-## Regra de sobrevivência de campo
+## Regra de sobrevivência
+0. **Consentimento primeiro:** se qualquer cadastro do grupo de duplicados tem opt-out, o sobrevivente fica com opt-out.
 1. Registro com compra confirmada ou contrato ativo ganha.
 2. Em empate, registro com mais campos preenchidos ganha.
 3. Em empate, registro atualizado mais recentemente ganha.
-4. Conflito de significado (ex.: donos diferentes em Cards ativos) vai para `2_importacao_worksales/conferencia/conflitos.csv` com decisão humana.
+4. Conflito de significado (ex.: donos diferentes em oportunidades abertas) vai para `2_importacao_worksales/conferencia/conflitos.csv` com decisão humana.
+
+**Mapa de merge:** cada perdedor vira uma linha em `2_importacao_worksales/conferencia/mapa_merge.csv` (`external_id_perdedor;external_id_sobrevivente;chave;motivo`). Antes de dividir em partes, troque o `contact_external_id` dos arquivos 04 e 05 pelo id do sobrevivente e confira que nenhuma linha aponta para um perdedor.
+
+**Opt-out:** fica em `2_importacao_worksales/conferencia/consentimento.csv`. O modelo de contatos não tem coluna para isso; como aplicar na WorkSales está (a confirmar com o time WorkSales). Nunca vira tag comum e nunca é gravado em lote pelo assistente.
 
 ## Modelos oficiais da tela de importação [FATO]
 Os modelos ficam em `assets/modelos-importacao/` desta skill. **Gere sempre com o cabeçalho exato do modelo, na mesma ordem.** Não invente colunas nem renomeie.
@@ -31,12 +43,23 @@ Os modelos ficam em `assets/modelos-importacao/` desta skill. **Gere sempre com 
 - `source_pipeline` e `source_stage` usam o **nome exato** do pipeline e da etapa já criados na WorkSales.
 - Em campos, `entidade` = `contato` ou `oportunidade`; listas em `opcoes`, `pipelines`, `etapas` e `obrigatorio_em` separadas por `; ` dentro da mesma célula.
 - **Identidade:** mantenha os mesmos `external_id` da origem em todas as planilhas relacionadas. É o que liga a oportunidade e a conversa ao contato certo.
-- Campo personalizado sem coluna no modelo: acrescente uma coluna com o nome do campo no fim do arquivo e avise o cliente que ela é ligada ao campo no passo **Mapeamento** da tela. Confira no teste pequeno antes do piloto.
+- Campo personalizado sem coluna no modelo: acrescente uma coluna com o nome do campo no fim do arquivo e avise o cliente que ela é ligada ao campo no passo **Mapeamento** da tela. Confira no teste pequeno antes do piloto. A coluna extra vale **só para campo personalizado**.
+- Motivo de perda e etiquetas de oportunidade: o modelo de oportunidades não tem coluna para eles. Não prometa que entram (a confirmar com o time WorkSales).
 - Linhas repetidas pelo mesmo e-mail ou telefone dentro do mesmo arquivo são puladas. Deduplique antes.
 
 **Nome, pasta e divisão dos arquivos**
-- Tudo em `2_importacao_worksales/`, numerado na ordem de subida: `01_campos.csv`, `02_tags.csv`, `03_contatos_parte01.csv`, `04_oportunidades_parte01.csv`, `05_conversas_parte01.csv`. Teste pequeno: `00_teste_<tipo>.csv`. Piloto: `piloto_<tipo>.csv`.
-- **Partes de 19 mil linhas e até 10 MB por arquivo** (sem contar o cabeçalho; nunca mais de 19.950 linhas). O limite da tela de importação da WorkSales é 20 mil linhas e 10 MB; os 19 mil são margem de segurança, com o mesmo cabeçalho em todas as partes. Confira o tamanho de cada parte: se passar de 10 MB ou a tela recusar, refaça em partes menores. Divida contatos e oportunidades na mesma ordem (por data de criação), para cada oportunidade entrar depois do contato dela.
+- Tudo em `2_importacao_worksales/`, numerado na ordem de subida: `01_campos.csv`, `02_tags.csv`, `03_contatos_parteNN.csv`, `04_oportunidades_parteNN.csv`, `05_conversas_parteNN.csv`, `06_delta_<tipo>.csv`. Teste pequeno: `00_teste_<tipo>.csv`. Piloto: `piloto_<tipo>.csv`.
+- **Teste e piloto saem das partes finais:** gere o teste e o piloto primeiro e depois as partes **sem os `external_id` já usados neles**, para nada subir duas vezes. Registre isso na aba `importacoes`.
+- **Corte no que vier primeiro: 19.000 linhas ou 9,5 MB**, medido no arquivo final (com aspas e cabeçalho). Nunca mais de 19.950 linhas nem 10 MB (o limite da tela é 20 mil linhas e 10 MB). Mesmo cabeçalho em todas as partes. Divida contatos e oportunidades na mesma ordem (por data de criação), para cada oportunidade entrar depois do contato dela. Anote o `tamanho_mb` de cada parte na aba `importacoes`.
+- **Avise o volume:** diga ao cliente quantas subidas são no total. Se o histórico de conversas for gigante, ofereça deixar as conversas antigas fora da WorkSales, guardadas no backup.
 - Onde subir: WorkSales, **Contatos › Importações**, um arquivo por vez, na ordem dos números. Cada arquivo vira uma linha na aba `importacoes` da `controle_migracao.xlsx`.
+- **Contatos com arquivo 04:** se existe arquivo de oportunidades, os contatos sobem **sempre** como **Só contatos**; senão cada contato vira uma oportunidade e elas ficam em dobro.
 
-**Ordem:** Campos personalizados e Tags (se forem importados pela tela) → Contatos → Oportunidades → Conversas. Tarefas futuras não têm modelo de importação: entram depois, pela estrutura de tarefas, ou viram próxima tarefa do card.
+**Ordem única:** 01 campos → 02 tags → 03 contatos → 04 oportunidades → 05 conversas → 06 delta. Campos e tags entram por um caminho só: pela ferramenta na montagem (Etapa 4) **ou** pelos arquivos 01 e 02 na tela, nunca os dois. Empresas e tarefas não têm modelo de importação e não são lote: tarefas futuras entram depois, como próxima tarefa da oportunidade.
+
+**Delta da virada (`06_delta_<tipo>.csv`)**
+- Momento: no Dia D, depois do go assinado. O cliente congela a origem (ninguém cria nem edita mais nada lá) e anota a hora; esse é o corte final.
+- O delta é tudo com `updated_at` entre a exportação principal e o congelamento, não só o que foi criado: registros novos, registros já importados que mudaram e opt-outs novos.
+- Passa pelas mesmas regras (telefone, dedup com o `mapa_merge.csv`, consentimento). Registros novos vão em `06_delta_contatos.csv`, `06_delta_oportunidades.csv` e `06_delta_conversas.csv`, na mesma ordem. Opt-outs novos entram no `consentimento.csv`, com a mesma regra acima.
+- Registros já importados que mudaram: como a tela trata um `external_id` repetido (atualiza, ignora ou duplica) está (a confirmar com o time WorkSales). Teste com uma linha antes; se a tela não atualizar, liste os ids em `2_importacao_worksales/conferencia/delta_alterados.csv` para o cliente ajustar na tela.
+- Cada arquivo de delta vira uma linha na aba `importacoes` e tem reconciliação própria na aba `reconciliacao` (objeto "delta").

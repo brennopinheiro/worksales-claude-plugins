@@ -1,4 +1,6 @@
-# Fases, Gates e Estrutura de Pastas (v1.0)
+# Fases, Gates e Estrutura de Pastas (v1.1)
+
+O plugin tem 17 skills: as da tabela abaixo, mais `worksales-migracao-orquestrador`, `worksales-importacao-direta` (caminho rápido) e `worksales-playbook-crm` (dúvidas de CRM, a qualquer hora).
 
 ## Mapa da jornada para o cliente
 | Etapa que o cliente vê | Skill | Aprovação (gate no estado) |
@@ -49,29 +51,35 @@
 cliente: "<slug-do-cliente>"
 crm_origem: "<origem>"
 escopo: "nivelamento_e_migracao" # ou "so_nivelamento"
-caminho: "completo" # ou "importar_como_esta" (skill worksales-importacao-direta)
+caminho: null # "completo" ou "importar_como_esta" (skill worksales-importacao-direta); escolhido no fim do setup, também no topo do LEIA-ME.md
 dono_migracao: "<nome>"
 aprovadores:
-  negocio: "<nome>"
+  negocio: "<nome>" # se não está no chat: o cliente escreve "aprovado por X em data Y"
   lgpd: "<nome>"
   go_nogo: "<nome>"
-fase_atual: "F1"
-onde_parou: # uma entrada por conversa (ver conversas-do-projeto.md); cada conversa atualiza só a sua, depois de cada passo
-  principal:
+pasta_do_projeto: "/Users/<usuario>/Documents/migracao_worksales"
+fase_atual: "etapa 1" # etapa da trilha principal (1 a 7; no rápido, 1 a 5); só a trilha principal atualiza
+onde_parou: # uma entrada por conversa (ver conversas-do-projeto.md); cada conversa relê o arquivo na hora e troca só a sua entrada
+  setup:
     skill: "worksales-migracao-setup"
     passo: "Passo 3 de 6 · Gerar a chave"
-    feito: "Pasta criada e CRM registrado (Front)"
+    feito: "Pasta conferida e CRM registrado (Front)"
     proximo: "Gerar a chave no Front e colocar no plugin"
-    pendente_do_cliente: null # ex.: "aprovar o de/para na aba de_para"
+    pendente_do_cliente: null # ex.: "aprovar o de/para na aba de_para" ou "aguardando etapa 4"
     atualizado_em: "AAAA-MM-DD HH:MM"
-  canais: null # mesma forma, quando a conversa de canais começar
+  empresa_operacao: null # mesma forma, quando a conversa começar
+  raio_x_depara: null
+  montar_importar: null # no caminho rápido, a conversa da importação rápida
+  virada: null
+  canais: null
   modelos_whatsapp: null
   formularios: null
   automacoes: null
   agentes_ia: null
+prazos: [] # registrados pelas frentes; ex.: { o_que: "retenção de 30 dias da API do WhatsApp", vence_em: "AAAA-MM-DD", conversa: "canais" }
 cs_responsavel: "<nome ou null>"
 gates:
-  conexoes_testadas: { status: aberto, por: null, data: null }
+  conexoes_testadas: { status: aberto, por: null, data: null, acesso_origem: null } # acesso_origem: "chave no plugin" | "conector com login" | "estrutura recebida"
   contexto_aprovado: { status: aberto, por: null, data: null }
   planta_aprovada: { status: aberto, por: null, data: null }
   depara_assinado: { status: aberto, por: null, data: null }

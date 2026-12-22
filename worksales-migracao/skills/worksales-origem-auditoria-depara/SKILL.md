@@ -1,77 +1,86 @@
 ---
 name: worksales-origem-auditoria-depara
-description: 'Faz o raio-x dos dados do CRM antigo (exports ou conexão de leitura), mostra a sujeira e decide, item por item, o que vai para a WorkSales, como se transforma e o que fica para trás. Use quando o cliente disser "exportei meus dados", "o que eu faço com as colunas e tags antigas", "vou migrar do HubSpot/RD/Pipedrive/ActiveCampaign/Kommo", ou depois que o desenho da casa nova foi aprovado.'
+description: 'Faz o raio-x da estrutura do CRM antigo (funis, etapas, campos, etiquetas, usuários e motivos de perda, já lidos no setup), mostra a sujeira de estrutura e decide, item por item, o que vai para a WorkSales, como se transforma e o que fica para trás. Use quando o cliente disser "o que eu faço com as colunas e tags antigas", "raio-x do sistema antigo", "vou migrar do HubSpot/RD/Pipedrive/ActiveCampaign/Kommo", ou depois que o desenho da casa nova foi aprovado.'
 ---
 
 # WorkSales Migração: Auditoria de Origem e De/Para (v1.0)
 
+
+**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: pergunte, sem puxar para nenhum lado, "Você quer redesenhar a estrutura antes de importar (caminho completo, com de/para) ou importar do jeito que está hoje (caminho rápido)?", grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill é do caminho completo: se `caminho` for `importar_como_esta`, não rode; diga que no caminho rápido esta etapa não existe e indique abrir uma conversa nova nesta pasta com `/worksales-migracao:importacao-rapida`. Se o cliente quiser trocar de caminho, siga a seção "Mudar de caminho ou de ideia depois" de `worksales-nivelamento-processo`.
+
 ## Como conduzir a conversa
 **Onde estamos:** Etapa 3 · Fazer o de/para.
 
-**Abra assim:** "Agora vamos olhar o que existe no seu sistema antigo, só lendo, sem mudar nada lá. Vou te mostrar o que está sujo e, para cada coisa, propor um destino na casa nova: levar como está, transformar, guardar fora ou descartar."
+**Abra assim:** "A leitura do seu sistema antigo já foi feita no começo. Agora vamos olhar a estrutura dele (funis, etapas, campos e etiquetas), sem mudar nada lá. Vou te mostrar o que está sujo na estrutura e, para cada coisa, propor um destino na casa nova: levar como está, transformar, juntar com outra, guardar fora ou descartar."
 
 **Pergunte, uma por vez:**
-1. (Só se o sistema não tiver conector.) Você consegue me passar a lista de funis e etapas, campos e etiquetas de hoje? Pode copiar da tela de configurações. Contatos e oportunidades ficam para depois, na importação.
+1. (Só se `1_sistema_antigo/leitura/` estiver vazia.) Você consegue me passar a lista de funis e etapas, campos e etiquetas de hoje? Pode copiar da tela de configurações. Contatos e oportunidades ficam para depois, na importação.
 2. Quem do time usa esse sistema no dia a dia e pode me explicar o que significa cada coluna e tag estranha?
 3. Tem alguma informação que vocês consideram sagrada e não pode se perder?
 
-**Quem decide:** O cliente (dono do negócio) aprova o mapa de/para. Antes de aprovar, mostre ao cliente as transformações delicadas: colunas de espera, pipelines por campanha, tags de estado e opt-outs.
+**Quem decide:** O cliente (dono do negócio) aprova o mapa de/para. Antes de aprovar, mostre ao cliente as transformações delicadas: etapas de espera, pipelines por campanha, tags de estado e opt-outs.
 
 **Traduza os termos quando aparecerem:**
 - **De/para**: a tabela que diz "isto do sistema antigo vira aquilo na WorkSales".
-- **Sujeira**: duplicados, telefones incompletos, campos vazios, contatos sem dono.
+- **Sujeira** (nesta etapa, só de estrutura): etapas de espera ("Aguardando", "Follow-up"), etiquetas que marcam estado em vez de marco, campos duplicados ou quase vazios. Duplicados e telefones são de outra etapa (5), com os dados.
 - **Anti-padrão**: um jeito de organizar que parece prático mas atrapalha (ex.: coluna "No-show").
 
-**Feche assim:** Resuma em números ("são 4 funis com 31 etapas, 46 campos e 23 tags; 23 tags viram 6 campos e 9 etiquetas") e peça a aprovação do mapa.
+**Feche assim:** Resuma em números ("são 4 funis com 31 etapas, 46 campos e 23 tags; 23 tags viram 6 campos e 9 etiquetas") e peça a aprovação do mapa. Com o "sim", diga: "Esta parte acabou. Abra uma conversa nova nesta mesma pasta e mande `/worksales-migracao:montar`."
 
 ### Regras de conversa (valem em toda a jornada)
-- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto.
+- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e peça para gerar outra chave e colocá-la no campo do plugin. Se não der, siga com a estrutura (funis, etapas, campos, etiquetas) passada pelo cliente; contatos, oportunidades e conversas só na etapa 5. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto.
 - Fale com o cliente em português simples, como um consultor paciente. Explique o porquê de cada passo em uma frase.
 - Faça uma pergunta por vez e dê um exemplo de resposta. Se a pessoa não souber, ofereça a opção mais comum e siga.
-- Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
+- Nunca mostre nome de ferramenta, código interno ou nome de gate. Os comandos que o cliente digita (`/worksales-migracao:...`) podem e devem ser mostrados. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
-**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). **Trava:** antes de qualquer leitura ou pergunta, confira se a pasta existe e se o `estado_do_projeto.yaml` tem o gate `conexoes_testadas`. Se faltar qualquer um, pare e chame `worksales-migracao-setup`, mesmo que o pedido seja direto. Nunca grave em pasta temporária, de notas ou de outro projeto. **Onde parou:** depois de cada passo concluído ou resposta do cliente que muda o rumo, regrave, no bloco `onde_parou` do `estado_do_projeto.yaml`, só a entrada desta conversa (skill, passo, feito, próximo, pendente do cliente, data e hora). É ele que deixa o cliente parar a qualquer momento e voltar com `/worksales-migracao:onde-paramos` exatamente do mesmo ponto. Nunca peça print de tela ao cliente: use a leitura do conector, a exportação do sistema ou peça para ele descrever em poucas palavras. O que a leitura não traz (chatbots, sequências, automações, regras de distribuição) não se pede no raio-x: fica para a etapa de automações (`worksales-migracao-fluxos-ia`). Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). **Trava:** antes de qualquer leitura ou pergunta, confira se a pasta existe e se o `estado_do_projeto.yaml` tem o gate `conexoes_testadas`. Se faltar qualquer um, pare e chame `worksales-migracao-setup`, mesmo que o pedido seja direto. **Trava extra:** sem o gate `planta_aprovada`, pare: explique que primeiro se desenha a casa nova e indique a conversa "Empresa, operação e times" ("abra uma conversa nova nesta mesma pasta e mande `/worksales-migracao:empresa`"). Se o cliente mandar uma exportação de contatos, oportunidades ou conversas, guarde em `1_sistema_antigo/` sem abrir e avise que ela só é usada na etapa 5. Nunca grave em pasta temporária, de notas ou de outro projeto. **Onde parou:** depois de cada passo concluído ou resposta do cliente que muda o rumo, regrave no `estado_do_projeto.yaml` só a entrada `onde_parou.raio_x_depara` (relendo o arquivo na hora e trocando só essa entrada; nunca salve a partir de uma cópia lida antes) com skill, passo, feito, próximo, pendente do cliente, data e hora). É ele que deixa o cliente parar a qualquer momento e voltar com `/worksales-migracao:onde-paramos` exatamente do mesmo ponto. Nunca peça print de tela ao cliente: use a leitura do conector, a lista que ele copiar da tela de configurações ou peça para ele descrever em poucas palavras. O que a leitura não traz (chatbots, sequências, automações, regras de distribuição) não se pede no raio-x: fica para a etapa de automações (`worksales-migracao-fluxos-ia`). Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
-As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap02-onde-isso-mora.md`, `references/cap12-anti-padroes.md`, `references/cap15-migracao.md`, `references/cap09-plano-de-tags.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
+As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap02-onde-isso-mora.md`, `references/cap12-anti-padroes.md`, `references/cap15-migracao.md`, `references/cap09-plano-de-tags.md`. Se um resumo desta skill divergir do playbook, vale o playbook, exceto nas regras do plugin: ordem dos dados (estrutura antes, contatos e oportunidades só na etapa 5), importação feita pelo cliente na tela, nunca pedir print e nunca chave no chat. Nessas, vale o plugin.
 
 ## Objetivo e quando usar
-Auditar a estrutura do CRM de origem (sem dados de pessoas), barrar mapeamentos 1 para 1 que transportam bagunça e produzir a matriz de/para transformacional assinada pelo negócio. Use na Fase 3, somente após o gate `planta_aprovada`.
+Auditar a estrutura do CRM de origem (sem dados de pessoas), barrar mapeamentos 1 para 1 que transportam bagunça e produzir a matriz de/para transformacional assinada pelo negócio. Use na Etapa 3 (conversa "Raio-x e de/para", comando `/worksales-migracao:raio-x`), somente após o gate `planta_aprovada`.
 
 ## Pré-requisitos e entradas
 - Gate `planta_aprovada` fechado e pasta `3_documentos/planta_casa_nova/` completa.
-- A estrutura do CRM de origem em `1_sistema_antigo/leitura/` e na aba `inventario_origem` (pipelines, etapas, campos, tags, usuários, motivos de perda e quantidades), lida pelo conector ou listada pelo cliente. Sem exportação de contatos, oportunidades ou conversas: ela só vem na etapa 5.
-- Abas `pipelines`, `campos` e `tags` da `controle_migracao.xlsx` preenchidas e aprovadas (`planta_aprovada`).
+- A estrutura do CRM de origem em `1_sistema_antigo/leitura/` e na aba `inventario_origem` (pipelines, etapas, campos, tags, usuários, motivos de perda e quantidades), lida no setup pelo conector ou listada pelo cliente. Sem exportação de contatos, oportunidades ou conversas: ela só vem na etapa 5.
+- Abas `pipelines`, `campos`, `tags`, `motivos_perda` e `times` da `controle_migracao.xlsx` preenchidas e aprovadas (`planta_aprovada`).
 - Entrevistas curtas com quem opera o CRM antigo para validar o significado real de colunas e tags.
 
 ## Passo a passo executável
-1. **Ler origem:** se a origem for outra conta WorkSales, usar somente leitura (`crm_data_export`, `crm_pipeline_read`, `crm_opportunity_list`, `crm_contact_search`, `crm_record_history_read`, `crm_note_list`, `worksales_painel_consultar` com `field_catalog_context`, `contact_tag_usage`, `list_automations`). Se a origem for Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive e `origem_conexao` mostrar o sistema conectado, ler direto com as ferramentas `origem_*` (lista em `worksales-migracao-setup/references/origem-por-chave.md`) e salvar o lido em `1_sistema_antigo/leitura/` como CSV datado. Para outro CRM externo, usar a lista de estrutura que o cliente passou em `1_sistema_antigo/leitura/`.
-2. **Preencher a aba `inventario_origem` da `controle_migracao.xlsx`:** listar todo objeto antigo com tipo, se fica no contato ou na oportunidade, pipeline onde aparece, volume, percentual de preenchimento e valores distintos. Campos quase vazios e colunas-lixo saem daqui; duplicados e telefones são tratados na etapa 5 (`worksales-higienizacao-carga`), com os dados exportados.
+1. **Usar a leitura do setup:** a estrutura já está em `1_sistema_antigo/leitura/`. Só complete o que faltar, e só estrutura e contagens: se a origem for outra conta WorkSales, `crm_pipeline_read` e `worksales_painel_consultar` (`field_catalog_context`, `contact_tag_usage`); se for Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive com `origem_conexao` mostrando o sistema conectado, as ferramentas `origem_*` de estrutura (lista em `worksales-migracao-setup/references/origem-por-chave.md`), salvando o lido em `1_sistema_antigo/leitura/` como CSV datado. **Nunca use `origem_amostra`** nem ferramentas que leem contatos, oportunidades, notas ou conversas nesta etapa. Para outro CRM externo, use a lista que o cliente passou. Se a pasta estiver vazia, pergunte a estrutura (pergunta 1).
+2. **Preencher a aba `inventario_origem` da `controle_migracao.xlsx`:** listar todo objeto antigo com tipo, onde fica (`fica_no`: `Contato`, `Oportunidade`, `Empresa` ou `-`), pipeline onde aparece, volume, percentual de preenchimento e valores distintos. A WorkSales não tem cadastro de Empresa: o nome da empresa vira o campo de contato `company`, e o resto do que está em Empresa vira campo de contato ou é descartado. A sujeira desta etapa é de estrutura: etapas de espera, etiquetas de estado, campos duplicados ou quase vazios. Duplicados e telefones são tratados na etapa 5 (`worksales-higienizacao-carga`), com os dados exportados.
 3. **Passar cada objeto no teste rápido e no detector de anti-padrões** (ver `references/regras-anti-padroes-depara.md`):
-   - Colunas "No-show", "Reagendou", "Follow-up", "Aguardando" -> viram evento, campo de contagem ou tarefa.
-   - Colunas "MQL", "SQL", "Cliente" -> viram mapeamento `journey_stage` (3 camadas), nunca coluna com nome de lifecycle.
-   - Pipeline por campanha/lançamento ou vendedor -> vira campo `campanha_ativa` + tag `campaign_prd_<sigla>*` ou dono do Card (ou Modelo Híbrido de Lançamento).
-   - Tags transitórias/com expiração, perfil, origem ou opt-out -> viram campos de lista fechada, origem nativa ou `crm_contact_privacy`.
-4. **Montar a aba `de_para` da `controle_migracao.xlsx` linha a linha** (o `objeto_novo` usa exatamente o nome das abas `pipelines`, `campos` ou `tags`, e a coluna `veio_de` dessas abas recebe o nome antigo, para o cruzamento ficar dos dois lados): para cada objeto antigo, registrar decisão (`migrar como está`, `transformar`, `arquivar`, `descartar`), objeto novo (Contato, Card, etapa, campo, tag cumulativa, tarefa, privacidade), regra de transformação, exemplo real, dono, `status_existencia` (`existe`, `existe_diferente`, `proposto`) e `substituto_hoje`.
-5. **Tratar destinos que ainda não existem no produto:** marcar diário de eventos, `oportunidade` no `journey_stage` e escrita em campo personalizado no Flow Builder como `proposto`/`existe_diferente`, indicando o contorno de hoje.
+   - Etapas "No-show", "Reagendou", "Follow-up", "Aguardando" -> viram evento, campo de contagem ou tarefa.
+   - Etapas "MQL", "SQL", "Cliente" -> viram a coluna `estagio_jornada` da aba `pipelines` (3 camadas), nunca etapa com nome de ciclo de vida.
+   - Pipeline por campanha/lançamento ou vendedor -> vira campo `campanha_ativa` + tag `campaign_prd_<sigla>*` ou responsável da Oportunidade (aba `times`), ou o Modelo Híbrido de Lançamento.
+   - Tags transitórias/com expiração, perfil, origem ou opt-out -> viram campos de lista fechada, origem nativa ou privacidade do contato (como a lista de opt-out entra: a confirmar com o time WorkSales).
+4. **Montar a aba `de_para` da `controle_migracao.xlsx`**, uma linha por par origem → destino (um item antigo que vai para dois destinos ocupa duas linhas): `objeto_antigo`, `tipo_antigo`, `pipeline_antigo`, `volume`, `decisao` (`migrar como está`, `transformar`, `juntar com`, `arquivar` ou `descartar`), `objeto_novo` (o nome exato de uma linha das abas `pipelines`, `campos`, `tags`, `motivos_perda` ou `times`, etapa no formato "Vendas › Proposta enviada"; vazio se arquivar ou descartar), `tipo_novo` (a categoria: pipeline, etapa, campo, tag, motivo de perda, usuário, privacidade, situação da oportunidade ou tarefa), `regra_transformacao`, `exemplo`, `dono_aprovador`, `status`, `status_existencia` (`existe`, `existe_diferente`, `proposto`) e `substituto_hoje`.
+   - Destinos que não são linha de nenhuma aba (privacidade do contato, situação da oportunidade como ganho/perdido/aberta, tarefa): `objeto_novo` vazio, `tipo_novo` com a categoria e o destino descrito em `regra_transformacao`.
+   - `exemplo` é um valor da lista ou um exemplo ilustrativo ("Preço alto" → `preco_fora_orcamento`), nunca dado de uma pessoa.
+   - Na aba de destino, a coluna `veio_de` recebe o nome antigo (vários separados por "; "), para o cruzamento ficar dos dois lados. Preencher `veio_de` nas abas aprovadas é só rastreio e não muda o desenho. Se o de/para mostrar que o desenho precisa mudar (uma etapa, campo ou etiqueta a mais ou a menos), isso reabre `planta_aprovada`: ajuste com o cliente na conversa de desenho e peça um novo "sim" antes de seguir.
+5. **Tratar destinos que ainda não existem no produto:** marcar diário de eventos, o estágio `oportunidade` no ciclo de vida e escrita em campo personalizado no Flow Builder como `proposto`/`existe_diferente`, indicando o contorno de hoje em `substituto_hoje`.
 6. **Submeter para assinatura do negócio** (gate `depara_assinado`).
 
 ## Regras invioláveis
-- Leitura é livre; esta skill gera apenas arquivos e **nunca cria, altera, apaga ou envia nada na origem nem na WorkSales** (qualquer mudança real ocorre só na Fase 5 após aprovação explícita do usuário + releitura pelo MCP).
+- Leitura de estrutura é livre; esta skill gera apenas arquivos e **nunca cria, altera, apaga ou envia nada na origem nem na WorkSales** (qualquer mudança real ocorre só a partir da Etapa 4, após aprovação explícita do usuário + releitura pelo MCP).
+- Nunca ler contatos, oportunidades ou conversas nesta etapa (nada de `origem_amostra`); exportação que o cliente mandar fica guardada sem abrir até a etapa 5.
 - Nunca propor mapeamento 1 para 1 sem checar anti-padrões e o teste rápido dos 7 objetos.
-- Nunca migrar tag de opt-out como tag comum (vai para `crm_contact_privacy`).
-- Todo objeto de destino usa terminologia **Card** (nunca "Oportunidade" como objeto).
+- Nunca migrar tag de opt-out como tag comum (vai para a privacidade do contato; como entra na importação: a confirmar com o time WorkSales).
+- Para o cliente, o objeto que anda no pipeline é a **Oportunidade** (nome da tela e do modelo oficial, `entidade = oportunidade`); "card" é sinônimo.
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
 - Aba `inventario_origem` da `controle_migracao.xlsx` com números reais de volume e preenchimento.
 - Nenhuma exportação de contatos, oportunidades ou conversas pedida nesta etapa.
-- Aba `de_para` da `controle_migracao.xlsx` com 100% dos objetos da origem classificados, sem linha órfã e com `status_existencia` + `substituto_hoje`.
+- Aba `de_para` da `controle_migracao.xlsx` com 100% dos objetos da origem classificados, uma linha por par origem → destino, sem linha órfã (todo `objeto_novo` preenchido existe com o mesmo nome numa aba de estrutura) e com `status_existencia` + `substituto_hoje`.
+- `veio_de` preenchido nas abas de destino, sem mudar o desenho aprovado (ou com `planta_aprovada` reaberta e aprovada de novo).
+- Nenhum dado de pessoa na aba `de_para` (coluna `exemplo` só com valores de lista ou ilustrativos).
 - Zero anti-padrão aprovado silenciosamente (qualquer exceção exige justificativa escrita e assinatura do dono).
 - Gate `depara_assinado` aprovado pelo negócio.
 
 ## Próxima skill recomendada
-- Com `depara_assinado`: `worksales-higienizacao-carga` (2.4).
+- Com `depara_assinado`: montar a WorkSales (`worksales-execucao-assistida`, conversa "Montar e importar"). Diga: "Esta parte acabou. Abra uma conversa nova nesta mesma pasta e mande `/worksales-migracao:montar`." A limpeza dos dados (`worksales-higienizacao-carga`) vem depois, nessa mesma conversa.

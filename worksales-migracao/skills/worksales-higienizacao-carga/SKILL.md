@@ -5,6 +5,9 @@ description: 'Limpa e prepara os dados antes de entrar na WorkSales: junta dupli
 
 # WorkSales Migração: Higienização e Preparação de Carga (v1.0)
 
+
+**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: pergunte, sem puxar para nenhum lado, "Você quer redesenhar a estrutura antes de importar (caminho completo, com de/para) ou importar do jeito que está hoje (caminho rápido)?", grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill serve aos dois caminhos: no `importar_como_esta`, use os gates do caminho rápido (`depara_simples_aprovado` no lugar de `planta_aprovada` e `depara_assinado`).
+
 ## Como conduzir a conversa
 **Onde estamos:** Etapa 5 · Importar os dados (preparar as planilhas).
 
@@ -14,7 +17,7 @@ description: 'Limpa e prepara os dados antes de entrar na WorkSales: junta dupli
 1. Agora sim: exporte do sistema antigo os contatos, as oportunidades e, se formos levar o histórico, as conversas, e salve em `1_sistema_antigo/` sem mexer nos arquivos. (É a primeira vez que pedimos dados de pessoas; a estrutura já está aprovada.)
 2. Quando dois cadastros da mesma pessoa discordam, qual vale mais: o de quem já comprou, o mais completo ou o mais recente? (O padrão é nessa ordem.)
 3. Até quantos dias atrás uma negociação ainda conta como viva? (O comum é 30 a 60 dias.)
-4. Você tem lista de quem pediu para não receber mensagens ou e-mails? Ela entra protegida.
+4. Você tem lista de quem pediu para não receber mensagens ou e-mails? Ela fica guardada à parte e protegida. Como ela é aplicada na WorkSales ainda vamos confirmar com o time WorkSales; até lá, ninguém dessa lista recebe disparo.
 
 **Quem decide:** O cliente aprova as regras de conflito e a lista de quem não quer receber mensagens. Antes de seguir, mostre ao cliente os números da amostra para ele conferir.
 
@@ -26,51 +29,60 @@ description: 'Limpa e prepara os dados antes de entrar na WorkSales: junta dupli
 **Feche assim:** Mostre o antes e depois em números e uma amostra de 5 registros limpos. Peça a aprovação das regras.
 
 ### Regras de conversa (valem em toda a jornada)
-- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e ofereça o conector com login (botão Conectar) ou a exportação em planilha. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto.
+- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e peça para gerar outra chave e colocá-la no campo do plugin. Se não der, siga com a estrutura (funis, etapas, campos, etiquetas) passada pelo cliente; contatos, oportunidades e conversas só na etapa 5. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto.
 - Fale com o cliente em português simples, como um consultor paciente. Explique o porquê de cada passo em uma frase.
 - Faça uma pergunta por vez e dê um exemplo de resposta. Se a pessoa não souber, ofereça a opção mais comum e siga.
-- Nunca mostre nome de ferramenta, comando, código interno ou nome de gate. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
+- Nunca mostre nome de ferramenta, código interno ou nome de gate. Os comandos que o cliente digita (`/worksales-migracao:...`) podem e devem ser mostrados. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
 - Antes de qualquer mudança na WorkSales, mostre a prévia em palavras simples e espere um "sim" claro para aquela prévia.
 - Ao abrir e ao fechar, diga onde o projeto está no mapa da jornada (veja a skill `worksales-migracao-orquestrador`).
 - Registre cada aprovação do cliente no estado do projeto com nome e data. Aprovação é a pessoa dizer, por escrito no chat, que concorda.
 
-**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). **Trava:** antes de qualquer leitura ou pergunta, confira se a pasta existe e se o `estado_do_projeto.yaml` tem o gate `conexoes_testadas`. Se faltar qualquer um, pare e chame `worksales-migracao-setup`, mesmo que o pedido seja direto. Nunca grave em pasta temporária, de notas ou de outro projeto. **Onde parou:** depois de cada passo concluído ou resposta do cliente que muda o rumo, regrave, no bloco `onde_parou` do `estado_do_projeto.yaml`, só a entrada desta conversa (skill, passo, feito, próximo, pendente do cliente, data e hora). É ele que deixa o cliente parar a qualquer momento e voltar com `/worksales-migracao:onde-paramos` exatamente do mesmo ponto. Nunca peça print de tela ao cliente: use a leitura do conector, a exportação do sistema ou peça para ele descrever em poucas palavras. O que a leitura não traz (chatbots, sequências, automações, regras de distribuição) não se pede no raio-x: fica para a etapa de automações (`worksales-migracao-fluxos-ia`). Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
+**Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). **Trava:** antes de qualquer leitura ou pergunta, confira se a pasta existe e se o `estado_do_projeto.yaml` tem o gate `conexoes_testadas`. Se faltar qualquer um, pare e chame `worksales-migracao-setup`, mesmo que o pedido seja direto. Nunca grave em pasta temporária, de notas ou de outro projeto. **Onde parou:** depois de cada passo concluído ou resposta do cliente que muda o rumo, regrave no `estado_do_projeto.yaml` só a entrada `onde_parou.montar_importar` (relendo o arquivo na hora e trocando só essa entrada; nunca salve a partir de uma cópia lida antes) com skill, passo, feito, próximo, pendente do cliente, data e hora). É ele que deixa o cliente parar a qualquer momento e voltar com `/worksales-migracao:onde-paramos` exatamente do mesmo ponto. Nunca peça print de tela ao cliente: use a leitura do conector, a exportação do sistema ou peça para ele descrever em poucas palavras. O que a leitura não traz (chatbots, sequências, automações, regras de distribuição) não se pede no raio-x: fica para a etapa de automações (`worksales-migracao-fluxos-ia`). Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Base no playbook
-As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap15-migracao.md`, `references/cap16-canais-consentimento.md`, `references/anexo-a-csvs.md`. Se um resumo desta skill divergir do playbook, vale o playbook.
+As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap15-migracao.md`, `references/cap16-canais-consentimento.md`, `references/anexo-a-csvs.md`. Se um resumo desta skill divergir do playbook, vale o playbook, exceto nas regras do plugin: ordem dos dados (estrutura antes, contatos e oportunidades só na etapa 5), importação feita pelo cliente na tela, nunca pedir print e nunca chave no chat. Nessas, vale o plugin.
 
 ## Objetivo e quando usar
-Transformar os exports brutos da origem em arquivos limpos, deduplicados e validados no layout exato da importação da WorkSales, com regras explícitas de conflito e consentimento. Use na Fase 4, após `depara_assinado` e antes de qualquer carga.
+Transformar os exports brutos da origem em arquivos limpos, deduplicados e validados no layout exato da importação da WorkSales, com regras explícitas de conflito e consentimento. Use na Etapa 5, após `depara_assinado` e antes de qualquer carga. No caminho rápido (`caminho: importar_como_esta` no `estado_do_projeto.yaml`), aceite `depara_simples_aprovado` no lugar de `depara_assinado` e não exija `planta_aprovada`.
 
 ## Pré-requisitos e entradas
-- Aba `de_para` da `controle_migracao.xlsx` assinado (gate `depara_assinado`).
+- Aba `de_para` da `controle_migracao.xlsx` assinada (gate `depara_assinado`; no caminho rápido, `depara_simples_aprovado`).
 - Exportação de contatos, oportunidades e conversas, pedida nesta etapa (nunca antes), intocada em `1_sistema_antigo/`.
 - Regras de consentimento/LGPD e lista de supressão do cliente.
 - Decisão da regra dos 3 baldes do Dia D (vivos abertos, encerrados recentes e arquivo histórico).
 
 ## Passo a passo executável
-1. **Ler destino (somente leitura):** consultar `crm_contact_search`, `crm_data_export`, `crm_import_read` e `worksales_painel_consultar` (`field_catalog_context`) para saber o que já existe na conta e evitar sobrescrita acidental.
-2. **Normalizar identidade e deduplicar:**
-   - Telefones em E.164 (+DDI + DDD + **regra do 9º dígito do Brasil**), e-mail em minúsculas sem espaços e `external_id` da origem preservado em todo registro.
-   - Aplicar regra de sobrevivência em conflito: 1º registro com compra/cliente confirmado; 2º campo mais completo; 3º mais recente. Conflitos de significado vão para `2_importacao_worksales/conferencia/conflitos.csv` com decisão humana.
-3. **Aplicar a regra dos 3 baldes do Dia D:** separar Cards vivos (ex.: 30 a 60 dias, entram abertos com dono), encerrados recentes (para métricas/cohort) e legado morto (arquivado fora, sem poluir o Kanban). Remover dados de teste e inativos.
-4. **Garantir consentimento e opt-out:** gerar `2_importacao_worksales/conferencia/consentimento.csv` mapeando opt-in, opt-out e supressão por canal para a privacidade nativa `crm_contact_privacy`. Nunca descartar opt-out nem transformar em tag comum.
-5. **Gerar os arquivos finais em `2_importacao_worksales/`:** separar por entidade no formato da importação da WorkSales (contatos, cards, campos, tags cumulativas e, se decidido na F6, mensagens) copiando o cabeçalho exato dos modelos em `assets/modelos-importacao/` (regras de formato em `references/regras-dedup-e-layouts.md`). Ler os exports que o cliente salvou em `1_sistema_antigo/` sem alterar os originais. Nomear na ordem de subida (`01_campos.csv`, `02_tags.csv`, `03_contatos_parte01.csv`, `04_oportunidades_parte01.csv`, `05_conversas_parte01.csv`) e dividir em partes de 19 mil linhas (nunca mais de 19.950; o limite da tela é 20 mil) e até 10 MB, com o cabeçalho em cada parte.
-6. **Preencher a aba `importacoes` da `controle_migracao.xlsx` (uma linha por arquivo) e o log de transformações em `4_registros/`:** documentar ordem de carga, política de `contatos_existentes` (`preserve` por padrão; `fill_empty` para completar lacunas; `update` só com ok explícito), contagens esperadas por pipeline/etapa/tag/valor e recorte de 1 registro + piloto (50 a 200 registros com casos feios).
-7. **Submeter para aprovação** das regras de conflito e da lista de supressão (gate `regras_limpeza_aprovadas`).
+1. **Ler o destino (somente leitura, sem baixar dados de pessoas):** `crm_import_read` (importações anteriores e seus totais), `worksales_painel_consultar` (`field_catalog_context`) e contagens agregadas; `crm_contact_search` só para conferir um caso específico. Não exporte a base do destino aqui (o backup do destino é da execução, em `2_importacao_worksales/conferencia/`).
+2. **Normalizar identidade:**
+   - E-mail em minúsculas, sem espaços. `external_id` da origem preservado em todo registro.
+   - Telefone para E.164, nesta ordem: (a) tirar tudo que não é dígito, lembrando se o original começava com `+` ou `00`; (b) número com DDI de outro país (começa com `+` ou `00` e não é 55) é estrangeiro: mantém o DDI como veio e não passa pela regra brasileira; (c) só acrescente `+55` quando o tamanho bater com número brasileiro: 10 ou 11 dígitos (DDD + número) ou 12 ou 13 já com o 55; (d) sem DDD (8 ou 9 dígitos) ou tamanho que não bate: não adivinhe, mande para `2_importacao_worksales/conferencia/conflitos.csv` com o motivo (`sem_ddd` ou `tamanho_invalido`); (e) **9º dígito só para celular:** depois do DDD, número de 8 dígitos começando com 6 a 9 é celular antigo e ganha o 9; começando com 2 a 5 é fixo e fica com 8 dígitos, sem o 9.
+   - Conte e mostre ao cliente: telefones normalizados, estrangeiros mantidos, enviados para conflitos e descartados (vazios ou lixo), por motivo.
+3. **Deduplicar e gerar o mapa de merge:**
+   - Chave: telefone normalizado (principal) e e-mail (segunda). Celular com e sem o 9º dígito é o mesmo quando DDD e os 8 dígitos finais batem.
+   - **Regra 0 (consentimento):** se qualquer cadastro do grupo de duplicados tem opt-out, o sobrevivente fica com opt-out.
+   - Sobrevivência: 1º quem comprou ou é cliente confirmado; 2º o mais completo; 3º o mais recente. Conflitos de significado (ex.: donos diferentes em oportunidades abertas) vão para `2_importacao_worksales/conferencia/conflitos.csv` com decisão humana.
+   - Gerar `2_importacao_worksales/conferencia/mapa_merge.csv` (`external_id_perdedor;external_id_sobrevivente;chave;motivo`).
+   - Antes de dividir em partes, reescrever `contact_external_id` nos arquivos 04 (oportunidades) e 05 (conversas) trocando cada perdedor pelo sobrevivente. Conferir que nenhuma linha de 04 ou 05 aponta para um id perdedor.
+4. **Aplicar a regra dos 3 baldes do Dia D:** separar oportunidades vivas (ex.: 30 a 60 dias, entram abertas com dono), encerradas recentes (para métricas) e legado morto (fica fora, só no backup, sem poluir o Kanban). Remover dados de teste e inativos.
+5. **Consentimento e opt-out:** gerar `2_importacao_worksales/conferencia/consentimento.csv` (`external_id;canal;situacao;origem_da_informacao;data`, com `situacao` = opt_in, opt_out ou supressao), já com os ids sobreviventes. O modelo de contatos não tem coluna de opt-out: a forma de aplicar essa lista na WorkSales está (a confirmar com o time WorkSales). Até lá: nunca descartar, nunca transformar em tag comum e nunca gravar em lote pelo assistente. Registre como pendência do go/no-go.
+6. **Gerar os arquivos finais em `2_importacao_worksales/`** com o cabeçalho exato dos modelos em `assets/modelos-importacao/` (regras de formato em `references/regras-dedup-e-layouts.md`), lendo os exports de `1_sistema_antigo/` sem alterar os originais. Ordem única de subida: `01_campos.csv` → `02_tags.csv` → `03_contatos_parteNN.csv` → `04_oportunidades_parteNN.csv` → `05_conversas_parteNN.csv` (só se o histórico foi decidido na frente A, gate `historico_mensagens_decidido`) → `06_delta_<tipo>.csv` (na virada). Campos e tags entram por **um** caminho só: se o assistente já criou pela ferramenta na Etapa 4, não gere 01 e 02; se não, eles sobem pela tela com 01 e 02. Coluna extra no fim do arquivo só para campo personalizado. Motivo de perda e etiquetas de oportunidade não têm coluna no modelo: não prometa que entram (a confirmar com o time WorkSales).
+7. **Teste e piloto antes das partes:** monte `00_teste_<tipo>.csv` (1 contato com 1 oportunidade completa) e `piloto_<tipo>.csv` (50 a 200 registros com casos feios). Depois gere as partes finais **excluindo os `external_id` já usados no teste e no piloto**, para nada subir duas vezes. Registre isso na aba `importacoes` (linha do teste e do piloto, e na observação das partes: "sem os ids do teste e do piloto").
+8. **Dividir e avisar o volume:** corte cada parte no que vier primeiro, **19.000 linhas ou 9,5 MB**, medido no arquivo final (com aspas e cabeçalho); nunca mais de 19.950 linhas nem 10 MB (limite da tela: 20 mil linhas e 10 MB). Cabeçalho em todas as partes; contatos e oportunidades divididos na mesma ordem (por data de criação). Diga ao cliente o volume em subidas ("são 4 partes de contatos, 2 de oportunidades e 12 de conversas: 18 subidas"). Quando o histórico de conversas for gigante, ofereça deixar as conversas antigas fora da WorkSales, guardadas no backup em `1_sistema_antigo/`.
+9. **Preencher a aba `importacoes` da `controle_migracao.xlsx` (uma linha por arquivo, com `tamanho_mb`) e o log de transformações em `4_registros/` (só contagens, nunca dados de pessoas):** ordem de carga, contagens esperadas por pipeline/etapa/situação/valor e o recorte de teste e piloto. Contato que já existe na conta: a política `preserve`/`fill_empty`/`update` é parâmetro do MCP, não da tela; não ofereça como escolha de tela (a confirmar se a tela tem essa opção).
+10. **Submeter para aprovação** as regras de conflito, o mapa de merge e a lista de consentimento (gate `regras_limpeza_aprovadas`).
 
 ## Regras invioláveis
-- Leitura é livre; **nunca chamar `crm_import_contacts_start` nem criar, alterar, apagar ou enviar nada na WorkSales** (quem importa é o cliente, na tela de importação da WorkSales, acompanhado pela skill `worksales-execucao-assistida`). Esta skill gera somente arquivos e relatórios.
-- Nunca descartar opt-out ou lista de supressão.
+- Leitura é livre; **nunca chamar `crm_import_contacts_start` nem `crm_contact_privacy` em lote, nem criar, alterar, apagar ou enviar nada na WorkSales** (quem importa é o cliente, na tela de importação da WorkSales, acompanhado pela skill `worksales-execucao-assistida`). Esta skill gera somente arquivos e relatórios.
+- Nunca descartar opt-out ou lista de supressão, nem transformá-los em tag comum.
 - Nunca inventar datas ou histórico ausente: usar data de corte explícita.
-- Respeitar sempre a terminologia **Card** (mesmo quando o layout técnico usar `deals`).
+- Para o cliente, o termo é **Oportunidade** (nome da tela e do modelo); "card" é só sinônimo.
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
-- `2_importacao_worksales/conferencia/regras_dedup.md`, `2_importacao_worksales/conferencia/conflitos.csv`, `2_importacao_worksales/conferencia/consentimento.csv` e log de transformações salvos.
-- Arquivos finais em `2_importacao_worksales/` sem duplicatas de telefone/e-mail e com 100% de `external_id`.
-- Aba `importacoes` da `controle_migracao.xlsx` com contagens esperadas para reconciliação na Fase 7 e amostras prontas (1 registro e piloto).
+- `2_importacao_worksales/conferencia/regras_dedup.md`, `2_importacao_worksales/conferencia/conflitos.csv`, `2_importacao_worksales/conferencia/mapa_merge.csv`, `2_importacao_worksales/conferencia/consentimento.csv` e log de transformações (só contagens) salvos.
+- Arquivos finais em `2_importacao_worksales/` sem duplicatas de telefone/e-mail, com 100% de `external_id`, nenhum `contact_external_id` apontando para id perdedor e nenhuma parte acima de 19.000 linhas ou 9,5 MB.
+- Aba `importacoes` da `controle_migracao.xlsx` com contagens esperadas e `tamanho_mb` para a reconciliação da Etapa 6, e amostras prontas (teste e piloto) já fora das partes.
 - Gate `regras_limpeza_aprovadas` assinado pelo responsável de negócio e LGPD.
 
 ## Próxima skill recomendada
-- Com `regras_limpeza_aprovadas`: `worksales-execucao-assistida` (2.5).
+- Com `regras_limpeza_aprovadas`: `worksales-execucao-assistida`.

@@ -98,7 +98,7 @@ Todo termo técnico deste guia, traduzido. Se alguém usar uma palavra que não 
 
 **JSON intermediário**: formato padronizado entre a extração da origem (API, export ou navegador) e a criação do rascunho na WorkSales, usado para formulários, fluxos e agentes.
 
-**Nível de extração**: 1 = JSON completo por API ou arquivo; 2 = híbrido de API pública + navegador na interface normal (ManyChat); 3 = sem API e sem exportação, reconstrução por regras e prints.
+**Nível de extração**: 1 = JSON completo por API ou arquivo; 2 = híbrido de API pública + navegador na interface normal (ManyChat); 3 = sem API e sem exportação, reconstrução pelas regras que o cliente descreve.
 
 **Triagem em 4 baldes**: classificar cada automação ou chatbot da origem em migra 1:1, reescreve como agente de IA, mantém fora via webhook ou descarta.
 

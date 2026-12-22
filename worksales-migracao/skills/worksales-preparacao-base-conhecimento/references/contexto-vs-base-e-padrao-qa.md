@@ -12,4 +12,4 @@
 - Aceita até 5 fontes (`text` ou `url`) por chamada; fontes entram em fila de leitura antes de o agente usar.
 - **Tamanho por arquivo temático:** 5 a 20 mil caracteres (ex.: `01_faq_e_objecoes_qa.md`, `02_fichas_produtos_e_entrega.md`, `03_politicas_e_suporte.md`).
 - **Blocos Q&A:** 100 a 300 palavras, autocontidos, repetindo o nome do produto/plano dentro do bloco (evita perda de contexto no chunking semântico).
-- **Exemplos de conversa:** 3 a 5 exemplos de tom/ritmo ficam no System Prompt (skill 2.12); a biblioteca de objeções por assunto fica aqui na Base de Conhecimento.
+- **Exemplos de conversa:** 3 a 5 exemplos de tom/ritmo ficam no System Prompt (skill `worksales-geracao-prompt-agente`); a biblioteca de objeções por assunto fica aqui na Base de Conhecimento.

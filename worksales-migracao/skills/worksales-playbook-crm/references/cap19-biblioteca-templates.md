@@ -46,81 +46,83 @@ Todo o funil do lançamento, da inscrição até a oferta, roda no **Contato**. 
 
 ### Aba 1 · Pipelines (6 modelos)
 
+Nas tabelas abaixo, `estagio_jornada` usa só `lead`, `mql`, `sql`, `cliente` e `mantem` (nunca `pagamento`; Oportunidade é conceito e fica em `mantem`). No high ticket, SQL é o aceite de vendas: "Call agendada" fica em `mantem` e a etapa em que o closer aceita (aqui, Proposta enviada) é `sql`. `sla_horas` é inteiro de 1 a 120; prazo maior vira tarefa ou alerta. Ganho e Perdido entram na aba `pipelines` com `tipo_etapa` `ganho` e `perdido`, não como etapas comuns.
+
 #### High Ticket / Consultivo
 
 Mentoria, consultoria ou serviço B2B acima de R$ 5k com aplicação e call de fechamento.
 
-| Coluna | Entrada | Saída | Prob. | SLA | Campos obrigatórios | journey_stage |
+| Coluna | Entrada | Saída | Prob. | sla_horas (1 a 120) | Campos obrigatórios | estagio_jornada |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 · Aplicação recebida | Lead preencheu formulário de aplicação | Triagem concluída (score + fit) | 10% | 2h úteis | produto_oferta, origem_campanha, score_aplicacao | lead |
-| 2 · Qualificado (SDR) | Score acima do corte e perfil ICP validado | Call de diagnóstico agendada e confirmada | 25% | 24h | faturamento_faixa, decisor_confirmado | mql |
-| 3 · Call agendada | Data/hora da call confirmada no calendário | Call realizada (no-show fica aqui com tarefa) | 45% | Data da call + 48h | data_call, resultado_ultima_call, qtd_no_shows | sql |
-| 4 · Proposta enviada | Diagnóstico feito e proposta formal entregue | Aceite verbal ou objeção mapeada | 70% | 5 dias | valor_proposto, forma_pagamento, data_prevista_fechamento | opportunity |
-| 5 · Negociação / Fechamento | Decisor validando contrato ou pagamento | Contrato assinado e pagamento confirmado | 85% | 4 dias | desconto, objecao_principal | opportunity |
-| 6 · Ganho | Pagamento/contrato confirmado | Cria card automático em [CS] Onboarding | 100% | - | valor_fechado, id_transacao | customer |
-| 7 · Perdido | Desistência explícita ou 2+ no-shows sem retorno | Motivo de perda obrigatório + ação pós-perda | 0% | - | motivo_perda | - |
+| 1 · Aplicação recebida | Lead preencheu formulário de aplicação | Triagem concluída (score + fit) | 10% | 2 | produto_oferta, origem_campanha, score_aplicacao | lead |
+| 2 · Qualificado (SDR) | Score acima do corte e perfil ICP validado | Call de diagnóstico agendada e confirmada | 25% | 24 | faturamento_faixa, decisor_confirmado | mql |
+| 3 · Call agendada | Data/hora da call confirmada no calendário | Call realizada (no-show fica aqui com tarefa) | 45% | 48 (contadas da data da call) | data_call, resultado_ultima_call, qtd_no_shows | mantem |
+| 4 · Proposta enviada | Diagnóstico feito e proposta formal entregue | Aceite verbal ou objeção mapeada | 70% | 120 | valor_proposto, forma_pagamento, data_prevista_fechamento | sql |
+| 5 · Negociação / Fechamento | Decisor validando contrato ou pagamento | Contrato assinado e pagamento confirmado | 85% | 96 | desconto, objecao_principal | mantem |
+| 6 · Ganho | Pagamento/contrato confirmado | Cria card automático em [CS] Onboarding | 100% | - | valor_fechado, id_transacao | cliente |
+| 7 · Perdido | Desistência explícita ou 2+ no-shows sem retorno | Motivo de perda obrigatório + ação pós-perda | 0% | - | motivo_perda | mantem |
 
 #### Inbound B2B (SDR + Closer)
 
 Operação com passagem de bastão estruturada entre pré-vendas (SDR) e executivo (Closer).
 
-| Coluna | Entrada | Saída | Prob. | SLA | Campos obrigatórios | journey_stage |
+| Coluna | Entrada | Saída | Prob. | sla_horas (1 a 120) | Campos obrigatórios | estagio_jornada |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 · Novo Lead | Lead entrou via formulário, WhatsApp ou anúncio | Primeiro contato realizado (SLA 1ª resposta) | 5% | 15 min | origem_campanha, canal_entrada | lead |
-| 2 · Em qualificação (SDR) | Contato respondendo ou em cadência ativa | Critérios BANT/fit validados | 15% | 48h | tamanho_equipe, dor_principal, cargo | mql |
-| 3 · Reunião agendada (Handoff) | Closer alocado e convite aceito | Reunião de descoberta concluída | 35% | Data reunião + 24h | data_call, closer_responsavel | sql |
-| 4 · Diagnóstico / Demo | Demo técnica ou levantamento de escopo feito | Proposta comercial enviada | 55% | 5 dias | escopo_resumo, valor_proposto | opportunity |
-| 5 · Proposta & Negociação | Proposta nas mãos do decisor | Aprovação comercial + jurídico/financeiro | 75% | 7 dias | data_prevista_fechamento, objecao_principal | opportunity |
-| 6 · Ganho | Contrato assinado / 1ª fatura paga | Handoff automático para Onboarding | 100% | - | valor_fechado, plano_contratado | customer |
-| 7 · Perdido | Sem fit, perdeu para concorrente ou sem resposta | Motivo de perda fechado obrigatório | 0% | - | motivo_perda | - |
+| 1 · Novo Lead | Lead entrou via formulário, WhatsApp ou anúncio | Primeiro contato realizado (SLA 1ª resposta) | 5% | 1 (1ª resposta em 15 min por automação ou alerta) | origem_campanha, canal_entrada | lead |
+| 2 · Em qualificação (SDR) | Contato respondendo ou em cadência ativa | Critérios BANT/fit validados | 15% | 48 | tamanho_equipe, dor_principal, cargo | mql |
+| 3 · Reunião agendada (Handoff) | Closer alocado e convite aceito | Reunião de descoberta concluída | 35% | 24 (contadas da reunião) | data_call, closer_responsavel | mantem |
+| 4 · Diagnóstico / Demo | Demo técnica ou levantamento de escopo feito | Proposta comercial enviada | 55% | 120 | escopo_resumo, valor_proposto | sql |
+| 5 · Proposta & Negociação | Proposta nas mãos do decisor | Aprovação comercial + jurídico/financeiro | 75% | 120 (passou disso, tarefa de follow-up) | data_prevista_fechamento, objecao_principal | mantem |
+| 6 · Ganho | Contrato assinado / 1ª fatura paga | Handoff automático para Onboarding | 100% | - | valor_fechado, plano_contratado | cliente |
+| 7 · Perdido | Sem fit, perdeu para concorrente ou sem resposta | Motivo de perda fechado obrigatório | 0% | - | motivo_perda | mantem |
 
 #### Recorrência / SaaS
 
 Produto de assinatura com trial/demo assistida e foco em ativação rápida.
 
-| Coluna | Entrada | Saída | Prob. | SLA | Campos obrigatórios | journey_stage |
+| Coluna | Entrada | Saída | Prob. | sla_horas (1 a 120) | Campos obrigatórios | estagio_jornada |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 · Trial / Conta criada | Usuário criou conta ou pediu demo | Uso inicial ou resposta ao SDR | 10% | 1h | origem_campanha, plano_interesse | lead |
-| 2 · PQL / Engajado | Atingiu marco de ativação no produto ou pediu call | Call de diagnóstico ou proposta de plano | 30% | 48h | uso_trial_score, tamanho_equipe | mql |
-| 3 · Demo realizada | Demonstração personalizada concluída | Proposta de assinatura enviada | 55% | 3 dias | valor_proposto, ciclo_cobranca | sql |
-| 4 · Checkout / Aprovação | Link de assinatura ou contrato anual enviado | Pagamento recorrente aprovado | 80% | 4 dias | forma_pagamento, data_prevista_fechamento | opportunity |
-| 5 · Ganho (Assinante) | Assinatura ativa confirmada no gateway | Dispara trilha de Onboarding | 100% | - | valor_fechado, mrr_inicial | customer |
-| 6 · Perdido | Trial expirou sem conversão ou desistiu | Motivo de perda + nutrição | 0% | - | motivo_perda | - |
+| 1 · Trial / Conta criada | Usuário criou conta ou pediu demo | Uso inicial ou resposta ao SDR | 10% | 1 | origem_campanha, plano_interesse | lead |
+| 2 · PQL / Engajado | Atingiu marco de ativação no produto ou pediu call | Call de diagnóstico ou proposta de plano | 30% | 48 | uso_trial_score, tamanho_equipe | mql |
+| 3 · Demo realizada | Demonstração personalizada concluída | Proposta de assinatura enviada | 55% | 72 | valor_proposto, ciclo_cobranca | sql |
+| 4 · Checkout / Aprovação | Link de assinatura ou contrato anual enviado | Pagamento recorrente aprovado | 80% | 96 | forma_pagamento, data_prevista_fechamento | mantem |
+| 5 · Ganho (Assinante) | Assinatura ativa confirmada no gateway | Dispara trilha de Onboarding | 100% | - | valor_fechado, mrr_inicial | cliente |
+| 6 · Perdido | Trial expirou sem conversão ou desistiu | Motivo de perda + nutrição | 0% | - | motivo_perda | mantem |
 
 #### Recuperação de Carrinho de Lançamentos (Opcional)
 
 Modelo híbrido de lançamento. Camada 1, padrão: o funil do lançamento, da inscrição até a oferta, roda no Contato com o Flow Builder, sem criar Card: tag cumulativa com a sigla de 3 letras da edição (campaign_prd_<sigla>_inscrito e goal_prd_<sigla>_*) + campos de lista fechada no Contato (campanha_ativa e estagio_lancamento). Camada 2, opcional: só quando há recuperação humana na janela de carrinho, boleto ou Pix, ou aplicação high ticket, usa-se esta pipeline única e reutilizável para todos os lançamentos, sem as colunas de inscrito e engajado. Lançamento 100% self-service não precisa de pipeline de lançamento. Checkout, boleto e Pix ficam em lead: pagamento pendente não é ciclo de vida.
 
-| Coluna | Entrada | Saída | Prob. | SLA | Campos obrigatórios | journey_stage |
+| Coluna | Entrada | Saída | Prob. | sla_horas (1 a 120) | Campos obrigatórios | estagio_jornada |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 · Recuperação pendente | Checkout iniciado, boleto ou Pix gerado e não pago, ou carrinho abandonado na janela | Alguém do time assumiu o contato ou o pagamento foi aprovado | 45% | 1h a 2h | campanha_ativa, produto_oferta, link_checkout, status_pagamento, valor_proposto | lead |
-| 2 · Em contato | Recuperação humana em andamento | Pagamento aprovado, recusa ou janela encerrada | 60% | 24h | campanha_ativa, responsavel, objecao_principal, proximo_passo | lead |
-| 3 · Ganho | Pedido aprovado no gateway | Entrega de acesso + boas-vindas | 100% | - | valor_fechado, id_transacao | customer |
-| 4 · Perdido (Carrinho fechado) | Janela encerrada sem compra ou recusa | Motivo de perda + lista de espera ou nutrição | 0% | - | motivo_perda | - |
+| 1 · Recuperação pendente | Checkout iniciado, boleto ou Pix gerado e não pago, ou carrinho abandonado na janela | Alguém do time assumiu o contato ou o pagamento foi aprovado | 45% | 2 | campanha_ativa, produto_oferta, link_checkout, status_pagamento, valor_proposto | lead |
+| 2 · Em contato | Recuperação humana em andamento | Pagamento aprovado, recusa ou janela encerrada | 60% | 24 | campanha_ativa, responsavel, objecao_principal, proximo_passo | lead |
+| 3 · Ganho | Pedido aprovado no gateway | Entrega de acesso + boas-vindas | 100% | - | valor_fechado, id_transacao | cliente |
+| 4 · Perdido (Carrinho fechado) | Janela encerrada sem compra ou recusa | Motivo de perda + lista de espera ou nutrição | 0% | - | motivo_perda | mantem |
 
 #### Onboarding / CS
 
 Mesma estrutura do Blueprint 2 e do catálogo [CS] Onboarding / Implantação. Sem probabilidade de ganho: o que vale é o SLA de ativação. Ativação pós-venda para garantir o primeiro resultado (time-to-first-value) e evitar churn precoce.
 
-| Coluna | Entrada | Saída | Prob. | SLA | Campos obrigatórios | journey_stage |
+| Coluna | Entrada | Saída | Prob. | sla_horas (1 a 120) | Campos obrigatórios | estagio_jornada |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 · Boas-vindas | Pagamento confirmado; card criado a partir do ganho | Acesso liberado, boas-vindas enviadas e primeiro acesso ou kickoff feito | - | Acesso em até 1h (automático); primeiro acesso em 48h | plano_contratado, pedido_origem, data_primeiro_acesso, data_kickoff, status_setup, marco_entregue, status_cliente | customer |
-| 2 · Setup & Acesso | Cliente fazendo a configuração inicial | Setup concluído e acesso em uso | - | Kickoff em até 7 dias da compra | plano_contratado, pedido_origem, data_primeiro_acesso, data_kickoff, status_setup, marco_entregue, status_cliente | customer |
-| 3 · 1º Valor Entregue | Cliente usando a entrega | Primeiro marco de valor atingido e registrado | - | Ativação em 14 a 30 dias (definir por produto) | plano_contratado, pedido_origem, data_primeiro_acesso, data_kickoff, status_setup, marco_entregue, status_cliente | customer |
-| 4 · Acompanhamento | CS acompanha uso e resultado | Ciclo de onboarding encerrado, ou sinal de risco com plano de resgate | - | Check-in conforme o ciclo; alerta de inatividade | plano_contratado, pedido_origem, data_primeiro_acesso, data_kickoff, status_setup, marco_entregue, status_cliente | customer |
-| 5 · Concluído / Risco | Desfecho do onboarding | Concluído: entra na rotina de CS ou na jornada de mentoria. Risco: resgate com dono e motivo | - | - | plano_contratado, pedido_origem, data_primeiro_acesso, data_kickoff, status_setup, marco_entregue, status_cliente | customer |
+| 1 · Boas-vindas | Pagamento confirmado; card criado a partir do ganho | Acesso liberado, boas-vindas enviadas e primeiro acesso ou kickoff feito | - | 48 (acesso liberado em até 1h por automação) | plano_contratado, pedido_origem, data_primeiro_acesso, data_kickoff, status_setup, marco_entregue, status_cliente | cliente |
+| 2 · Setup & Acesso | Cliente fazendo a configuração inicial | Setup concluído e acesso em uso | - | 120 (kickoff no 7º dia vira tarefa) | plano_contratado, pedido_origem, data_primeiro_acesso, data_kickoff, status_setup, marco_entregue, status_cliente | cliente |
+| 3 · 1º Valor Entregue | Cliente usando a entrega | Primeiro marco de valor atingido e registrado | - | - (prazo longo: tarefa ou alerta por produto) | plano_contratado, pedido_origem, data_primeiro_acesso, data_kickoff, status_setup, marco_entregue, status_cliente | cliente |
+| 4 · Acompanhamento | CS acompanha uso e resultado | Ciclo de onboarding encerrado, ou sinal de risco com plano de resgate | - | - (check-in por tarefa; alerta de inatividade) | plano_contratado, pedido_origem, data_primeiro_acesso, data_kickoff, status_setup, marco_entregue, status_cliente | cliente |
+| 5 · Concluído / Risco | Desfecho do onboarding | Concluído: entra na rotina de CS ou na jornada de mentoria. Risco: resgate com dono e motivo | - | - | plano_contratado, pedido_origem, data_primeiro_acesso, data_kickoff, status_setup, marco_entregue, status_cliente | cliente |
 
 #### Renovação & Upsell (Expansão)
 
 Mesma estrutura do Modelo 4 e do catálogo [CS] Renovação & Upsell (Expansão). Sem probabilidade de vendas aqui: renovação e expansão seguem o ciclo do contrato. Reativação de base é campanha, não pipeline.
 
-| Coluna | Entrada | Saída | Prob. | SLA | Campos obrigatórios | journey_stage |
+| Coluna | Entrada | Saída | Prob. | sla_horas (1 a 120) | Campos obrigatórios | estagio_jornada |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 · Mapeado | Faltam 60 a 90 dias para o vencimento, ou o cliente atingiu um sinal de expansão; card criado | Revisão de valor agendada | - | - | contrato_atual, data_vencimento, valor_atual, valor_proposto, tipo_renovacao (renovacao/upsell), motivo_churn | customer |
-| 2 · QBR / Revisão de Valor | Reunião de revisão de valor realizada | Proposta de renovação ou expansão apresentada | - | - | contrato_atual, data_vencimento, valor_atual, valor_proposto, tipo_renovacao (renovacao/upsell), motivo_churn | customer |
-| 3 · Proposta de Expansão | Proposta apresentada | Cliente responde: aceite, objeção ou pedido de ajuste | - | - | contrato_atual, data_vencimento, valor_atual, valor_proposto, tipo_renovacao (renovacao/upsell), motivo_churn | customer |
-| 4 · Negociação | Ajustes de valor, prazo ou escopo em curso | Aceite final ou recusa | - | - | contrato_atual, data_vencimento, valor_atual, valor_proposto, tipo_renovacao (renovacao/upsell), motivo_churn | customer |
-| 5 · Renovado / Churn | Desfecho do ciclo | Renovado: novo ciclo registrado. Churn: motivo obrigatório | - | - | contrato_atual, data_vencimento, valor_atual, valor_proposto, tipo_renovacao (renovacao/upsell), motivo_churn | customer |
+| 1 · Mapeado | Faltam 60 a 90 dias para o vencimento, ou o cliente atingiu um sinal de expansão; card criado | Revisão de valor agendada | - | - | contrato_atual, data_vencimento, valor_atual, valor_proposto, tipo_renovacao (renovacao/upsell), motivo_churn | cliente |
+| 2 · QBR / Revisão de Valor | Reunião de revisão de valor realizada | Proposta de renovação ou expansão apresentada | - | - | contrato_atual, data_vencimento, valor_atual, valor_proposto, tipo_renovacao (renovacao/upsell), motivo_churn | cliente |
+| 3 · Proposta de Expansão | Proposta apresentada | Cliente responde: aceite, objeção ou pedido de ajuste | - | - | contrato_atual, data_vencimento, valor_atual, valor_proposto, tipo_renovacao (renovacao/upsell), motivo_churn | cliente |
+| 4 · Negociação | Ajustes de valor, prazo ou escopo em curso | Aceite final ou recusa | - | - | contrato_atual, data_vencimento, valor_atual, valor_proposto, tipo_renovacao (renovacao/upsell), motivo_churn | cliente |
+| 5 · Renovado / Churn | Desfecho do ciclo | Renovado: novo ciclo registrado. Churn: motivo obrigatório | - | - | contrato_atual, data_vencimento, valor_atual, valor_proposto, tipo_renovacao (renovacao/upsell), motivo_churn | cliente |
 
 ### Aba 2 · Taxonomia de Tags
 
@@ -138,6 +140,8 @@ Mesma estrutura do Modelo 4 e do catálogo [CS] Renovação & Upsell (Expansão)
 
 ### Aba 3 · Campos Contato × Card
 
+Na aba `campos` da `controle_migracao.xlsx`, a entidade é `contato` ou `oportunidade` (Card é o mesmo objeto) e o tipo é um dos aceitos pela WorkSales: `text`, `number`, `currency`, `date`, `boolean`, `url`, `phone`, `single_select`, `multi_select` ou `user`. Na tabela abaixo: Moeda (R$) → `currency`; Lista fechada ou ordenada → `single_select`; Número → `number`; Data → `date`; Texto → `text`; Telefone → `phone`; Sim/Não → `boolean`.
+
 | Campo (snake_case) | Entidade | Tipo | Obrigatoriedade | Uso em scoring / roteamento | Status WorkSales hoje |
 | --- | --- | --- | --- | --- | --- |
 | `telefone_e164` | Contato | Telefone (+55...) | Obrigatório na criação | Chave de deduplicação e casamento com WhatsApp | Existe hoje (padrão) |
@@ -146,7 +150,7 @@ Mesma estrutura do Modelo 4 e do catálogo [CS] Renovação & Upsell (Expansão)
 | `origem_primeiro_toque` | Contato | Lista fechada | Automático (não sobrescrever) | Atribuição de aquisição de longo prazo | Existe hoje (origem/UTM) |
 | `faturamento_faixa` | Contato | Lista fechada | Na qualificação | Lead scoring e roteamento para High Ticket × Mid | Existe hoje (campo personalizado de contato nativo) |
 | `tamanho_equipe` | Contato | Número / faixa | Na qualificação | Lead scoring B2B e definição de plano | Existe hoje (campo personalizado de contato nativo) |
-| `ciclo_vida` | Contato | Lista ordenada | Automático pelos marcos | Separa Lead/MQL/SQL/Oportunidade/Cliente | Existe diferente (journey_stage na coluna) |
+| `ciclo_vida` | Contato | Lista ordenada | Automático pelos marcos | Separa Lead/MQL/SQL/Oportunidade/Cliente | Existe diferente (coluna estagio_jornada de cada etapa) |
 | `produto_oferta` | Card | Lista fechada | Obrigatório na criação | Evita criar pipeline por produto; filtra receita | Existe hoje (campo de card) |
 | `valor_proposto` | Card | Moeda (R$) | Obrigatório na proposta | Forecast e priorização por ticket | Existe hoje (amount) |
 | `data_prevista_fechamento` | Card | Data | Obrigatório na proposta | Previsibilidade mensal de caixa | Existe hoje (campo de card) |

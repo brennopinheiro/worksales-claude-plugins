@@ -41,7 +41,7 @@ O **Card** é o objeto genérico que anda na pipeline. Ele não é o estágio **
 
 | Modelo | MQL | SQL | Oportunidade |
 | --- | --- | --- | --- |
-| High ticket (SDR + closer) | `Qualificado` (triagem/score) | `Call agendada`, quando vendas aceitou ali; ou `Call realizada`, se a operação só considera o aceite depois da call | `Proposta enviada` |
+| High ticket (SDR + closer) | `Qualificado` (triagem/score) | Vendas aceitou o lead (ex.: `Call realizada` com fit). `Call agendada` é evento de agenda e fica em `mantem` | `Proposta enviada` |
 | Closer único | Lead com fit confirmado | Closer confirmou fit e dor | `Proposta enviada` |
 | Low/mid no WhatsApp | Fit mínimo confirmado na conversa | Vendedor assumiu e confirmou fit e dor | `Oferta apresentada` |
 | High-end / mentoria | Aplicação com perfil | `Aprovado para proposta` (aprovado na seleção, depois da entrevista/diagnóstico) | `Proposta / Condições` |

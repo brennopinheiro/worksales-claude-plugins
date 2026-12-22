@@ -8,11 +8,12 @@ A migração roda no assistente instalado no computador (app de desktop ou termi
 
 ## Onde fica
 
-- **Padrão:** dentro de Documentos.
+- **Sempre** dentro de Documentos (não há outro lugar).
   - Mac: `/Users/<usuario>/Documents/migracao_worksales`
   - Windows: `C:\Users\<usuario>\Documents\migracao_worksales` (se o Documentos estiver no OneDrive, ela fica em `C:\Users\<usuario>\OneDrive\Documentos\migracao_worksales`)
-- Mostre o caminho completo ao cliente e pergunte se pode criar ali ou se ele prefere outro lugar. Grave o caminho escolhido em `estado_do_projeto.yaml` (`pasta_do_projeto`).
-- Se o assistente só consegue gravar na pasta que o cliente liberou, peça para ele criar `migracao_worksales` em Documentos e liberar essa pasta.
+- **Quem cria a pasta é o cliente**, em Documentos, e abre a conversa dentro dela. O setup confere o caminho, cria as subpastas e os arquivos abaixo e grava o caminho em `estado_do_projeto.yaml` (`pasta_do_projeto`).
+- **Para achar o projeto** (retomada, `/worksales-migracao:comecar`, "onde paramos?"), procure sempre pelos caminhos completos acima antes de concluir que não há projeto.
+- **Conversa certa:** o caminho da pasta da conversa é igual a `pasta_do_projeto`.
 - Nomes de pastas e arquivos: minúsculas, sem acento nem cedilha, com `_` no lugar de espaço.
 
 ## O que tem dentro
@@ -42,38 +43,44 @@ migracao_worksales/
 
 O modelo vem em `assets/pasta-projeto/controle_migracao.xlsx` desta skill. Cada skill preenche a sua aba, sem apagar as outras. Linha 1 é o cabeçalho; não renomeie nem reordene colunas. Se uma skill precisar de mais colunas (formulários e automações costumam precisar), acrescente no fim da aba.
 
-| Aba                 | Quem preenche                       | Para que serve                                                  |
-| ------------------- | ----------------------------------- | --------------------------------------------------------------- |
-| `leia_me`           | vem pronta                          | o que cada aba mostra, quem preenche e quando, com exemplo      |
-| `resumo`            | todas                               | etapa, situação, quem aprovou, data e próximo passo             |
-| `inventario_origem` | setup, origem e de/para             | a estrutura do sistema antigo (sem dados de pessoas)            |
-| `pipelines`         | nivelamento e modelos prontos       | a estrutura nova: uma linha por etapa de cada pipeline          |
-| `campos`            | nivelamento e modelos prontos       | cada campo: Contato ou Oportunidade, tipo, pipelines e etapa    |
-| `tags`              | nivelamento e modelos prontos       | cada etiqueta: o que marca, quem aplica, pipeline e etapa       |
-| `de_para`           | origem e de/para, importação direta | cada item antigo e para onde vai na WorkSales                   |
-| `importacoes`       | limpeza e carga, execução           | cada arquivo de importação, linhas, situação e linhas ignoradas |
-| `modelos_whatsapp`  | modelos do WhatsApp                 | origem, decisão e destino de cada modelo                        |
-| `formularios`       | formulários                         | catálogo dos formulários e situação                             |
-| `fluxos`            | automações e IA                     | inventário das automações e para onde vão                       |
-| `canais`            | canais                              | canais, números e comportamento combinado                       |
-| `reconciliacao`     | validação                           | contagem origem × WorkSales                                     |
+| Aba                 | Quem preenche                         | Para que serve                                                                                                |
+| ------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `leia_me`           | vem pronta                            | uma linha por aba e um glossário curto das colunas que confundem                                              |
+| `resumo`            | trilha principal                      | etapa, situação, quem aprovou, data e próximo passo                                                           |
+| `inventario_origem` | setup e raio-x                        | a estrutura do sistema antigo, sem dados de pessoas (onde fica: Contato, Oportunidade, Empresa ou -)          |
+| `pipelines`         | desenho da operação e modelos prontos | a estrutura nova: uma linha por etapa, com tipo (aberta, ganho, perdido), prazo em horas e estágio da jornada |
+| `campos`            | desenho da operação e modelos prontos | cada campo, nas colunas do modelo oficial de campos (contato ou oportunidade), com status de existência       |
+| `tags`              | desenho da operação e modelos prontos | cada etiqueta (nome, pasta e cor do modelo oficial), o que marca, quem aplica, pipeline e etapa               |
+| `motivos_perda`     | desenho da operação e modelos prontos | a lista fechada de motivos de perda de cada pipeline                                                          |
+| `times`             | desenho da operação                   | quem é quem: papel, time, pipelines e de onde recebe leads                                                    |
+| `de_para`           | raio-x e de/para, importação direta   | cada item antigo e para onde vai na WorkSales, uma linha por par origem → destino                             |
+| `importacoes`       | montar e importar                     | cada arquivo de importação, linhas, tamanho, situação e linhas ignoradas                                      |
+| `canais`            | canais                                | canais, números (oficial ou não), destino e comportamento combinado                                           |
+| `modelos_whatsapp`  | modelos do WhatsApp                   | origem, cenário, categoria, decisão e destino de cada modelo                                                  |
+| `formularios`       | formulários                           | catálogo dos formulários e situação                                                                           |
+| `fluxos`            | automações e chatbots                 | inventário das automações e chatbots e para onde vão                                                          |
+| `agentes_ia`        | agentes de IA                         | cada agente: objetivo, canal, base de conhecimento, prompt e teste                                            |
+| `reconciliacao`     | validação                             | contagem e valores por pipeline e etapa: origem, depois da limpeza e WorkSales                                |
 
 **Nunca grave nome, telefone ou e-mail de leads na planilha de controle.** Ela é compartilhada. Dados de pessoas ficam só em `1_sistema_antigo/`, `2_importacao_worksales/` e `conferencia/`.
 
-Se o ambiente não conseguir editar `.xlsx`, grave a aba como `controle_migracao_<aba>.csv` na raiz da pasta, avise o cliente e copie para a planilha assim que puder.
+Cada conversa grava só a sua aba, abrindo o arquivo de novo na hora. Se o ambiente não conseguir editar `.xlsx` (ou o arquivo estiver aberto no Excel), grave a aba como `controle_migracao_<aba>.csv` na raiz da pasta (um arquivo por aba, nunca sobrescrevendo o de outra aba) e avise o cliente. A próxima conversa que conseguir abrir a planilha junta esses CSVs, cada um na sua aba, e apaga os CSVs.
 
 ## Planilhas de importação
 
-1. **Antes, só na etapa 5:** com a estrutura aprovada e o de/para assinado, o cliente exporta contatos, oportunidades e (se for levar) conversas do sistema antigo e salva em `1_sistema_antigo/`. O conector lê só a estrutura, não esses dados. Nunca peça essa exportação antes.
-2. **Preparar:** o assistente gera os arquivos no modelo oficial (`worksales-higienizacao-carga/assets/modelos-importacao/`), em `2_importacao_worksales/`, com número na ordem de subida:
-   - `01_campos.csv`, `02_tags.csv`
+1. **Antes, só na etapa 5:** com a estrutura aprovada e o de/para assinado (no caminho rápido, `depara_simples_aprovado`), o cliente exporta contatos, oportunidades e (se for levar) conversas do sistema antigo e salva em `1_sistema_antigo/`. O conector lê só a estrutura, não esses dados. Nunca peça essa exportação antes.
+2. **Preparar:** o assistente gera os arquivos no modelo oficial (`worksales-higienizacao-carga/assets/modelos-importacao/`), em `2_importacao_worksales/`, na ordem única de subida:
+   - `01_campos.csv`, `02_tags.csv` (só se campos e tags não foram criados pela ferramenta na montagem; nunca os dois caminhos)
    - `03_contatos_parte01.csv`, `03_contatos_parte02.csv`…
    - `04_oportunidades_parte01.csv`…
    - `05_conversas_parte01.csv`…
-   - `00_teste_contatos.csv` e `00_teste_oportunidades.csv` para o teste pequeno; `piloto_*` para o piloto.
-3. **Dividir:** cada arquivo com **19 mil linhas** (sem contar o cabeçalho; nunca mais de **19.950**) e até **10 MB**. O limite da tela de importação da WorkSales é 20 mil linhas e 10 MB; os 19 mil deixam margem de segurança e contas redondas, com o cabeçalho repetido em todas as partes. Se passar de 10 MB (muitas colunas ou textos longos) ou a tela recusar, divida em partes menores. Contatos de uma oportunidade sempre entram antes dela.
-4. **Onde importar:** na WorkSales, menu **Contatos › Importações**. O cliente sobe um arquivo por vez, na ordem dos números, confere o resultado e só então sobe o próximo.
-5. **Registrar:** cada arquivo vira uma linha na aba `importacoes` (arquivo, tipo, linhas, data, situação, linhas ignoradas e motivo).
+   - `06_delta_<tipo>.csv` no Dia D, depois do go
+   - `00_teste_<tipo>.csv` para o teste pequeno e `piloto_<tipo>.csv` para o piloto, tirados das partes finais (as partes saem sem os `external_id` já usados neles).
+   - Sem Empresas nem Tarefas como lote (não têm modelo).
+3. **Dividir:** corte cada parte no que vier primeiro, **19.000 linhas ou 9,5 MB**, medido no arquivo final (com aspas e cabeçalho); nunca mais de **19.950** linhas nem 10 MB (limite da tela: 20 mil linhas e 10 MB). Cabeçalho repetido em todas as partes. Contatos de uma oportunidade sempre entram antes dela. Diga ao cliente quantas subidas são; se o histórico de conversas for gigante, ofereça deixar as conversas antigas fora, guardadas no backup.
+4. **Onde importar:** na WorkSales, menu **Contatos › Importações**. O cliente sobe um arquivo por vez, na ordem dos números, confere o resultado e só então sobe o próximo. Se existe arquivo 04, os contatos sobem sempre como **Só contatos**.
+5. **Registrar:** cada arquivo vira uma linha na aba `importacoes` (arquivo, tipo, linhas, `tamanho_mb`, data, situação, linhas ignoradas e motivo).
+6. **Dados de pessoas na conferência:** conflitos, mapa de merge, consentimento, backup do destino e linhas ignoradas ficam em `2_importacao_worksales/conferencia/`. Em `4_registros/` e na planilha de controle, só contagens.
 
 ## Compartilhar com o time WorkSales
 
@@ -81,4 +88,4 @@ No fim de cada etapa, lembre o cliente de atualizar a `controle_migracao.xlsx` n
 
 ## `LEIA-ME.md`
 
-Modelo em `assets/pasta-projeto/LEIA-ME.md`. Atualize as seções "Onde estamos" e "Próximo passo" ao fim de cada etapa.
+Modelo em `assets/pasta-projeto/LEIA-ME.md`. Tem uma seção por conversa; cada conversa atualiza só a sua (onde parou e próximo passo), relendo o arquivo na hora. O caminho escolhido (completo ou rápido) fica no topo.

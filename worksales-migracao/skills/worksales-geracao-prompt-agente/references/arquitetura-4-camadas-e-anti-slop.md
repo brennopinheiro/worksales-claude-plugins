@@ -17,7 +17,7 @@ A régua é a boa prática da indústria primeiro; lacunas do motor da WorkSales
 
 ## Exemplos de conversa: Prompt x Base (decisão consolidada)
 - **System Prompt:** 3 a 5 exemplos curtos de tom de voz, ritmo de WhatsApp e formato anti-AI slop (cumprimento, 1 pergunta por vez, encerramento, handoff), ativos em 100% dos turnos.
-- **Base de Conhecimento (via 2.10):** biblioteca de objeções e respostas por assunto ("está caro no produto X", "posso parcelar?", "como funciona a garantia?").
+- **Base de Conhecimento (via `worksales-preparacao-base-conhecimento`):** biblioteca de objeções e respostas por assunto ("está caro no produto X", "posso parcelar?", "como funciona a garantia?").
 
 ## Regras Anti-AI Slop (WhatsApp e Instagram)
 - Mensagens curtas de 1 a 3 frases; uma pergunta por vez (nunca interrogatório numerado).

@@ -24,7 +24,7 @@ capítulo 15, seção 8
 | **Conversation Routing (roteamento)** | Depois de conectar a WorkSales, ajustar explicitamente o **Conversation Routing** no Meta Business Suite para o novo parceiro responder às conversas. O parceiro novo não substitui automaticamente o anterior. | Canal aparece “Ready”, mas mensagens seguem indo para o provedor antigo (BSPs como 360dialog documentam o erro `#131070`: outro app controlando a thread). |
 | **Templates e rampa de 2–4 semanas** | Templates pertencem à conta de mensagens e não são compartilhados. Copie aprovados (qualidade verde/desconhecida) via Template Migration API ou recrie com antecedência. Ao migrar para uma nova conta de mensagens, **quality rating e tier voltam à linha de base**, com rampa de **2 a 4 semanas**, e passam por nova checagem de categoria. | Campanhas travam na semana da virada ou templates úteis viram rejeitados/marketing. |
 | **Tier de mensagens** | O limite pertence ao *business portfolio* (compartilhado entre os números). Reaproveite o portfólio verificado existente sempre que possível: um portfólio novo começa em **250/dia** e precisa subir para 2.000 por verificação ou volume de templates de alta qualidade. | Operação que disparava milhares por dia fica presa em 250/dia. |
-| **Histórico (30 dias) e Coexistence** | A Cloud API guarda mensagens por no máximo **30 dias** (não puxa histórico longo da Meta). Se o cliente vem do **app WhatsApp Business**: sem *coexistence*, desregistrar o app apaga o histórico do aparelho (faça backup antes); com parceiro que suporta coexistence, app e API funcionam juntos preservando o histórico. Para histórico longo do CRM antigo, importe via `crm_import` (`messages`) com `sent_at` real. | Perda irreversível do histórico no celular ou expectativa falsa de que a Meta “puxa tudo”. |
+| **Histórico (30 dias) e Coexistence** | A Cloud API guarda mensagens por no máximo **30 dias** (não puxa histórico longo da Meta). Se o cliente vem do **app WhatsApp Business**: sem *coexistence*, desregistrar o app apaga o histórico do aparelho (faça backup antes); com parceiro que suporta coexistence, app e API funcionam juntos preservando o histórico. Para histórico longo do CRM antigo, o cliente importa na tela de importação da WorkSales (modelo Conversas) com `sent_at` real, depois dos contatos. | Perda irreversível do histórico no celular ou expectativa falsa de que a Meta “puxa tudo”. |
 | **Opt-in, opt-out e janela de 24h** | A Meta exige **opt-in** comprovável antes de enviar mensagem ativa (e a LGPD exige base legal). Migre data, canal e evidência do opt-in + lista de supressão/opt-out no passo 4. Mensagens livres só valem dentro da janela de 24h após a última mensagem do cliente; fora dela, apenas template aprovado. | Bloqueio de número, queda de quality rating e passivo LGPD logo na primeira semana. |
 
 ### 1.1 · Coexistência com o app WhatsApp Business: limites exatos
@@ -47,16 +47,15 @@ Na WorkSales, o painel tem a consulta `whatsapp_coexistence` (hoje `sync: []`) e
 
 ### 1.2 · Importar o histórico de mensagens na WorkSales
 
-#### Como funciona (`crm_import`, tipo `messages`)
+#### Como funciona (importação de Conversas, feita pelo cliente na tela)
 
-- Só **Dono ou Admin**. Três etapas: `create` (`kind: messages`, com `options: {channel_id}`) → `stage` (até **100 linhas** por chamada) → `confirm`.
-- Prévia antes de gravar: `preview-messages` (`source`, `channel_id`, `rows`).
-- Payload por mensagem: `external_id`, `conversation_external_id`, `contact_external_id` ou `contact_phone`, `body`, `direction` (`inbound`/`outbound`), `sent_at` (ISO **com fuso**) e `sender_name`.
+- Só **Dono ou Admin**, na tela Contatos › Importações, tipo Conversas, com o modelo oficial. O assistente prepara o arquivo e confere o resultado; não importa pelo MCP.
+- Colunas por mensagem: `external_id`, `conversation_external_id`, `contact_external_id` ou `contact_phone`, `body`, `direction` (`inbound`/`outbound`), `sent_at` (ISO **com fuso**) e `sender_name`.
 - Ordem: **contatos antes das conversas** e oportunidades. Acompanhamento por `list`, `errors` e `crm_import_read`.
 
 #### Ainda a confirmar antes da carga
 
-- Qual `channel_id` usar para histórico (a conta hoje tem 0 canais conectados).
+- Qual canal escolher na tela para o histórico.
 - Se mídia entra: o payload documentado só tem `body`.
 - Se reprocessar o mesmo `external_id` duplica e se a importação dispara automação.
 - Como a conversa importada aparece na inbox.

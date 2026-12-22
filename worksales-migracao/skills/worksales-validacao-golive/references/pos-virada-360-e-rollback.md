@@ -1,9 +1,13 @@
 # Go/No-Go, Rollback e Pós-Virada 360 de Receita (v1.0)
 
-## Rollback concreto obrigatório
-1. Voltar a operar no CRM de origem (mantido acessível em leitura até a auditoria pós go-live).
-2. Desfazer merges com a ação de desfazer do painel.
-3. Corrigir ou remover registros específicos da carga usando o log e os `external_id`, sempre com aprovação explícita e nunca em massa.
+## Rollback concreto obrigatório (base: `worksales-playbook-crm/references/cap15-migracao.md`, seção 5)
+Antes do go, `3_documentos/validacao/rollback.md` precisa ter os itens abaixo. Sem eles, não é plano de volta.
+1. **Snapshot e rastreio:** backup completo exportado do sistema antigo antes do congelamento (em `1_sistema_antigo/`) e a lista dos ids carregados na WorkSales: ids de cada importação (aba `importacoes` e `4_registros/log_execucao.md`) e os `external_id` de cada arquivo em `2_importacao_worksales/`.
+2. **Gatilho objetivo de acionamento:** divergência maior que 2% em valor ou contagem sem explicação, mensagens caindo no provedor antigo (quebra de roteamento de canal) ou disparo indevido de automação ou IA em massa.
+3. **Janela de decisão de 24 a 48h** depois da virada, com **dono do acionamento** nomeado (quem pode dizer "voltamos").
+4. **Como voltar:** até o go, o sistema antigo continua ativo e em uso; ele só é congelado no Dia D, depois do go. Se o gatilho disparar dentro da janela, o time volta a operar no sistema antigo (descongelado), e o que entrou na WorkSales nesse meio-tempo vira um delta de volta, anotado à mão.
+5. **Desfazer a importação:** se a WorkSales consegue desfazer uma importação está (a confirmar com o time WorkSales). Se não houver, rollback é **não virar** (no-go) ou **voltar a operar na origem**; registros específicos com erro são corrigidos um a um pelos `external_id`, sempre com prévia e aprovação explícita, nunca em massa.
+6. Merges feitos pós-carga: desfazer com a ação de desfazer merge do painel.
 
 ## Pós-Virada 360 de Receita (Cap. 15, seção 9)
 1. **Receita líquida x bruta:**
