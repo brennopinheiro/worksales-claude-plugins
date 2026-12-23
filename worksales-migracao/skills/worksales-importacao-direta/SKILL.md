@@ -1,15 +1,15 @@
 ---
 name: worksales-importacao-direta
-description: 'Caminho rápido: leva a operação do cliente para a WorkSales do jeito que ela está hoje, sem redesenhar pelo método do Playbook. Faz um de/para simplificado (cada pipeline, etapa, campo e tag do sistema antigo vira o mesmo na WorkSales), uma limpeza mínima e prepara as planilhas no modelo da tela de importação, para o cliente subir. Use quando o cliente disser "quero importar do jeito que está", "só quero subir meus dados", "não quero mudar nada agora", "migração rápida", "depois eu melhoro", ou quando escolher o caminho rápido no início.'
+description: 'Caminho "manter como está": leva a operação do cliente para a WorkSales do jeito que ela está hoje, sem redesenhar pelo método do Playbook. Faz um de/para simplificado (cada pipeline, etapa, campo e tag do sistema antigo vira o mesmo na WorkSales), uma limpeza mínima e prepara as planilhas no modelo da tela de importação, para o cliente subir. Use quando o cliente disser "quero importar do jeito que está", "só quero subir meus dados", "não quero mudar nada agora", "migração rápida", "depois eu melhoro", ou quando escolher o caminho "manter como está" no início.'
 ---
 
 # WorkSales Migração: Importar Como Está (v1.0)
 
 
-**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: pergunte, sem puxar para nenhum lado, "Você quer redesenhar a estrutura antes de importar (caminho completo, com de/para) ou importar do jeito que está hoje (caminho rápido)?", grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill é do caminho rápido: se `caminho` for `completo`, não rode; indique a conversa da etapa em que o projeto está (veja `onde_parou`).
+**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: faça a pergunta da decisão exatamente como está em `worksales-migracao-orquestrador/references/decisao-de-caminho.md` (sem recomendar nenhuma opção), grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill é do caminho "manter como está": se `caminho` for `completo`, não rode; indique a conversa da etapa em que o projeto está (veja `onde_parou`).
 
 ## Como conduzir a conversa
-**Onde estamos:** Caminho rápido · Importar como está. Mapa deste caminho (marque a etapa atual com ▶ e as concluídas com ✓):
+**Onde estamos:** Caminho "manter como está" · Importar como está. Mapa deste caminho (marque a etapa atual com ▶ e as concluídas com ✓):
 ```
 1. Preparar e conectar, e cadastrar a empresa e os produtos
 2. De/para simplificado (o que existe hoje e o nome na WorkSales)
@@ -30,7 +30,7 @@ description: 'Caminho rápido: leva a operação do cliente para a WorkSales do 
 
 **Quem decide e quem faz:** O cliente aprova o de/para simplificado (uma vez), cada prévia de estrutura e sobe as planilhas na tela de importação. O assistente lê os exports, propõe, monta a estrutura com o "sim" do cliente, prepara as planilhas e confere cada lote.
 
-**Feche assim:** Depois de cada lote, diga o que entrou, o que ficou de fora e por quê, em números, e qual é o próximo lote. No fim, diga que o caminho completo do Playbook continua disponível quando quiserem melhorar.
+**Feche assim:** Depois de cada lote, diga o que entrou, o que ficou de fora e por quê, em números, e qual é o próximo lote. No fim, diga que o caminho "reorganizar (de/para)" do Playbook continua disponível quando quiserem melhorar.
 
 ### Regras de conversa (valem em toda a jornada)
 - **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e peça para gerar outra chave e colocá-la no campo do plugin. Se não der, siga com a estrutura (funis, etapas, campos, etiquetas) passada pelo cliente; contatos, oportunidades e conversas só na etapa 5. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto.
@@ -44,7 +44,7 @@ description: 'Caminho rápido: leva a operação do cliente para a WorkSales do 
 **Onde salvar:** tudo fica na pasta `migracao_worksales` do cliente (mapa em `worksales-migracao-setup/references/pasta-do-projeto.md`). **Trava:** antes de qualquer leitura ou pergunta, confira se a pasta existe e se o `estado_do_projeto.yaml` tem o gate `conexoes_testadas`. Se faltar qualquer um, pare e chame `worksales-migracao-setup`, mesmo que o pedido seja direto. Nunca grave em pasta temporária, de notas ou de outro projeto. **Onde parou:** depois de cada passo concluído ou resposta do cliente que muda o rumo, regrave no `estado_do_projeto.yaml` só a entrada `onde_parou.montar_importar` (relendo o arquivo na hora e trocando só essa entrada; nunca salve a partir de uma cópia lida antes) com skill, passo, feito, próximo, pendente do cliente, data e hora). É ele que deixa o cliente parar a qualquer momento e voltar com `/worksales-migracao:onde-paramos` exatamente do mesmo ponto. Nunca peça print de tela ao cliente: use a leitura do conector, a exportação do sistema ou peça para ele descrever em poucas palavras. O que a leitura não traz (chatbots, sequências, automações, regras de distribuição) não se pede no raio-x: fica para a etapa de automações (`worksales-migracao-fluxos-ia`). Tabelas de decisão vão na aba desta etapa da `controle_migracao.xlsx`, nunca numa planilha solta, e sem nome, telefone ou e-mail de leads. No fim da etapa, atualize o `LEIA-ME.md` (onde estamos e próximo passo) e lembre o cliente de atualizar a planilha no Google Drive compartilhado com o time WorkSales.
 
 ## Objetivo e quando usar
-Levar a operação atual para a WorkSales sem nivelar pelo método do Playbook. **Não** use as skills `worksales-nivelamento-processo` e `worksales-templates-biblioteca` neste caminho. Use quando o cliente escolher o caminho rápido no orquestrador ou pedir para importar como está.
+Levar a operação atual para a WorkSales sem nivelar pelo método do Playbook. **Não** use as skills `worksales-nivelamento-processo` e `worksales-templates-biblioteca` neste caminho. Use quando o cliente escolher o caminho "manter como está" no orquestrador ou pedir para importar como está.
 
 ## O que fica igual e o mínimo que muda
 **Fica igual:** nomes e ordem de pipelines e etapas, campos personalizados (com as mesmas opções), tags, responsáveis e datas originais.
@@ -58,11 +58,11 @@ Levar a operação atual para a WorkSales sem nivelar pelo método do Playbook. 
 - Quem pediu para não receber mensagens fica numa lista à parte, protegida. Como ela é aplicada na WorkSales está (a confirmar com o time WorkSales). Nunca descartar, nunca virar etiqueta comum.
 - O código de cada registro no sistema antigo é preservado, para ligar contato, negócio e conversa.
 
-**Dicas, sem travar:** se notar algo que o Playbook mudaria (uma pipeline por produto, tag duplicando etapa, campo de texto livre com muitas grafias), mencione no máximo 3 pontos, em uma linha cada, como sugestão para depois. Não insista e siga o caminho rápido.
+**Dicas, sem travar:** se notar algo que o Playbook mudaria (uma pipeline por produto, tag duplicando etapa, campo de texto livre com muitas grafias), mencione no máximo 3 pontos, em uma linha cada, como sugestão para depois. Não insista e siga o caminho "manter como está".
 
 ## Passo a passo executável
 1. **Conexões:** se ainda não foram testadas, chame `worksales-migracao-setup`. Confira que o `estado_do_projeto.yaml` tem `caminho: importar_como_esta`.
-2. **Cadastro da empresa primeiro:** se o gate `contexto_aprovado` estiver aberto, conduza a skill `worksales-contexto-empresa` nesta mesma conversa (no caminho rápido, empresa e de/para ficam na mesma conversa) e feche `contexto_aprovado` antes do de/para.
+2. **Cadastro da empresa primeiro:** se o gate `contexto_aprovado` estiver aberto, conduza a skill `worksales-contexto-empresa` nesta mesma conversa (no caminho "manter como está", empresa e de/para ficam na mesma conversa) e feche `contexto_aprovado` antes do de/para.
 3. **Ler a estrutura da origem e o destino (somente leitura; sem exportação de contatos, negócios ou conversas ainda):** com a chave no campo do plugin, ler direto com as ferramentas `origem_*` (ver `worksales-migracao-setup/references/origem-por-chave.md`): pipelines, etapas, campos, tags, responsáveis e volumes da origem. Ler na WorkSales o que já existe (`crm_pipeline_read`, `crm_account_catalog_read`, `crm_members_read`, `worksales_painel_consultar` com `field_catalog_context`) para não duplicar.
 4. **De/para simplificado (aba `de_para` da `controle_migracao.xlsx`, e as abas `pipelines`, `campos` e `tags` com a estrutura igual à de hoje, para o cliente ver tudo cruzado):** uma linha por item, com `tipo_antigo` (pipeline, etapa, campo, tag ou responsável), `objeto_antigo` (nome de hoje), `objeto_novo` (nome exato na WorkSales, vazio se arquivar ou descartar), `status_existencia` (existe ou proposto), `regra_transformacao` (observação) e `decisao` com um destes valores:
    - `migrar como está` (o padrão: mesmo nome);
@@ -77,7 +77,7 @@ Levar a operação atual para a WorkSales sem nivelar pelo método do Playbook. 
 9. **Pedir a exportação e preparar as planilhas** (só agora, com a estrutura montada): pedir ao cliente para exportar contatos, negócios e, se decidido, conversas, e salvar em `1_sistema_antigo/`. Depois seguir a `worksales-higienizacao-carga` (modelos em `assets/modelos-importacao/` e regras em `references/regras-dedup-e-layouts.md`): telefone, dedup com `2_importacao_worksales/conferencia/mapa_merge.csv`, consolidação das colunas "juntar com", consentimento à parte, teste e piloto tirados das partes finais, partes cortadas no que vier primeiro (19.000 linhas ou 9,5 MB) e uma linha por arquivo na aba `importacoes` com `tamanho_mb`. Diga ao cliente quantas subidas são.
 10. **Importar, feito pelo cliente:** seguir o roteiro da skill `worksales-execucao-assistida` (Contatos › Importações › Nova importação; Contatos, depois Oportunidades, depois Conversas; com arquivo de oportunidades, contatos sempre como **Só contatos**). Ler cada resultado com `crm_import_read`, conferir na tela com o cliente e fechar `piloto_aprovado` depois do piloto.
 11. **Carga completa conferida:** com todas as partes importadas, os totais do `crm_import_read` por arquivo batem com a aba `importacoes` (ou cada diferença está explicada). É o critério de entrada do go/no-go, depois de `piloto_aprovado`.
-12. **Fim do caminho rápido nesta conversa:** não conduza a virada aqui. Diga: "Esta parte acabou. Abra uma conversa nova nesta mesma pasta e mande `/worksales-migracao:virada`." O delta do Dia D acontece lá.
+12. **Fim do caminho "manter como está" nesta conversa:** não conduza a virada aqui. Diga: "Esta parte acabou. Abra uma conversa nova nesta mesma pasta e mande `/worksales-migracao:virada`." O delta do Dia D acontece lá.
 
 ## Regras invioláveis
 - **A importação de dados é do cliente, pela tela de importação. Nunca importar dados pelo MCP** (`crm_import_contacts_start` ou escrita do painel `crm_import`).
@@ -93,7 +93,7 @@ Levar a operação atual para a WorkSales sem nivelar pelo método do Playbook. 
 - Estrutura igual à de hoje criada e relida (gate `estrutura_criada`).
 - Automações desligadas e backup do destino feito antes da importação.
 - Planilhas no modelo oficial, teste pequeno e piloto importados pelo cliente e conferidos (gate `piloto_aprovado`), e carga completa conferida contra a aba `importacoes`.
-- Cliente sabe que pode seguir o caminho completo depois.
+- Cliente sabe que pode seguir o caminho "reorganizar (de/para)" depois.
 
 ## Próxima skill recomendada
 - Com a carga completa conferida: o cliente abre uma conversa nova nesta pasta e manda `/worksales-migracao:virada` (`worksales-validacao-golive`). Para melhorar a estrutura depois: `worksales-nivelamento-processo`.

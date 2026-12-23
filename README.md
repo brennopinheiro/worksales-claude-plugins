@@ -1,6 +1,6 @@
 # Plugins WorkSales para o Claude
 
-Marketplace com o plugin **worksales-migracao**: guia o cliente, passo a passo e em português simples, na migração do CRM antigo para a WorkSales. Traz 17 skills (jornada de migração, cadastro do contexto da empresa, caminho rápido "importar como está" e o Playbook de CRM WorkSales v6, de Brenno Pinheiro) e dois conectores:
+Marketplace com o plugin **worksales-migracao**: guia o cliente, passo a passo e em português simples, na migração do CRM antigo para a WorkSales. Traz 17 skills (jornada de migração, cadastro do contexto da empresa, caminho "manter como está" "importar como está" e o Playbook de CRM WorkSales v6, de Brenno Pinheiro) e dois conectores:
 
 | Conector                     | Endereço                              | Como entra                                                                    |
 | ---------------------------- | ------------------------------------- | ----------------------------------------------------------------------------- |

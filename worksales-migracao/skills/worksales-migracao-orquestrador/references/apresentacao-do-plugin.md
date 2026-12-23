@@ -1,6 +1,6 @@
 # Apresentação do plugin (primeira conversa e "o que você faz?")
 
-Mostre no fim da conversa de setup, antes de perguntar o caminho, e sempre que o cliente perguntar o que o assistente faz ou como funciona. Use o texto abaixo quase igual, sem termos técnicos. Depois, pergunte por onde ele quer começar e sugira o próximo passo do projeto.
+Mostre no fim da conversa de setup, antes da decisão de `references/decisao-de-caminho.md`, e sempre que o cliente perguntar o que o assistente faz ou como funciona. Use o texto abaixo quase igual, sem termos técnicos. Depois, pergunte por onde ele quer começar e sugira o próximo passo do projeto.
 
 ---
 
@@ -12,11 +12,11 @@ Mostre no fim da conversa de setup, antes de perguntar o caminho, e sempre que o
 - Sem conexão, você me passa a estrutura agora, uma pergunta por vez; contatos e oportunidades só na importação.
 
 ### 2. Desenho como fica a sua operação na WorkSales
-Você escolhe o caminho:
-- **Levar do jeito que está:** mesmos funis, etapas, campos e nomes de hoje. Você melhora depois.
-- **Melhorar enquanto migra:** comparo o que você tem com as boas práticas do Playbook de CRM e proponho o novo desenho.
+Você decide:
+- **Manter a operação como está:** mesmos funis, etapas, campos e nomes de hoje. Você melhora depois.
+- **Reorganizar antes de importar (de/para):** comparo o que você tem com as boas práticas do Playbook de CRM e decidimos juntos para onde vai cada coisa.
 
-Nos dois casos eu entrego o **de/para**, uma tabela que mostra para onde vai cada coisa do sistema antigo, e desenho:
+Ao reorganizar, eu desenho:
 - os **funis e as etapas**, com o que precisa acontecer para o lead passar de uma etapa para a outra;
 - o **plano de campos**, só com o que o time usa de verdade;
 - o **plano de etiquetas**, organizado em grupos e sem repetição;
@@ -69,7 +69,7 @@ Por exemplo: "isso é campo ou etiqueta?", "quantas etapas meu funil deve ter?",
 | 2 · Mapear a empresa | `/worksales-migracao:processo` | "desenhar minha operação" | Desenha como a operação vai funcionar: funis, etapas, campos, etiquetas e prazos. |
 | 2 · Mapear a empresa | `/worksales-migracao:modelos-prontos` | "ver modelos prontos de funil" | Mostra modelos prontos de funil, etiquetas, campos e motivos de perda para adaptar. |
 | 3 · Fazer o de/para | `/worksales-migracao:raio-x` | "fazer o raio-x do meu CRM" | Raio-x dos dados do CRM antigo e de/para: para onde vai cada funil, campo e etiqueta. |
-| 3 · Fazer o de/para | `/worksales-migracao:importacao-rapida` | "quero importar do jeito que está" | Caminho rápido: leva tudo do jeito que está hoje, com os mesmos nomes. |
+| 3 · Fazer o de/para | `/worksales-migracao:importacao-rapida` | "quero importar do jeito que está" | Caminho "manter como está": leva tudo do jeito que está hoje, com os mesmos nomes. |
 | 4 · Montar a WorkSales | `/worksales-migracao:montar` | "montar minha conta WorkSales" | Cria na WorkSales o que foi aprovado (funis, etapas, campos, motivos de perda), sempre com prévia. |
 | 5 · Importar os dados | `/worksales-migracao:planilhas` | "preparar as planilhas de importação" | Limpa os dados e prepara as planilhas de importação, numeradas e divididas. |
 | 5 · Importar os dados | `/worksales-migracao:importar` | "acompanhar a importação" | Acompanha cada importação que você sobe e confere o resultado. |

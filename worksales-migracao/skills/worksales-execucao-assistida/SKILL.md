@@ -6,7 +6,7 @@ description: 'Monta na conta WorkSales o que foi aprovado (pipelines, etapas, ca
 # WorkSales Migração: Execução Assistida (v1.1)
 
 
-**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: pergunte, sem puxar para nenhum lado, "Você quer redesenhar a estrutura antes de importar (caminho completo, com de/para) ou importar do jeito que está hoje (caminho rápido)?", grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill serve aos dois caminhos: no `importar_como_esta`, use os gates do caminho rápido (`depara_simples_aprovado` no lugar de `planta_aprovada` e `depara_assinado`).
+**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: faça a pergunta da decisão exatamente como está em `worksales-migracao-orquestrador/references/decisao-de-caminho.md` (sem recomendar nenhuma opção), grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill serve aos dois caminhos: no `importar_como_esta`, use os gates do caminho "manter como está" (`depara_simples_aprovado` no lugar de `planta_aprovada` e `depara_assinado`).
 
 ## Como conduzir a conversa
 **Onde estamos:** Etapa 4 · Montar a WorkSales, e Etapa 5 · Importar os dados.
@@ -46,10 +46,10 @@ As regras completas, exemplos e exceções estão na skill `worksales-playbook-c
 ## Objetivo e quando usar
 Duas partes, nesta ordem:
 1. **Montar a WorkSales (Etapa 4):** criar a estrutura aprovada via MCP, sempre com prévia, aprovação explícita e releitura de prova. Usuários, times e distribuição vêm da aba `times` e são criados aqui. Canais e modelos de mensagem seguem as frentes paralelas (`worksales-canais-coexistencia` e `worksales-migracao-templates-whatsapp`) e precisam estar prontos antes da importação.
-2. **Importar os dados (Etapa 5):** **quem importa é o cliente, no módulo de importação da WorkSales (menu Importações).** O assistente entrega as planilhas prontas, orienta o que escolher na tela, acompanha cada lote em modo leitura e confere o resultado. Use após `planta_aprovada`, `estrutura_criada` e `regras_limpeza_aprovadas`. No caminho rápido (`caminho: importar_como_esta` no `estado_do_projeto.yaml`), aceite `depara_simples_aprovado` no lugar de `planta_aprovada` e `depara_assinado`.
+2. **Importar os dados (Etapa 5):** **quem importa é o cliente, no módulo de importação da WorkSales (menu Importações).** O assistente entrega as planilhas prontas, orienta o que escolher na tela, acompanha cada lote em modo leitura e confere o resultado. Use após `planta_aprovada`, `estrutura_criada` e `regras_limpeza_aprovadas`. No caminho "manter como está" (`caminho: importar_como_esta` no `estado_do_projeto.yaml`), aceite `depara_simples_aprovado` no lugar de `planta_aprovada` e `depara_assinado`.
 
 ## Pré-requisitos e entradas
-- Abas `pipelines`, `campos` e `tags` da `controle_migracao.xlsx` aprovadas (são a fonte para montar a estrutura; no caminho rápido, a estrutura igual à de hoje aprovada com `depara_simples_aprovado`), `2_importacao_worksales/` com as planilhas e a aba `importacoes`.
+- Abas `pipelines`, `campos` e `tags` da `controle_migracao.xlsx` aprovadas (são a fonte para montar a estrutura; no caminho "manter como está", a estrutura igual à de hoje aprovada com `depara_simples_aprovado`), `2_importacao_worksales/` com as planilhas e a aba `importacoes`.
 - Confirmação verificada de que todas as automações, sequências, campanhas e agentes estão **desligados**.
 - Backup do que já existe na conta WorkSales de destino salvo em `2_importacao_worksales/conferencia/` (tem dados de pessoas); em `4_registros/` só as contagens.
 

@@ -6,7 +6,7 @@ description: 'Limpa e prepara os dados antes de entrar na WorkSales: junta dupli
 # WorkSales Migração: Higienização e Preparação de Carga (v1.0)
 
 
-**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: pergunte, sem puxar para nenhum lado, "Você quer redesenhar a estrutura antes de importar (caminho completo, com de/para) ou importar do jeito que está hoje (caminho rápido)?", grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill serve aos dois caminhos: no `importar_como_esta`, use os gates do caminho rápido (`depara_simples_aprovado` no lugar de `planta_aprovada` e `depara_assinado`).
+**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: faça a pergunta da decisão exatamente como está em `worksales-migracao-orquestrador/references/decisao-de-caminho.md` (sem recomendar nenhuma opção), grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill serve aos dois caminhos: no `importar_como_esta`, use os gates do caminho "manter como está" (`depara_simples_aprovado` no lugar de `planta_aprovada` e `depara_assinado`).
 
 ## Como conduzir a conversa
 **Onde estamos:** Etapa 5 · Importar os dados (preparar as planilhas).
@@ -43,10 +43,10 @@ description: 'Limpa e prepara os dados antes de entrar na WorkSales: junta dupli
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap15-migracao.md`, `references/cap16-canais-consentimento.md`, `references/anexo-a-csvs.md`. Se um resumo desta skill divergir do playbook, vale o playbook, exceto nas regras do plugin: ordem dos dados (estrutura antes, contatos e oportunidades só na etapa 5), importação feita pelo cliente na tela, nunca pedir print e nunca chave no chat. Nessas, vale o plugin.
 
 ## Objetivo e quando usar
-Transformar os exports brutos da origem em arquivos limpos, deduplicados e validados no layout exato da importação da WorkSales, com regras explícitas de conflito e consentimento. Use na Etapa 5, após `depara_assinado` e antes de qualquer carga. No caminho rápido (`caminho: importar_como_esta` no `estado_do_projeto.yaml`), aceite `depara_simples_aprovado` no lugar de `depara_assinado` e não exija `planta_aprovada`.
+Transformar os exports brutos da origem em arquivos limpos, deduplicados e validados no layout exato da importação da WorkSales, com regras explícitas de conflito e consentimento. Use na Etapa 5, após `depara_assinado` e antes de qualquer carga. No caminho "manter como está" (`caminho: importar_como_esta` no `estado_do_projeto.yaml`), aceite `depara_simples_aprovado` no lugar de `depara_assinado` e não exija `planta_aprovada`.
 
 ## Pré-requisitos e entradas
-- Aba `de_para` da `controle_migracao.xlsx` assinada (gate `depara_assinado`; no caminho rápido, `depara_simples_aprovado`).
+- Aba `de_para` da `controle_migracao.xlsx` assinada (gate `depara_assinado`; no caminho "manter como está", `depara_simples_aprovado`).
 - Exportação de contatos, oportunidades e conversas, pedida nesta etapa (nunca antes), intocada em `1_sistema_antigo/`.
 - Regras de consentimento/LGPD e lista de supressão do cliente.
 - Decisão da regra dos 3 baldes do Dia D (vivos abertos, encerrados recentes e arquivo histórico).

@@ -6,7 +6,7 @@ description: 'Oferece modelos prontos de pipeline (vendas, onboarding, CS, cobra
 # WorkSales Migração: Biblioteca de Templates (v1.0)
 
 
-**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: pergunte, sem puxar para nenhum lado, "Você quer redesenhar a estrutura antes de importar (caminho completo, com de/para) ou importar do jeito que está hoje (caminho rápido)?", grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill é do caminho completo: se `caminho` for `importar_como_esta`, não rode; diga que no caminho rápido esta etapa não existe e indique abrir uma conversa nova nesta pasta com `/worksales-migracao:importacao-rapida`. Se o cliente quiser trocar de caminho, siga a seção "Mudar de caminho ou de ideia depois" de `worksales-nivelamento-processo`.
+**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: faça a pergunta da decisão exatamente como está em `worksales-migracao-orquestrador/references/decisao-de-caminho.md` (sem recomendar nenhuma opção), grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill é do caminho "reorganizar (de/para)": se `caminho` for `importar_como_esta`, não rode; diga que no caminho "manter como está" esta etapa não existe e indique abrir uma conversa nova nesta pasta com `/worksales-migracao:importacao-rapida`. Se o cliente quiser trocar de caminho, siga a seção "Mudar de caminho ou de ideia depois" de `worksales-nivelamento-processo`.
 
 ## Como conduzir a conversa
 **Onde estamos:** Etapa 2 · Mapear a operação (apoio).

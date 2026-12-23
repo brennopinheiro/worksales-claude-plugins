@@ -110,7 +110,7 @@ Só estrutura: funis, etapas, campos, etiquetas, usuários, motivos de perda e c
 4. Registre no `estado_do_projeto.yaml` o gate `conexoes_testadas` (quem, data e, por sistema, `acesso_origem`: `chave no plugin`, `conector com login` ou `estrutura recebida`), marque a etapa 1 na aba `resumo` e atualize a seção da conversa de setup no `LEIA-ME.md`.
 5. Só agora, numa linha: "Você usa formulários, automações ou chatbots em outra ferramenta (Typeform, ManyChat, n8n)?" Só registre; cada um tem a sua frente depois.
 
-**Feche assim:** "Tudo pronto do lado técnico." Siga, **nesta mesma conversa**, o roteiro de fim do setup do `worksales-migracao-orquestrador` (apresentação com as 3 regras, caminho completo ou rápido, quem aprova, lista de conversas e pedido para abrir a conversa 2 com `/worksales-migracao:empresa`). Não comece o cadastro da empresa aqui.
+**Feche assim:** "Tudo pronto do lado técnico." Siga, **nesta mesma conversa**, o roteiro de fim do setup do `worksales-migracao-orquestrador` (apresentação com as 3 regras, caminho "reorganizar (de/para)" ou rápido, quem aprova, lista de conversas e pedido para abrir a conversa 2 com `/worksales-migracao:empresa`). Não comece o cadastro da empresa aqui.
 
 ## Base no playbook
 

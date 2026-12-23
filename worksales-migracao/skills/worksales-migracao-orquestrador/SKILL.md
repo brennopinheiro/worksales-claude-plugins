@@ -16,7 +16,7 @@ Esta skill é a recepção do projeto. O cliente geralmente não sabe o que é p
 1. Dê boas-vindas em duas frases e chame **na hora** `worksales-migracao-setup`, se a pasta `migracao_worksales` ou o gate `conexoes_testadas` ainda não existem. Nada vem antes do setup: nem raio-x, nem leitura, nem perguntas sobre a empresa, mesmo que o pedido inicial seja outro. O setup confere a pasta, pergunta o sistema atual, ensina a gerar e colocar a chave, conecta a WorkSales e já grava a estrutura do sistema antigo na planilha (com conector; sem conector, a estrutura que o cliente passou).
 2. **Fim do setup, nesta mesma conversa (roteiro único):**
    1. Apresente o plugin com o texto de `references/apresentacao-do-plugin.md`, incluindo **as 3 regras**.
-   2. **Caminho:** se `caminho` está vazio, ofereça as duas opções de forma neutra e grave a escolha em `caminho` e no topo do `LEIA-ME.md`. **Completo** (`completo`): redesenhar a operação com o método do Playbook e fazer o de/para antes de importar; leva mais conversa. **Rápido** (`importar_como_esta`): levar do jeito que está hoje, com os mesmos nomes, e melhorar com o tempo (skill `worksales-importacao-direta`). Nunca force o de/para. O cliente pode trocar depois.
+   2. **Decisão (manter como está ou reorganizar):** se `caminho` está vazio, faça a pergunta e siga as regras de `references/decisao-de-caminho.md`: duas opções de igual peso, nos nomes do cliente, **sem recomendar**. Grave em `caminho` e no topo do `LEIA-ME.md`. Nunca force o de/para.
    3. **Quem aprova:** pergunte quem aprova as decisões (negócio, LGPD e dia da virada; pode ser a mesma pessoa) e grave em `aprovadores`. Se o aprovador não está no chat, a aprovação dele vale quando o cliente escrever "aprovado por X em data Y" depois de mostrar a planilha a ele; registre assim.
    4. Mostre a lista de conversas do caminho escolhido (`references/conversas-do-projeto.md`), em poucas linhas, e diga que as frentes em paralelo podem ser abertas quando ele quiser.
    5. Feche: "Esta parte acabou. Abra uma conversa nova nesta mesma pasta e mande `/worksales-migracao:empresa`." Grave em `onde_parou.setup` o próximo passo assim. **Não comece o cadastro da empresa nesta conversa.**
@@ -28,7 +28,7 @@ Esta skill é a recepção do projeto. O cliente geralmente não sabe o que é p
 2. Se o setup não terminou (`conexoes_testadas` aberto), chame `worksales-migracao-setup`, que vai direto ao `onde_parou.setup.proximo`.
 3. Responda com: uma linha com o caminho escolhido; **uma linha por entrada não nula de `onde_parou`** (o que foi feito, o próximo passo e o comando da conversa daquele tema); os **prazos que vencem** registrados pelas frentes (retenção de 30 dias das mensagens na API do WhatsApp, validade de 60 dias do token do Instagram, modelos de mensagem aguardando a Meta), com a data; as aprovações pendentes, em palavras simples, com quem precisa aprovar; e uma única recomendação de próximo passo, com o comando da conversa certa.
 4. **Prévia pendente na conta WorkSales:** diga de qual tema ela é e que deve ser resolvida na conversa daquele tema (com o comando). Ela não trava as outras conversas.
-5. No caminho rápido, use o mapa da skill `worksales-importacao-direta`.
+5. No caminho "manter como está", use o mapa da skill `worksales-importacao-direta`.
 
 **Uma conversa por tema:** o assistente não abre conversas; ele diz ao cliente quando abrir uma nova, nesta mesma pasta, e qual comando mandar (lista e regras em `references/conversas-do-projeto.md`).
 

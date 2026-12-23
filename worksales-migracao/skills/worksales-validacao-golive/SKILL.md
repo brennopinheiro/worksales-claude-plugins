@@ -6,7 +6,7 @@ description: 'Confere se tudo chegou certo na WorkSales, conduz a decisão de vi
 # WorkSales Migração: Validação, Go-Live e Pós-Virada 360 (v1.0)
 
 
-**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: pergunte, sem puxar para nenhum lado, "Você quer redesenhar a estrutura antes de importar (caminho completo, com de/para) ou importar do jeito que está hoje (caminho rápido)?", grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill serve aos dois caminhos: no `importar_como_esta`, use os gates do caminho rápido (`depara_simples_aprovado` no lugar de `planta_aprovada` e `depara_assinado`).
+**Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: faça a pergunta da decisão exatamente como está em `worksales-migracao-orquestrador/references/decisao-de-caminho.md` (sem recomendar nenhuma opção), grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill serve aos dois caminhos: no `importar_como_esta`, use os gates do caminho "manter como está" (`depara_simples_aprovado` no lugar de `planta_aprovada` e `depara_assinado`).
 
 ## Como conduzir a conversa
 **Onde estamos:** Etapa 6 · Virar a chave, e Etapa 7 · Primeiras semanas.
@@ -42,7 +42,7 @@ description: 'Confere se tudo chegou certo na WorkSales, conduz a decisão de vi
 As regras completas, exemplos e exceções estão na skill `worksales-playbook-crm`. Antes de decidir ou explicar algo desta etapa, abra nela: `references/cap15-migracao.md`, `references/cap13-metricas-governanca.md`, `references/cap10c-catalogo-alem-de-vendas.md`. Se um resumo desta skill divergir do playbook, vale o playbook, exceto nas regras do plugin: ordem dos dados (estrutura antes, contatos e oportunidades só na etapa 5), importação feita pelo cliente na tela, nunca pedir print e nunca chave no chat. Nessas, vale o plugin.
 
 ## Objetivo e quando usar
-Validar a integridade dos dados migrados após o piloto e a carga total, conduzir o gate formal de Go/No-Go com plano de rollback concreto, conduzir o delta do Dia D, acompanhar o hipercare (2 a 4 semanas) e garantir a visão 360 de receita pós-virada até o desligamento seguro do CRM antigo. Use na Etapa 6 (Virar a chave) e na Etapa 7 (Primeiras semanas); no caminho rápido, na etapa Virar a chave.
+Validar a integridade dos dados migrados após o piloto e a carga total, conduzir o gate formal de Go/No-Go com plano de rollback concreto, conduzir o delta do Dia D, acompanhar o hipercare (2 a 4 semanas) e garantir a visão 360 de receita pós-virada até o desligamento seguro do CRM antigo. Use na Etapa 6 (Virar a chave) e na Etapa 7 (Primeiras semanas); no caminho "manter como está", na etapa Virar a chave.
 
 ## Pré-requisitos e entradas
 - **Carga completa conferida:** `piloto_aprovado` fechado e todas as partes importadas, com os totais do `crm_import_read` batendo com as contagens esperadas da aba `importacoes` (ou cada diferença explicada). Sem isso, não comece o go/no-go: grave `pendente_do_cliente: "aguardando etapa 5"` e pare.

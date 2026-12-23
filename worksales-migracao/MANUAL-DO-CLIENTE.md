@@ -111,7 +111,7 @@ Cada tema da migração tem a sua conversa, sempre aberta na mesma pasta `migrac
 | D. Automações e chatbots | `/worksales-migracao:automacoes` | em paralelo; rascunho depois da estrutura criada |
 | E. Agentes de IA | `/worksales-migracao:base-conhecimento`, depois `/worksales-migracao:agente-ia` | em paralelo, depois da conversa 2 |
 
-**Caminho rápido** (levar do jeito que está): 1. Setup › 2. `/worksales-migracao:empresa` › 3. `/worksales-migracao:importacao-rapida`, depois `/worksales-migracao:importar` › 4. `/worksales-migracao:virada`. As frentes A a E são as mesmas.
+**Caminho "manter como está"** (levar do jeito que está): 1. Setup › 2. `/worksales-migracao:empresa` › 3. `/worksales-migracao:importacao-rapida`, depois `/worksales-migracao:importar` › 4. `/worksales-migracao:virada`. As frentes A a E são as mesmas.
 
 Dúvida de CRM a qualquer hora: `/worksales-migracao:duvida-crm` (ex.: "por que isso é campo e não etiqueta?").
 

@@ -1,6 +1,6 @@
 # Fases, Gates e Estrutura de Pastas (v1.1)
 
-O plugin tem 17 skills: as da tabela abaixo, mais `worksales-migracao-orquestrador`, `worksales-importacao-direta` (caminho rápido) e `worksales-playbook-crm` (dúvidas de CRM, a qualquer hora).
+O plugin tem 17 skills: as da tabela abaixo, mais `worksales-migracao-orquestrador`, `worksales-importacao-direta` (caminho "manter como está") e `worksales-playbook-crm` (dúvidas de CRM, a qualquer hora).
 
 ## Mapa da jornada para o cliente
 | Etapa que o cliente vê | Skill | Aprovação (gate no estado) |
@@ -20,7 +20,7 @@ O plugin tem 17 skills: as da tabela abaixo, mais `worksales-migracao-orquestrad
 
 **Ordem dos dados:** até a estrutura nova estar aprovada (abas `pipelines`, `campos` e `tags`) e o de/para assinado, o assistente trabalha só com a estrutura do sistema antigo (funis, etapas, campos, etiquetas, usuários, motivos de perda e quantidades), lida pelo conector ou listada pelo cliente. Nunca peça exportação de contatos, oportunidades ou conversas antes disso: ela é pedida só na etapa 5, pela skill `worksales-higienizacao-carga`.
 
-## Caminho rápido (importar como está)
+## Caminho "manter como está" (importar como está)
 | Etapa que o cliente vê | Skill | Aprovação |
 | --- | --- | --- |
 | 1. Preparar e conectar | `worksales-migracao-setup` | `conexoes_testadas` |
@@ -69,7 +69,7 @@ onde_parou: # uma entrada por conversa (ver conversas-do-projeto.md); cada conve
     atualizado_em: "AAAA-MM-DD HH:MM"
   empresa_operacao: null # mesma forma, quando a conversa começar
   raio_x_depara: null
-  montar_importar: null # no caminho rápido, a conversa da importação rápida
+  montar_importar: null # no caminho "manter como está", a conversa da importação rápida
   virada: null
   canais: null
   modelos_whatsapp: null
@@ -83,7 +83,7 @@ gates:
   contexto_aprovado: { status: aberto, por: null, data: null }
   planta_aprovada: { status: aberto, por: null, data: null }
   depara_assinado: { status: aberto, por: null, data: null }
-  depara_simples_aprovado: { status: aberto, por: null, data: null } # só no caminho rápido
+  depara_simples_aprovado: { status: aberto, por: null, data: null } # só no caminho "manter como está"
   regras_limpeza_aprovadas: { status: aberto, por: null, data: null }
   estrutura_criada: { status: aberto, por: null, data: null }
   piloto_aprovado: { status: aberto, por: null, data: null }

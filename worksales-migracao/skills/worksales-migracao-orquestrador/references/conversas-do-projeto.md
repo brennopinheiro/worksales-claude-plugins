@@ -11,7 +11,7 @@ Uma conversa longa fica lenta e mistura assuntos. Com uma conversa por tema, o c
 Entre parênteses, a chave da conversa no bloco `onde_parou`. Tabelas geradas por `12-gerar_comandos.py` (mesmas frases do Codex da apresentação); edite lá, não aqui.
 
 <!-- conversas:inicio -->
-**Caminho completo**
+**Caminho "reorganizar (de/para)"**
 
 | Conversa | No Claude | No Codex, escreva | Quando |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Entre parênteses, a chave da conversa no bloco `onde_parou`. Tabelas geradas po
 | D. Automações e chatbots (`automacoes`) | `/worksales-migracao:automacoes` | "migrar minhas automações" | em paralelo; rascunho depois da estrutura criada |
 | E. Agentes de IA (`agentes_ia`) | `/worksales-migracao:base-conhecimento`, depois `/worksales-migracao:agente-ia` | "preparar a base de conhecimento", depois "criar um agente de IA" | em paralelo, depois da conversa 2 |
 
-**Caminho rápido** (as frentes A a E são as mesmas)
+**Caminho "manter como está"** (as frentes A a E são as mesmas)
 
 | Conversa | No Claude | No Codex, escreva | Quando |
 | --- | --- | --- | --- |
