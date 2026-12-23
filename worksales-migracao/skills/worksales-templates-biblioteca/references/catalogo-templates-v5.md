@@ -23,4 +23,4 @@ Entre parênteses, o ciclo de vida em conceito. Na coluna `estagio_jornada` da a
 ## Taxonomia de Tags Cumulativas (Cap. 9)
 Formato: `categoria_prd_subcategoria_detalhes` (snake_case, minúsculas, sem acento, sigla 3 letras, até 50 chars). Só adiciona, nunca remove:
 - `cliente_prd` | `goal_prd_*` | `lm_prd_*` | `topic_prd_*` | `webinar_prd_*` | `campaign_prd_<sigla>*` | `action_prd_*` (enxuta, só toque assistido de alto sinal).
-- Opt-out: privacidade do contato, nunca tag (como a lista entra na importação: a confirmar com o time WorkSales). Origem/UTM: campos nativos (nunca tag). Estado atual: campo de lista fechada.
+- Opt-out: privacidade do contato, nunca tag (na importação, entra pela coluna `opt_out` da planilha de contatos). Origem/UTM: campos nativos (nunca tag). Estado atual: campo de lista fechada.

@@ -23,7 +23,7 @@
 
 **Mapa de merge:** cada perdedor vira uma linha em `2_importacao_worksales/conferencia/mapa_merge.csv` (`external_id_perdedor;external_id_sobrevivente;chave;motivo`). Antes de dividir em partes, troque o `contact_external_id` dos arquivos 04 e 05 pelo id do sobrevivente e confira que nenhuma linha aponta para um perdedor.
 
-**Opt-out:** fica em `2_importacao_worksales/conferencia/consentimento.csv`. O modelo de contatos não tem coluna para isso; como aplicar na WorkSales está (a confirmar com o time WorkSales). Nunca vira tag comum e nunca é gravado em lote pelo assistente.
+**Opt-out:** entra pela coluna `opt_out` do modelo de contatos (`1` = não contatar; vazio ou `0` não muda nada, e o arquivo nunca reativa ninguém). Todo cadastro da lista vai com `opt_out = 1`, e também os outros cadastros com o mesmo telefone ou o mesmo e-mail, mesmo quando não viram um só (diga ao cliente quantos foram marcados a mais). A lista completa fica também em `2_importacao_worksales/conferencia/consentimento.csv`, inclusive quem fica fora da carga. Nunca vira etiqueta comum.
 
 ## Modelos oficiais da tela de importação [FATO]
 Os modelos ficam em `assets/modelos-importacao/` desta skill. **Gere sempre com o cabeçalho exato do modelo, na mesma ordem.** Não invente colunas nem renomeie.
@@ -32,7 +32,7 @@ Os modelos ficam em `assets/modelos-importacao/` desta skill. **Gere sempre com 
 | --- | --- | --- |
 | `modelo-fields.csv` | Campos personalizados | `nome;entidade;tipo;opcoes;grupo;pipelines;etapas;obrigatorio_em` |
 | `modelo-tags.csv` | Tags | `nome;pasta;cor` |
-| `modelo-contacts.csv` | Contatos | `external_id;full_name;email;phone_e164;company;owner_email;created_at;tags` |
+| `modelo-contacts.csv` | Contatos | `external_id;full_name;email;phone_e164;company;owner_email;created_at;tags;opt_out` |
 | `modelo-deals.csv` | Oportunidades | `source_pipeline;source_stage;status;owner_source;external_id;contact_external_id;contact_phone;title;amount;currency;created_at;closed_at` |
 | `modelo-messages.csv` | Conversas | `external_id;contact_external_id;contact_phone;conversation_external_id;deal_external_id;body;direction;sent_at;sender_name` |
 
@@ -45,14 +45,17 @@ Os modelos ficam em `assets/modelos-importacao/` desta skill. **Gere sempre com 
 - `source_pipeline` e `source_stage` usam o **nome exato** do pipeline e da etapa já criados na WorkSales.
 - Em campos, `entidade` = `contato` ou `oportunidade`; listas em `opcoes`, `pipelines`, `etapas` e `obrigatorio_em` separadas por `; ` dentro da mesma célula.
 - **Identidade:** mantenha os mesmos `external_id` da origem em todas as planilhas relacionadas. É o que liga a oportunidade e a conversa ao contato certo.
-- Campo personalizado sem coluna no modelo: acrescente uma coluna com o nome do campo no fim do arquivo e avise o cliente que ela é ligada ao campo no passo **Mapeamento** da tela. Confira no teste pequeno antes do piloto. A coluna extra vale **só para campo personalizado**.
-- Motivo de perda e etiquetas de oportunidade: o modelo de oportunidades não tem coluna para eles. Não prometa que entram nem diga que você vai confirmar: diga ao cliente que isso ainda está em aberto e que ele pode perguntar ao time WorkSales.
+- Campo personalizado sem coluna no modelo: acrescente uma coluna com o nome do campo no fim do arquivo e avise o cliente que ela é ligada ao campo no passo **Mapeamento** da tela. O campo precisa existir na WorkSales **antes** da subida: a importação recusa campo que não encontra. Confira no teste pequeno antes do piloto que o valor apareceu no campo (coluna que a tela não liga a nada pode ser ignorada sem aviso). A coluna extra vale **só para campo personalizado**.
+- **Nome obrigatório:** `full_name` não pode ficar vazio. Contato com e-mail ou telefone mas sem nome: proponha usar o e-mail (ou o telefone) como nome, com o ok do cliente.
+- **Contato sem telefone e sem e-mail:** não há como falar com ele, e quase sempre também não tem nome. Conte logo (quantos, e quantos também sem nome) e proponha deixar de fora, sem decidir sozinho; a lista fica só com os códigos em `2_importacao_worksales/conferencia/contatos_fora.csv`. Quem está na lista de opt-out continua no `consentimento.csv`.
+- **Etiquetas ficam só no contato na WorkSales.** As etiquetas das oportunidades vão para a coluna `tags` do contato dono delas, já com o nome padronizado e sem repetir as que ele tem (no sistema antigo era comum a mesma etiqueta estar no contato e no card). Etiqueta de oportunidade de pipeline que fica de fora também é da pessoa: pergunte se entra.
+- Motivo de perda: o modelo de oportunidades não tem coluna para ele. Não prometa que entra nem diga que você vai confirmar: diga ao cliente que isso ainda está em aberto e que ele pode perguntar ao time WorkSales.
 - Linhas repetidas pelo mesmo e-mail ou telefone dentro do mesmo arquivo são puladas. Deduplique antes.
 
 **Nome, pasta e divisão dos arquivos**
 - Tudo em `2_importacao_worksales/`, numerado na ordem de subida: `01_campos.csv`, `02_tags.csv`, `03_contatos_parteNN.csv`, `04_oportunidades_parteNN.csv`, `05_conversas_parteNN.csv`, `06_delta_<tipo>.csv`. Teste pequeno: `00_teste_<tipo>.csv`. Piloto: `piloto_<tipo>.csv`.
 - **Teste e piloto saem das partes finais:** gere o teste e o piloto primeiro e depois as partes **sem os `external_id` já usados neles**, para nada subir duas vezes. Registre isso na aba `importacoes`.
-- **Corte no que vier primeiro: 19.000 linhas ou 9,5 MB**, medido no arquivo final (com aspas e cabeçalho). Nunca mais de 19.950 linhas nem 10 MB (o limite da tela é 20 mil linhas e 10 MB). Mesmo cabeçalho em todas as partes. Divida contatos e oportunidades na mesma ordem (por data de criação), para cada oportunidade entrar depois do contato dela. Anote o `tamanho_mb` de cada parte na aba `importacoes`.
+- **Corte no que vier primeiro: 19.000 linhas ou 9,5 MB**, medido no arquivo final (com aspas e cabeçalho). Nunca mais de 19.950 linhas nem 10 MB (o limite da tela é 20 mil linhas e 10 MB). Ao cliente, fale sempre em partes de até 19 mil linhas, nunca "20 mil por arquivo". Mesmo cabeçalho em todas as partes. Divida contatos e oportunidades na mesma ordem (por data de criação), para cada oportunidade entrar depois do contato dela. Anote o `tamanho_mb` de cada parte na aba `importacoes`.
 - **Avise o volume:** diga ao cliente quantas subidas são no total. Se o histórico de conversas for gigante, ofereça deixar as conversas antigas fora da WorkSales, guardadas no backup.
 - Onde subir: WorkSales, **Contatos › Importações**, um arquivo por vez, na ordem dos números. Cada arquivo vira uma linha na aba `importacoes` da `controle_migracao.xlsx`.
 - **Contatos com arquivo 04:** se existe arquivo de oportunidades, os contatos sobem **sempre** como **Só contatos**; senão cada contato vira uma oportunidade e elas ficam em dobro.

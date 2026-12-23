@@ -1,6 +1,6 @@
 {
   "name": "worksales-migracao",
-  "version": "1.6.8",
+  "version": "1.6.9",
   "description": "Guia o cliente, passo a passo e em linguagem simples, na migração do CRM antigo para a WorkSales: setup e teste de conexões, desenho da operação, raio-x e limpeza dos dados, carga assistida com prévia e aprovação, canais, formulários, automações, agentes de IA e virada com segurança.",
   "icon": "./.claude-plugin/icon.png",
   "author": {

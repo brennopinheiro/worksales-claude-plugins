@@ -7,7 +7,7 @@
 4. Times, canais e modelos de mensagem prontos.
 5. **Daqui em diante, quem importa é o cliente, na tela de importação (Contatos › Importações).** Teste pequeno (1 contato + 1 oportunidade completa).
 6. Piloto de 50 a 200 registros com casos de borda. Teste e piloto já saíram das partes finais.
-7. Restante em lotes, na ordem única: 01 campos -> 02 tags -> 03 contatos (sempre **Só contatos** quando há arquivo 04) -> 04 oportunidades -> 05 conversas. Sem Empresas nem Tarefas como lote. Opt-outs não são lote: ficam em `2_importacao_worksales/conferencia/consentimento.csv` (forma de aplicar a confirmar com o time WorkSales).
+7. Restante em lotes, na ordem única: 01 campos -> 02 tags -> 03 contatos (sempre **Só contatos** quando há arquivo 04) -> 04 oportunidades -> 05 conversas. Sem Empresas nem Tarefas como lote. Opt-outs não são lote à parte: entram na planilha de contatos, coluna `opt_out` = 1 (a lista completa fica também em `2_importacao_worksales/conferencia/consentimento.csv`).
 8. Carga completa conferida (totais do `crm_import_read` × aba `importacoes`).
 9. No Dia D, depois do go: congelar a origem e subir o delta (`06_delta_<tipo>.csv`).
 

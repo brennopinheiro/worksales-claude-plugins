@@ -69,7 +69,7 @@ Auditar a estrutura do CRM de origem (sem dados de pessoas), barrar mapeamentos 
    - Etapas "No-show", "Reagendou", "Follow-up", "Aguardando" -> viram evento, campo de contagem ou tarefa.
    - Etapas "MQL", "SQL", "Cliente" -> viram a coluna `estagio_jornada` da aba `pipelines` (3 camadas), nunca etapa com nome de ciclo de vida.
    - Pipeline por campanha/lançamento ou vendedor -> vira campo `campanha_ativa` + tag `campaign_prd_<sigla>*` ou responsável da Oportunidade (aba `times`), ou o Modelo Híbrido de Lançamento.
-   - Tags transitórias/com expiração, perfil, origem ou opt-out -> viram campos de lista fechada, origem nativa ou privacidade do contato (como a lista de opt-out entra: a confirmar com o time WorkSales).
+   - Tags transitórias/com expiração, perfil, origem ou opt-out -> viram campos de lista fechada, origem nativa ou privacidade do contato (na importação, a lista de opt-out entra pela coluna `opt_out` da planilha de contatos).
 4. **Montar a aba `de_para` da `controle_migracao.xlsx`**, uma linha por par origem → destino (um item antigo que vai para dois destinos ocupa duas linhas): `objeto_antigo`, `tipo_antigo`, `pipeline_antigo`, `volume`, `decisao` (`migrar como está`, `transformar`, `juntar com`, `arquivar` ou `descartar`), `objeto_novo` (o nome exato de uma linha das abas `pipelines`, `campos`, `tags`, `motivos_perda` ou `times`, etapa no formato "Vendas › Proposta enviada"; vazio se arquivar ou descartar), `tipo_novo` (a categoria: pipeline, etapa, campo, tag, motivo de perda, usuário, privacidade, situação da oportunidade ou tarefa), `regra_transformacao`, `exemplo`, `dono_aprovador`, `status`, `status_existencia` (`existe`, `existe_diferente`, `proposto`) e `substituto_hoje`.
    - Destinos que não são linha de nenhuma aba (privacidade do contato, situação da oportunidade como ganho/perdido/aberta, tarefa): `objeto_novo` vazio, `tipo_novo` com a categoria e o destino descrito em `regra_transformacao`.
    - `exemplo` é um valor da lista ou um exemplo ilustrativo ("Preço alto" → `preco_fora_orcamento`), nunca dado de uma pessoa.
@@ -84,7 +84,7 @@ Auditar a estrutura do CRM de origem (sem dados de pessoas), barrar mapeamentos 
 - Leitura de estrutura é livre; esta skill gera apenas arquivos e **nunca cria, altera, apaga ou envia nada na origem nem na WorkSales** (qualquer mudança real ocorre só a partir da Etapa 4, após aprovação explícita do usuário + releitura pelo MCP).
 - Antes do `depara_assinado`, nunca ler contatos, oportunidades ou conversas (nada de `origem_amostra`). Depois dele, a exportação é pedida e lida só para conferir o de/para (passo 7); conversas, só na etapa 5.
 - Nunca propor mapeamento 1 para 1 sem checar anti-padrões e o teste rápido dos 7 objetos.
-- Nunca migrar tag de opt-out como tag comum (vai para a privacidade do contato; como entra na importação: a confirmar com o time WorkSales).
+- Nunca migrar tag de opt-out como tag comum (vai para a privacidade do contato; na importação, entra pela coluna `opt_out` da planilha de contatos).
 - Para o cliente, o objeto que anda no pipeline é a **Oportunidade** (nome da tela e do modelo oficial, `entidade = oportunidade`); "card" é sinônimo.
 
 ## Critérios de aceite (Definition of Done)

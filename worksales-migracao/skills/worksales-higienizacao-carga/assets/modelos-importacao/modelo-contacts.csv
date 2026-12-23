@@ -1,2 +1,2 @@
-"external_id";"full_name";"email";"phone_e164";"company";"owner_email";"created_at";"tags"
-"contato_001";"Contato de exemplo";"contato@example.test";"";"Empresa de exemplo";"pessoa@suaempresa.com";"2026-01-01T10:00:00-03:00";""
+"external_id";"full_name";"email";"phone_e164";"company";"owner_email";"created_at";"tags";"opt_out"
+"contato_001";"Contato de exemplo";"contato@example.test";"";"Empresa de exemplo";"pessoa@suaempresa.com";"2026-01-01T10:00:00-03:00";"";"0"

@@ -21,6 +21,6 @@
 | Tag de estado (`cliente_ativo`, `inadimplente`, `pix_gerado`) | Campo de lista fechada (`status_cliente_prd`, `checkout_status_prd`) |
 | Tag de perfil/VIP (`nicho_saude`, `vip`) | Campo personalizado do Contato + Segmento |
 | Tag de origem/UTM (`meta_ads`, `origem_google`) | Campos nativos de origem e UTM do Contato e da Oportunidade |
-| Tag de opt-out (`optout`, `nao-perturbar`) | Privacidade do contato, nunca etiqueta (como a lista entra na importação: a confirmar com o time WorkSales) |
+| Tag de opt-out (`optout`, `nao-perturbar`) | Privacidade do contato, nunca etiqueta (na importação, entra pela coluna `opt_out` da planilha de contatos) |
 | Tag disparadora interna entre fluxos | Ação nativa `automation.continue_flow` + `automation.cancel_related_runs` |
 | IDs de cola (`manychat_id`, `crm_id`) | Descartar (contato, conversa e Oportunidade já vivem no mesmo banco); guardar só `external_id` para migração |
