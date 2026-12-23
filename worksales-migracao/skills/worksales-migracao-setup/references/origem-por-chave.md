@@ -53,7 +53,7 @@ As ferramentas têm o mesmo nome e o mesmo formato em todos os sistemas (envelop
 
 ## Regras
 - Leia paginado. Respeite `proxima_pagina` e os avisos de limite.
-- Front: contato não tem dono (o dono vem da carteira); não há produto nem empresa; pipelines `MANAGEMENT` são de atendimento.
+- Front: contato não tem dono (o dono vem da carteira; leia as carteiras com a ferramenta de carteiras e conte os contatos pelo campo Carteiras dos campos de contato); não há produto nem empresa; pipelines `MANAGEMENT` são de atendimento.
 - **Front: painéis "Minhas tarefas" ficam fora.** São listas pessoais, uma por usuário, não pipelines. Não entram no de/para, nas planilhas nem no total de pipelines mostrado ao cliente; diga só quantos ficaram de fora.
 - Kommo: as etapas 142 (ganho) e 143 (perdido) existem em todo pipeline; não as conte como etapas de trabalho.
 - Grave o que leu só na aba `inventario_origem` da `controle_migracao.xlsx`, uma linha por item (cada etapa em linha própria), para o de/para e as planilhas de importação. Não crie um CSV por leitura.
