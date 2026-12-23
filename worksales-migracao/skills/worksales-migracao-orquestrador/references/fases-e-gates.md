@@ -7,7 +7,7 @@ O plugin tem 17 skills: as da tabela abaixo, mais `worksales-migracao-orquestrad
 | --- | --- | --- |
 | 1. Preparar e conectar | `worksales-migracao-setup` | `conexoes_testadas` |
 | 2. Mapear a empresa e a operação | `worksales-contexto-empresa` (primeiro), depois `worksales-nivelamento-processo` + `worksales-templates-biblioteca` | `contexto_aprovado`, `planta_aprovada` |
-| 3. Fazer o de/para | `worksales-origem-auditoria-depara` | `depara_assinado` |
+| 3. Fazer o de/para e conferir com os dados | `worksales-origem-auditoria-depara` | `depara_assinado`, `depara_conferido_com_dados` |
 | 4. Montar a WorkSales | `worksales-execucao-assistida` (estrutura) + frentes A e B | `estrutura_criada` |
 | 5. Importar os dados (feito pelo cliente, na tela de importação) | `worksales-higienizacao-carga` (planilhas) + `worksales-execucao-assistida` (acompanha e confere) | `regras_limpeza_aprovadas`, `piloto_aprovado` |
 | 6. Virar a chave | `worksales-validacao-golive` | `go_nogo`, `hipercare_encerrado` |
@@ -18,13 +18,13 @@ O plugin tem 17 skills: as da tabela abaixo, mais `worksales-migracao-orquestrad
 | D. Automações e chatbots | `worksales-migracao-fluxos-ia` | `fluxos_inventariados`, `fluxos_triados_4_baldes`, `rascunhos_fluxos_aprovados` |
 | E. Agentes de IA | `worksales-preparacao-base-conhecimento` + `worksales-geracao-prompt-agente` | `base_conhecimento_aprovada`, `contexto_proposto_aprovado`, `prompt_agente_aprovado`, `agente_playground_validado` |
 
-**Ordem dos dados:** até a estrutura nova estar aprovada (abas `pipelines`, `campos` e `tags`) e o de/para assinado, o assistente trabalha só com a estrutura do sistema antigo (pipelines, etapas, campos, etiquetas, usuários, motivos de perda e quantidades), lida pelo conector ou listada pelo cliente. Nunca peça exportação de contatos, oportunidades ou conversas antes disso: ela é pedida só na etapa 5, pela skill `worksales-higienizacao-carga`.
+**Ordem dos dados:** até a estrutura nova estar aprovada (abas `pipelines`, `campos` e `tags`) e o de/para assinado, o assistente trabalha só com a estrutura do sistema antigo (pipelines, etapas, campos, etiquetas, usuários, motivos de perda e quantidades), lida pelo conector ou listada pelo cliente. Nunca peça exportação de contatos, oportunidades ou conversas antes disso. Logo depois do de/para aprovado, o cliente exporta contatos e oportunidades e o assistente confere o de/para com todos os registros antes de criar qualquer coisa na WorkSales (gate `depara_conferido_com_dados`, em `worksales-origem-auditoria-depara/references/conferencia-com-dados.md`). Conversas só na etapa 5.
 
 ## Caminho "manter como está" (importar como está)
 | Etapa que o cliente vê | Skill | Aprovação |
 | --- | --- | --- |
 | 1. Preparar e conectar | `worksales-migracao-setup` | `conexoes_testadas` |
-| 2. De/para simplificado | `worksales-importacao-direta` | `depara_simples_aprovado` |
+| 2. De/para simplificado e conferido com os dados | `worksales-importacao-direta` | `depara_simples_aprovado`, `depara_conferido_com_dados` |
 | 3. Montar igual na WorkSales | `worksales-importacao-direta` | `estrutura_criada` |
 | 4. Importar os dados (feito pelo cliente) | `worksales-importacao-direta` + `worksales-execucao-assistida` | `piloto_aprovado` |
 | 5. Virar a chave | `worksales-validacao-golive` | `go_nogo` |
@@ -32,7 +32,7 @@ O plugin tem 17 skills: as da tabela abaixo, mais `worksales-migracao-orquestrad
 ## Fluxo principal e frentes paralelas
 0. **F0 `worksales-contexto-empresa`** (nos dois caminhos, logo depois do setup) -> gate: `contexto_aprovado`.
 1. **F1 `worksales-nivelamento-processo`** (usa **F2 `worksales-templates-biblioteca`**) -> gate: `planta_aprovada`.
-2. **F3 `worksales-origem-auditoria-depara`** -> gate: `depara_assinado`.
+2. **F3 `worksales-origem-auditoria-depara`** -> gates: `depara_assinado`, depois `depara_conferido_com_dados` (exportação de contatos e oportunidades e conferência do de/para com todos os registros, antes de criar qualquer coisa na WorkSales).
 3. **F5 `worksales-execucao-assistida` (montar)** -> gate: `estrutura_criada`. Times, canais e modelos de mensagem (F6 e F11) prontos antes da importação.
 4. **F4 `worksales-higienizacao-carga`** (pode começar junto com a montagem) -> gate: `regras_limpeza_aprovadas`.
 5. **F5 `worksales-execucao-assistida` (importar)** -> gate: `piloto_aprovado`. Quem importa é o cliente, no módulo de importação; o assistente prepara as planilhas e confere cada lote.
@@ -84,6 +84,7 @@ gates:
   planta_aprovada: { status: aberto, por: null, data: null }
   depara_assinado: { status: aberto, por: null, data: null }
   depara_simples_aprovado: { status: aberto, por: null, data: null } # só no caminho "manter como está"
+  depara_conferido_com_dados: { status: aberto, por: null, data: null } # nos dois caminhos, antes de montar
   regras_limpeza_aprovadas: { status: aberto, por: null, data: null }
   estrutura_criada: { status: aberto, por: null, data: null }
   piloto_aprovado: { status: aberto, por: null, data: null }

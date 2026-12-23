@@ -67,7 +67,7 @@ Cada conversa grava só a sua aba, abrindo o arquivo de novo na hora. Se o ambie
 
 ## Planilhas de importação
 
-1. **Antes, só na etapa 5:** com a estrutura aprovada e o de/para assinado (no caminho "manter como está", `depara_simples_aprovado`), o cliente exporta contatos, oportunidades e (se for levar) conversas do sistema antigo e salva em `1_sistema_antigo/`. O conector lê só a estrutura, não esses dados. Nunca peça essa exportação antes.
+1. **Exportação, logo depois do de/para:** com o de/para assinado (no caminho "manter como está", `depara_simples_aprovado`), o cliente exporta contatos e oportunidades do sistema antigo e salva em `1_sistema_antigo/`. O assistente confere o de/para com esses dados antes de criar qualquer coisa na WorkSales (gate `depara_conferido_com_dados`, em `worksales-origem-auditoria-depara/references/conferencia-com-dados.md`), e a mesma exportação serve para as planilhas. Conversas, se for levar, só na etapa 5. Nunca peça exportação antes do de/para aprovado.
 2. **Preparar:** o assistente gera os arquivos no modelo oficial (`worksales-higienizacao-carga/assets/modelos-importacao/`), em `2_importacao_worksales/`, na ordem única de subida:
    - `01_campos.csv`, `02_tags.csv` (só se campos e tags não foram criados pela ferramenta na montagem; nunca os dois caminhos)
    - `03_contatos_parte01.csv`, `03_contatos_parte02.csv`…

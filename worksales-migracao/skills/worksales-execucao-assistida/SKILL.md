@@ -49,6 +49,7 @@ Duas partes, nesta ordem:
 2. **Importar os dados (Etapa 5):** **quem importa é o cliente, no módulo de importação da WorkSales (menu Importações).** O assistente entrega as planilhas prontas, orienta o que escolher na tela, acompanha cada lote em modo leitura e confere o resultado. Use após `planta_aprovada`, `estrutura_criada` e `regras_limpeza_aprovadas`. No caminho "manter como está" (`caminho: importar_como_esta` no `estado_do_projeto.yaml`), aceite `depara_simples_aprovado` no lugar de `planta_aprovada` e `depara_assinado`.
 
 ## Pré-requisitos e entradas
+- Gate `depara_conferido_com_dados` fechado (o de/para conferido com todos os contatos e oportunidades, em `worksales-origem-auditoria-depara/references/conferencia-com-dados.md`). Sem ele, não crie nada: chame essa conferência primeiro.
 - Abas `pipelines`, `campos` e `tags` da `controle_migracao.xlsx` aprovadas (são a fonte para montar a estrutura; no caminho "manter como está", a estrutura igual à de hoje aprovada com `depara_simples_aprovado`), `2_importacao_worksales/` com as planilhas e a aba `importacoes`.
 - Confirmação verificada de que todas as automações, sequências, campanhas e agentes estão **desligados**.
 - Backup do que já existe na conta WorkSales de destino salvo em `2_importacao_worksales/conferencia/` (tem dados de pessoas); em `4_registros/` só as contagens.

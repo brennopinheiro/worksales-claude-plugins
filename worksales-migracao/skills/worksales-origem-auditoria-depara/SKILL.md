@@ -68,13 +68,15 @@ Auditar a estrutura do CRM de origem (sem dados de pessoas), barrar mapeamentos 
    - Destinos que não são linha de nenhuma aba (privacidade do contato, situação da oportunidade como ganho/perdido/aberta, tarefa): `objeto_novo` vazio, `tipo_novo` com a categoria e o destino descrito em `regra_transformacao`.
    - `exemplo` é um valor da lista ou um exemplo ilustrativo ("Preço alto" → `preco_fora_orcamento`), nunca dado de uma pessoa.
    - Na aba de destino, a coluna `veio_de` recebe o nome antigo (vários separados por "; "), para o cruzamento ficar dos dois lados. Preencher `veio_de` nas abas aprovadas é só rastreio e não muda o desenho. Se o de/para mostrar que o desenho precisa mudar (uma etapa, campo ou etiqueta a mais ou a menos), isso reabre `planta_aprovada`: ajuste com o cliente na conversa de desenho e peça um novo "sim" antes de seguir.
+4b. **Etiquetas:** pergunte se o cliente quer padronizar a escrita e juntar as repetidas, como em `references/padronizar-etiquetas.md`; no caminho "reorganizar" o plano de tags do Playbook pode trocar também o nome.
 5. **Tratar destinos que ainda não existem no produto:** marcar diário de eventos, o estágio `oportunidade` no ciclo de vida e escrita em campo personalizado no Flow Builder como `proposto`/`existe_diferente`, indicando o contorno de hoje em `substituto_hoje`.
 6. **Submeter para assinatura do negócio** (gate `depara_assinado`).
+7. **Conferir o de/para com os dados, antes de criar qualquer coisa na WorkSales** (gate `depara_conferido_com_dados`): pedir a exportação de contatos e oportunidades e conferir o de/para com todos os registros, como em `references/conferencia-com-dados.md`. A WorkSales não precisa estar conectada.
 
 ## Regras invioláveis
 - **Decisão gravada é do cliente.** Nunca sugira trocar de caminho nem use os números da origem (quantidade de etiquetas, pipelines, negócios) para dizer que a outra opção vale mais. Regra completa em `worksales-migracao-orquestrador/references/decisao-de-caminho.md`.
 - Leitura de estrutura é livre; esta skill gera apenas arquivos e **nunca cria, altera, apaga ou envia nada na origem nem na WorkSales** (qualquer mudança real ocorre só a partir da Etapa 4, após aprovação explícita do usuário + releitura pelo MCP).
-- Nunca ler contatos, oportunidades ou conversas nesta etapa (nada de `origem_amostra`); exportação que o cliente mandar fica guardada sem abrir até a etapa 5.
+- Antes do `depara_assinado`, nunca ler contatos, oportunidades ou conversas (nada de `origem_amostra`). Depois dele, a exportação é pedida e lida só para conferir o de/para (passo 7); conversas, só na etapa 5.
 - Nunca propor mapeamento 1 para 1 sem checar anti-padrões e o teste rápido dos 7 objetos.
 - Nunca migrar tag de opt-out como tag comum (vai para a privacidade do contato; como entra na importação: a confirmar com o time WorkSales).
 - Para o cliente, o objeto que anda no pipeline é a **Oportunidade** (nome da tela e do modelo oficial, `entidade = oportunidade`); "card" é sinônimo.
@@ -82,12 +84,13 @@ Auditar a estrutura do CRM de origem (sem dados de pessoas), barrar mapeamentos 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
 - Aba `inventario_origem` da `controle_migracao.xlsx` com números reais de volume e preenchimento.
-- Nenhuma exportação de contatos, oportunidades ou conversas pedida nesta etapa.
+- Exportação de contatos e oportunidades pedida só depois do `depara_assinado`, para a conferência com os dados.
 - Aba `de_para` da `controle_migracao.xlsx` com 100% dos objetos da origem classificados, uma linha por par origem → destino, sem linha órfã (todo `objeto_novo` preenchido existe com o mesmo nome numa aba de estrutura) e com `status_existencia` + `substituto_hoje`.
 - `veio_de` preenchido nas abas de destino, sem mudar o desenho aprovado (ou com `planta_aprovada` reaberta e aprovada de novo).
 - Nenhum dado de pessoa na aba `de_para` (coluna `exemplo` só com valores de lista ou ilustrativos).
 - Zero anti-padrão aprovado silenciosamente (qualquer exceção exige justificativa escrita e assinatura do dono).
 - Gate `depara_assinado` aprovado pelo negócio.
+- Gate `depara_conferido_com_dados` fechado: o de/para conferido com todos os contatos e oportunidades, sem ponto em aberto.
 
 ## Próxima skill recomendada
 - Com `depara_assinado`: montar a WorkSales (`worksales-execucao-assistida`, conversa "Montar e importar"). Diga: "Esta parte acabou. Abra uma conversa nova nesta mesma pasta e mande `/worksales-migracao:montar`." A limpeza dos dados (`worksales-higienizacao-carga`) vem depois, nessa mesma conversa.
