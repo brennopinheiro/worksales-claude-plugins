@@ -8,9 +8,9 @@ Este manual mostra, passo a passo, como instalar o assistente de migração da W
 
 Ele leva a sua operação comercial para a WorkSales com você, do começo ao fim, em português simples e uma pergunta por vez:
 
-1. **Entende a sua operação atual.** Conecta no CRM que você usa hoje, quando ele tem conexão, e lê só a estrutura: funis, etapas, campos, etiquetas, usuários e motivos de perda. Sem conexão, você mesmo passa essa estrutura, respondendo uma pergunta por vez. Registra tudo em documentos e planilhas numa pasta do seu computador.
-2. **Desenha como fica a sua operação na WorkSales.** Você escolhe: levar do jeito que está ou melhorar com as boas práticas do Playbook de CRM. Ele entrega o de/para (para onde vai cada coisa), os funis e as etapas, o plano de campos, o plano de etiquetas, os motivos de perda, os times e a distribuição de leads.
-3. **Faz o setup da sua operação na WorkSales:** cria funis, etapas, campos, etiquetas, motivos de perda e times, e cadastra o que a WorkSales precisa saber da empresa (produtos com preço, público, tom de voz e regras de atendimento). Sempre com uma prévia e o seu "sim".
+1. **Entende a sua operação atual.** Conecta no CRM que você usa hoje, quando ele tem conexão, e lê só a estrutura: pipelines, etapas, campos, etiquetas, usuários e motivos de perda. Sem conexão, você mesmo passa essa estrutura, respondendo uma pergunta por vez. Registra tudo em documentos e planilhas numa pasta do seu computador.
+2. **Desenha como fica a sua operação na WorkSales.** Você escolhe: levar do jeito que está ou melhorar com as boas práticas do Playbook de CRM. Ele entrega o de/para (para onde vai cada coisa), as pipelines e as etapas, o plano de campos, o plano de etiquetas, os motivos de perda, os times e a distribuição de leads.
+3. **Faz o setup da sua operação na WorkSales:** cria pipelines, etapas, campos, etiquetas, motivos de perda e times, e cadastra o que a WorkSales precisa saber da empresa (produtos com preço, público, tom de voz e regras de atendimento). Sempre com uma prévia e o seu "sim".
 4. **Prepara as planilhas de carga para a importação:** contatos, oportunidades (os cards), etiquetas, campos e histórico de conversas, já limpos. Contatos e oportunidades só entram nessa etapa, depois do desenho aprovado. Você sobe aos poucos e ele confere cada lote.
 5. **Cuida do resto:** WhatsApp e canais, modelos de mensagem do WhatsApp, formulários, automações de chatbot e fluxos (ManyChat, n8n, Make) e agentes de IA, com base de conhecimento e instruções prontas para testar.
 6. **Vira a chave com você** e acompanha as primeiras semanas.
@@ -82,7 +82,7 @@ Veja na tabela da seção **"Como conectar o seu sistema antigo"**, mais abaixo,
 
 > **Nunca cole a chave na conversa.** Só na janela ou no campo dos passos 2 e 3.
 
-**Seu sistema não tem conexão** (Ploomes, Agendor, planilha...)? Pule este passo: na primeira conversa você passa a estrutura do sistema (funis, etapas, campos, etiquetas, quem usa e motivos de perda), uma pergunta por vez.
+**Seu sistema não tem conexão** (Ploomes, Agendor, planilha...)? Pule este passo: na primeira conversa você passa a estrutura do sistema (pipelines, etapas, campos, etiquetas, quem usa e motivos de perda), uma pergunta por vez.
 
 ## Passo 5 · Começar e testar
 
@@ -135,7 +135,7 @@ Primeiro, ache o seu sistema na tabela. Depois siga a coluna **O que fazer**.
 
 > Conectou um conector oficial no site do Claude? Ele aparece sozinho no aplicativo, na mesma conta. Nos sistemas com chave, gere a chave com um usuário **administrador** (esses sistemas não têm chave só de leitura): o assistente só lê. **Apague a chave depois da virada.**
 
-**Sem conexão:** na primeira conversa você passa a estrutura do sistema (funis, etapas de cada funil, campos, etiquetas, quem do time usa e motivos de perda), copiando da tela de configurações ou descrevendo. Não exporte contatos nem oportunidades (negócios) agora: o assistente pede isso só na etapa 5, depois do desenho aprovado. Se você já tem um export pronto, salve em `1_sistema_antigo`, sem editar; ele usa só a estrutura.
+**Sem conexão:** na primeira conversa você passa a estrutura do sistema (pipelines, etapas de cada pipeline, campos, etiquetas, quem do time usa e motivos de perda), copiando da tela de configurações ou descrevendo. Não exporte contatos nem oportunidades (negócios) agora: o assistente pede isso só na etapa 5, depois do desenho aprovado. Se você já tem um export pronto, salve em `1_sistema_antigo`, sem editar; ele usa só a estrutura.
 
 ## As 3 regras de ouro de segurança
 

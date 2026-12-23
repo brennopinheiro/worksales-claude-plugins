@@ -18,7 +18,7 @@ O plugin tem 17 skills: as da tabela abaixo, mais `worksales-migracao-orquestrad
 | D. Automações e chatbots | `worksales-migracao-fluxos-ia` | `fluxos_inventariados`, `fluxos_triados_4_baldes`, `rascunhos_fluxos_aprovados` |
 | E. Agentes de IA | `worksales-preparacao-base-conhecimento` + `worksales-geracao-prompt-agente` | `base_conhecimento_aprovada`, `contexto_proposto_aprovado`, `prompt_agente_aprovado`, `agente_playground_validado` |
 
-**Ordem dos dados:** até a estrutura nova estar aprovada (abas `pipelines`, `campos` e `tags`) e o de/para assinado, o assistente trabalha só com a estrutura do sistema antigo (funis, etapas, campos, etiquetas, usuários, motivos de perda e quantidades), lida pelo conector ou listada pelo cliente. Nunca peça exportação de contatos, oportunidades ou conversas antes disso: ela é pedida só na etapa 5, pela skill `worksales-higienizacao-carga`.
+**Ordem dos dados:** até a estrutura nova estar aprovada (abas `pipelines`, `campos` e `tags`) e o de/para assinado, o assistente trabalha só com a estrutura do sistema antigo (pipelines, etapas, campos, etiquetas, usuários, motivos de perda e quantidades), lida pelo conector ou listada pelo cliente. Nunca peça exportação de contatos, oportunidades ou conversas antes disso: ela é pedida só na etapa 5, pela skill `worksales-higienizacao-carga`.
 
 ## Caminho "manter como está" (importar como está)
 | Etapa que o cliente vê | Skill | Aprovação |

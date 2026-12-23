@@ -1,6 +1,6 @@
 ---
 name: worksales-origem-auditoria-depara
-description: 'Faz o raio-x da estrutura do CRM antigo (funis, etapas, campos, etiquetas, usuários e motivos de perda, já lidos no setup), mostra a sujeira de estrutura e decide, item por item, o que vai para a WorkSales, como se transforma e o que fica para trás. Use quando o cliente disser "o que eu faço com as colunas e tags antigas", "raio-x do sistema antigo", "vou migrar do HubSpot/RD/Pipedrive/ActiveCampaign/Kommo", ou depois que o desenho da casa nova foi aprovado.'
+description: 'Faz o raio-x da estrutura do CRM antigo (pipelines, etapas, campos, etiquetas, usuários e motivos de perda, já lidos no setup), mostra a sujeira de estrutura e decide, item por item, o que vai para a WorkSales, como se transforma e o que fica para trás. Use quando o cliente disser "o que eu faço com as colunas e tags antigas", "raio-x do sistema antigo", "vou migrar do HubSpot/RD/Pipedrive/ActiveCampaign/Kommo", ou depois que o desenho da casa nova foi aprovado.'
 ---
 
 # WorkSales Migração: Auditoria de Origem e De/Para (v1.0)
@@ -8,13 +8,15 @@ description: 'Faz o raio-x da estrutura do CRM antigo (funis, etapas, campos, et
 
 **Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: faça a pergunta da decisão exatamente como está em `worksales-migracao-orquestrador/references/decisao-de-caminho.md` (sem recomendar nenhuma opção), grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill é do caminho "reorganizar (de/para)": se `caminho` for `importar_como_esta`, não rode; diga que no caminho "manter como está" esta etapa não existe e indique abrir uma conversa nova nesta pasta com `/worksales-migracao:importacao-rapida`. Se o cliente quiser trocar de caminho, siga a seção "Mudar de caminho ou de ideia depois" de `worksales-nivelamento-processo`.
 
+**Confira a leitura antes do de/para:** abra a aba `inventario_origem` e confira se tem **cada etapa de cada pipeline em linha própria**, os campos de contato e de oportunidade e as etiquetas. Se faltar algo (por exemplo, só a contagem de etapas), não comece o de/para: com conexão, leia de novo as pipelines com as etapas, os campos e as etiquetas e regrave a aba, uma linha por etapa; sem conexão, peça ao cliente só o que falta, uma pergunta por vez. Diga em uma linha o que faltava e que já completou. Projeto de versão anterior com a pasta `1_sistema_antigo/leitura/` cheia de CSVs: passe o conteúdo deles para a aba (uma linha por item; as etapas, que esses arquivos não têm, leia de novo), diga ao cliente que a estrutura agora fica só na planilha e que a pasta `leitura` pode ser apagada por ele.
+
 ## Como conduzir a conversa
 **Onde estamos:** Etapa 3 · Fazer o de/para.
 
-**Abra assim:** "A leitura do seu sistema antigo já foi feita no começo. Agora vamos olhar a estrutura dele (funis, etapas, campos e etiquetas), sem mudar nada lá. Vou te mostrar o que está sujo na estrutura e, para cada coisa, propor um destino na casa nova: levar como está, transformar, juntar com outra, guardar fora ou descartar."
+**Abra assim:** "A leitura do seu sistema antigo já foi feita no começo. Agora vamos olhar a estrutura dele (pipelines, etapas, campos e etiquetas), sem mudar nada lá. Vou te mostrar o que está sujo na estrutura e, para cada coisa, propor um destino na casa nova: levar como está, transformar, juntar com outra, guardar fora ou descartar."
 
 **Pergunte, uma por vez:**
-1. (Só se `1_sistema_antigo/leitura/` estiver vazia.) Você consegue me passar a lista de funis e etapas, campos e etiquetas de hoje? Pode copiar da tela de configurações. Contatos e oportunidades ficam para depois, na importação.
+1. (Só se a aba `inventario_origem` estiver vazia.) Você consegue me passar a lista de pipelines e etapas, campos e etiquetas de hoje? Pode copiar da tela de configurações. Contatos e oportunidades ficam para depois, na importação.
 2. Quem do time usa esse sistema no dia a dia e pode me explicar o que significa cada coluna e tag estranha?
 3. Tem alguma informação que vocês consideram sagrada e não pode se perder?
 
@@ -25,10 +27,10 @@ description: 'Faz o raio-x da estrutura do CRM antigo (funis, etapas, campos, et
 - **Sujeira** (nesta etapa, só de estrutura): etapas de espera ("Aguardando", "Follow-up"), etiquetas que marcam estado em vez de marco, campos duplicados ou quase vazios. Duplicados e telefones são de outra etapa (5), com os dados.
 - **Anti-padrão**: um jeito de organizar que parece prático mas atrapalha (ex.: coluna "No-show").
 
-**Feche assim:** Resuma em números ("são 4 funis com 31 etapas, 46 campos e 23 tags; 23 tags viram 6 campos e 9 etiquetas") e peça a aprovação do mapa. Com o "sim", diga: "Esta parte acabou. Abra uma conversa nova nesta mesma pasta e mande `/worksales-migracao:montar`."
+**Feche assim:** Resuma em números ("são 4 pipelines com 31 etapas, 46 campos e 23 tags; 23 tags viram 6 campos e 9 etiquetas") e peça a aprovação do mapa. Com o "sim", diga: "Esta parte acabou. Abra uma conversa nova nesta mesma pasta e mande `/worksales-migracao:montar`."
 
 ### Regras de conversa (valem em toda a jornada)
-- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e peça para gerar outra chave e colocá-la no campo do plugin. Se não der, siga com a estrutura (funis, etapas, campos, etiquetas) passada pelo cliente; contatos, oportunidades e conversas só na etapa 5. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto.
+- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e peça para gerar outra chave e colocá-la no campo do plugin. Se não der, siga com a estrutura (pipelines, etapas, campos, etiquetas) passada pelo cliente; contatos, oportunidades e conversas só na etapa 5. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto.
 - Fale com o cliente em português simples, como um consultor paciente. Explique o porquê de cada passo em uma frase.
 - Faça uma pergunta por vez e dê um exemplo de resposta. Se a pessoa não souber, ofereça a opção mais comum e siga.
 - Nunca mostre nome de ferramenta, código interno ou nome de gate. Os comandos que o cliente digita (`/worksales-migracao:...`) podem e devem ser mostrados. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
@@ -46,12 +48,12 @@ Auditar a estrutura do CRM de origem (sem dados de pessoas), barrar mapeamentos 
 
 ## Pré-requisitos e entradas
 - Gate `planta_aprovada` fechado e pasta `3_documentos/planta_casa_nova/` completa.
-- A estrutura do CRM de origem em `1_sistema_antigo/leitura/` e na aba `inventario_origem` (pipelines, etapas, campos, tags, usuários, motivos de perda e quantidades), lida no setup pelo conector ou listada pelo cliente. Sem exportação de contatos, oportunidades ou conversas: ela só vem na etapa 5.
+- A estrutura do CRM de origem na aba `inventario_origem` (pipelines, etapas, campos, tags, usuários, motivos de perda e quantidades), lida no setup pelo conector ou listada pelo cliente. Sem exportação de contatos, oportunidades ou conversas: ela só vem na etapa 5.
 - Abas `pipelines`, `campos`, `tags`, `motivos_perda` e `times` da `controle_migracao.xlsx` preenchidas e aprovadas (`planta_aprovada`).
 - Entrevistas curtas com quem opera o CRM antigo para validar o significado real de colunas e tags.
 
 ## Passo a passo executável
-1. **Usar a leitura do setup:** a estrutura já está em `1_sistema_antigo/leitura/`. Só complete o que faltar, e só estrutura e contagens: se a origem for outra conta WorkSales, `crm_pipeline_read` e `worksales_painel_consultar` (`field_catalog_context`, `contact_tag_usage`); se for Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive com `origem_conexao` mostrando o sistema conectado, as ferramentas `origem_*` de estrutura (lista em `worksales-migracao-setup/references/origem-por-chave.md`), salvando o lido em `1_sistema_antigo/leitura/` como CSV datado. **Nunca use `origem_amostra`** nem ferramentas que leem contatos, oportunidades, notas ou conversas nesta etapa. Para outro CRM externo, use a lista que o cliente passou. Se a pasta estiver vazia, pergunte a estrutura (pergunta 1).
+1. **Usar a leitura do setup:** a estrutura já está na aba `inventario_origem`. Só complete o que faltar, e só estrutura e contagens: se a origem for outra conta WorkSales, `crm_pipeline_read` e `worksales_painel_consultar` (`field_catalog_context`, `contact_tag_usage`); se for Front, Kommo, Clint, Datacrazy, RD Station CRM ou Pipedrive com `origem_conexao` mostrando o sistema conectado, as ferramentas `origem_*` de estrutura (lista em `worksales-migracao-setup/references/origem-por-chave.md`), gravando o lido na mesma aba. **Nunca use `origem_amostra`** nem ferramentas que leem contatos, oportunidades, notas ou conversas nesta etapa. Para outro CRM externo, use a lista que o cliente passou. Se a aba estiver vazia, pergunte a estrutura (pergunta 1).
 2. **Preencher a aba `inventario_origem` da `controle_migracao.xlsx`:** listar todo objeto antigo com tipo, onde fica (`fica_no`: `Contato`, `Oportunidade`, `Empresa` ou `-`), pipeline onde aparece, volume, percentual de preenchimento e valores distintos. A WorkSales não tem cadastro de Empresa: o nome da empresa vira o campo de contato `company`, e o resto do que está em Empresa vira campo de contato ou é descartado. A sujeira desta etapa é de estrutura: etapas de espera, etiquetas de estado, campos duplicados ou quase vazios. Duplicados e telefones são tratados na etapa 5 (`worksales-higienizacao-carga`), com os dados exportados.
 3. **Passar cada objeto no teste rápido e no detector de anti-padrões** (ver `references/regras-anti-padroes-depara.md`):
    - Etapas "No-show", "Reagendou", "Follow-up", "Aguardando" -> viram evento, campo de contagem ou tarefa.

@@ -24,7 +24,6 @@ migracao_worksales/
   controle_migracao.xlsx        a planilha única do projeto (abas abaixo)
   estado_do_projeto.yaml        etapas e aprovações (uso do assistente)
   1_sistema_antigo/             o cliente salva aqui tudo o que baixou do sistema antigo, sem mexer
-    leitura/                    o que o assistente leu do sistema antigo (pelo conector ou pelos arquivos)
   2_importacao_worksales/       planilhas prontas para subir na WorkSales, na ordem dos números
     conferencia/                conflitos, consentimento e regras de duplicados (têm dados de pessoas)
   3_documentos/

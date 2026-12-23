@@ -17,7 +17,7 @@ Nenhuma outra skill do plugin começa sem este roteiro concluído (`estado_do_pr
 
 ### Regras de conversa (valem em toda a jornada)
 
-- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e peça para gerar outra chave e colocá-la no campo do plugin. Se não der, siga com a estrutura (funis, etapas, campos, etiquetas) passada pelo cliente; contatos, oportunidades e conversas só na etapa 5. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto. **Neste roteiro:** volte ao Passo 3 (gerar outra chave), não ao 4. Se a pasta ainda não existe, avise, peça para apagar a chave no sistema e siga do Passo 1.
+- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e peça para gerar outra chave e colocá-la no campo do plugin. Se não der, siga com a estrutura (pipelines, etapas, campos, etiquetas) passada pelo cliente; contatos, oportunidades e conversas só na etapa 5. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto. **Neste roteiro:** volte ao Passo 3 (gerar outra chave), não ao 4. Se a pasta ainda não existe, avise, peça para apagar a chave no sistema e siga do Passo 1.
 - Fale com o cliente em português simples, frases curtas, nunca em inglês. Explique o porquê de cada passo em uma frase.
 - Faça uma pergunta por vez e dê um exemplo de resposta. Se a pessoa não souber, ofereça a opção mais comum e siga.
 - Nunca mostre nome de ferramenta, código interno ou nome de gate. Os comandos que o cliente digita (`/worksales-migracao:...`) e os caminhos de pasta podem e devem ser mostrados.
@@ -84,27 +84,33 @@ Leia o contexto da conta WorkSales (só leitura).
 
 ### Passo 6 de 6 · Testar e guardar a fotografia do sistema antigo
 
-Só estrutura: funis, etapas, campos, etiquetas, usuários, motivos de perda e contagens. Nunca leia nem peça registros de pessoas (contatos, oportunidades, conversas) antes da etapa 5.
+Só estrutura: pipelines, etapas, campos, etiquetas, usuários, motivos de perda e contagens. Nunca leia nem peça registros de pessoas (contatos, oportunidades, conversas) antes da etapa 5.
 
 **Ramo com conexão** (chave no plugin ou conector oficial com login):
 
-1. Faça a leitura completa da estrutura, sem pedir licença a cada item (só lê): visão geral com contagens, funis e etapas, usuários e times, **campos personalizados de contato e de oportunidade (com % de preenchimento)**, **etiquetas (com quantos contatos e oportunidades usam)**, motivos de perda, canais, modelos de mensagem e produtos. Leia todas as páginas. Se uma leitura falhar, tente de novo uma vez e siga com as outras; anote o que faltou.
-2. Grave cada leitura em `1_sistema_antigo/leitura/` como CSV com a data no nome (`AAAA-MM-DD_campos.csv`, `_etiquetas.csv`, `_funis_etapas.csv`, `_usuarios.csv`, `_motivos_perda.csv`, `_canais.csv`, `_modelos_mensagem.csv`), sem nome, telefone ou e-mail de leads.
+1. Faça a leitura completa da estrutura, sem pedir licença a cada item (só lê): visão geral com contagens, pipelines e etapas, usuários e times, **campos personalizados de contato e de oportunidade (com % de preenchimento)**, **etiquetas (com quantos contatos e oportunidades usam)**, motivos de perda, canais, modelos de mensagem e produtos. Leia todas as páginas. Se uma leitura falhar, tente de novo uma vez e siga com as outras; anote o que faltou.
+2. Grave tudo **só na planilha** `controle_migracao.xlsx`, aba `inventario_origem` (veja "Nos dois ramos"). Não crie um arquivo por leitura: a planilha é o único lugar da estrutura do sistema antigo.
+3. **Pipeline não é funil.** As ferramentas de leitura de alguns sistemas chamam as pipelines de "funis" ou "painéis". Em arquivo, planilha e conversa, use sempre **pipeline** (e **etapa**). "Funil" é só o funil de marketing, antes da negociação (Playbook, cap. 3).
 
 **Ramo "estrutura passada pelo cliente"** (sistema sem conexão, ou chave que não funcionou depois de 2 tentativas):
 
-1. **Se o cliente já tem um export pronto** (por exemplo, de negócios), peça para salvar sem editar em `1_sistema_antigo/` e extraia dele só a estrutura: cabeçalhos (os campos), valores distintos de funil, etapa, responsável e motivo de perda, e contagens. Nunca copie nomes, telefones ou e-mails para outro arquivo nem para a conversa. Não peça export a quem não tem.
-2. **Senão, ou para completar**, pergunte uma por vez, com exemplo, dizendo que pode copiar da tela de configurações ou descrever: (1) quais funis existem; (2) as etapas de cada funil, na ordem; (3) os campos personalizados, dizendo se são do contato ou da oportunidade; (4) as etiquetas; (5) quem do time usa o sistema (nome, e-mail e papel); (6) os motivos de perda. "Não sei" vira lacuna 🟡 e você segue; lacuna não bloqueia.
-3. Grave o que recebeu em `1_sistema_antigo/leitura/` como CSV datado, igual ao ramo com conexão.
+1. **Se o cliente já tem um export pronto** (por exemplo, de negócios), peça para salvar sem editar em `1_sistema_antigo/` e extraia dele só a estrutura: cabeçalhos (os campos), valores distintos de pipeline, etapa, responsável e motivo de perda, e contagens. Nunca copie nomes, telefones ou e-mails para outro arquivo nem para a conversa. Não peça export a quem não tem.
+2. **Senão, ou para completar**, pergunte uma por vez, com exemplo, dizendo que pode copiar da tela de configurações ou descrever: (1) quais pipelines existem; (2) as etapas de cada pipeline, na ordem; (3) os campos personalizados, dizendo se são do contato ou da oportunidade; (4) as etiquetas; (5) quem do time usa o sistema (nome, e-mail e papel); (6) os motivos de perda. "Não sei" vira lacuna 🟡 e você segue; lacuna não bloqueia.
+3. Grave o que recebeu só na aba `inventario_origem`, igual ao ramo com conexão.
 
 **Nos dois ramos:**
 
-1. Preencha a aba `inventario_origem` da `controle_migracao.xlsx`: uma linha por funil, etapa, campo, etiqueta, motivo, canal e modelo, com volume (quando houver), preenchimento e observação. Se não der para editar o xlsx, grave `controle_migracao_inventario_origem.csv` na raiz da pasta e avise.
+1. Preencha a aba `inventario_origem` da `controle_migracao.xlsx`, sem dados de pessoas, **uma linha por item**, com `tipo` = `pipeline`, `etapa`, `campo`, `etiqueta`, `motivo_perda`, `usuario`, `time`, `canal`, `modelo_mensagem` ou `produto`:
+   - **pipeline:** nome, finalidade e se está arquivada em `observacao`, cards abertos e fechados em 12 meses em `volume`.
+   - **etapa:** uma linha **por etapa de cada pipeline**, nunca só a contagem: nome da etapa, a pipeline dela, `ordem` (como no sistema), `tipo_etapa`, cards abertos em `volume`.
+   - **campo:** `fica_no` (Contato, Oportunidade ou Empresa), pipelines onde aparece, `preenchimento_pct` e `valores_distintos` (opções).
+   - **etiqueta, motivo, usuário, time, canal, modelo, produto:** uma linha cada, com volume quando houver.
+   - `id_origem` sempre que a leitura trouxer. Se não der para editar o xlsx, grave `controle_migracao_inventario_origem.csv` na raiz da pasta, nas mesmas colunas, e avise.
 2. Responda com o semáforo, um item por linha:
    - 🟢 **Pasta:** `<caminho>`.
    - 🟢 **WorkSales:** conta X, função Y.
-   - 🟢 **Sistema antigo (com conexão):** li N contatos, N oportunidades, N funis, N campos e N etiquetas; está tudo na planilha.
-   - 🟢 ou 🟡 **Sistema antigo (sem conexão):** recebi a estrutura: N funis, N etapas, N campos, N etiquetas, N pessoas e N motivos de perda; as contagens de contatos e oportunidades ficam para a etapa 5. Em 🟡, diga cada lacuna.
+   - 🟢 **Sistema antigo (com conexão):** li N contatos, N oportunidades, N pipelines, N campos e N etiquetas; está tudo na planilha.
+   - 🟢 ou 🟡 **Sistema antigo (sem conexão):** recebi a estrutura: N pipelines, N etapas, N campos, N etiquetas, N pessoas e N motivos de perda; as contagens de contatos e oportunidades ficam para a etapa 5. Em 🟡, diga cada lacuna.
    - 🟡 quando falta um detalhe (diga exatamente o que ajustar, em um passo); 🔴 quando não conectou (diga o caminho mais simples ou o ramo "estrutura passada pelo cliente").
 3. Mostre onde abrir: "Abra a planilha `controle_migracao.xlsx`, aba **inventario_origem**, na pasta `<caminho>`."
 4. Registre no `estado_do_projeto.yaml` o gate `conexoes_testadas` (quem, data e, por sistema, `acesso_origem`: `chave no plugin`, `conector com login` ou `estrutura recebida`), marque a etapa 1 na aba `resumo` e atualize a seção da conversa de setup no `LEIA-ME.md`.
@@ -127,7 +133,7 @@ As regras completas estão na skill `worksales-playbook-crm`: `references/cap15-
 - Os passos feitos na ordem (6, ou 4 sem conexão), cada um confirmado pelo cliente.
 - Pasta `migracao_worksales` em Documentos, com `LEIA-ME.md`, `controle_migracao.xlsx`, `estado_do_projeto.yaml` e as subpastas do mapa, e a conversa aberta dentro dela (ou a saída das 2 tentativas registrada).
 - Semáforo entregue com pasta, WorkSales e sistema antigo.
-- Estrutura do sistema antigo gravada em `1_sistema_antigo/leitura/` e na aba `inventario_origem`: lida pelo conector (campos de contato e de oportunidade, etiquetas, funis e etapas, usuários, motivos, canais, modelos) ou recebida do cliente (`conexoes_testadas` com `acesso_origem: estrutura recebida`, lacunas em 🟡).
+- Estrutura do sistema antigo gravada na aba `inventario_origem` (uma linha por etapa): lida pelo conector (campos de contato e de oportunidade, etiquetas, pipelines e etapas, usuários, motivos, canais, modelos) ou recebida do cliente (`conexoes_testadas` com `acesso_origem: estrutura recebida`, lacunas em 🟡).
 - Nenhuma chave ou senha passou pelo chat nem foi gravada em arquivo. Nenhum registro de pessoa lido ou pedido.
 
 ## Próxima skill recomendada

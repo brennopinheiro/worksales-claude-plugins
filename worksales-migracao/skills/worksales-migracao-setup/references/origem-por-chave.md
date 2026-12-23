@@ -41,7 +41,7 @@ As ferramentas têm o mesmo nome e o mesmo formato em todos os sistemas (envelop
 | --- | --- |
 | Visão geral, contagens e o que o sistema tem ou não | `origem_resumo` |
 | Usuários e times | `origem_usuarios`, `origem_times` |
-| Funis com etapas, volumes e etapas paradas | `origem_pipelines` |
+| Pipelines com etapas, volumes e etapas paradas | `origem_pipelines` |
 | Campos personalizados, com preenchimento | `origem_campos` |
 | Etiquetas | `origem_tags` |
 | Motivos de perda | `origem_motivos_perda` |
@@ -53,8 +53,11 @@ As ferramentas têm o mesmo nome e o mesmo formato em todos os sistemas (envelop
 
 ## Regras
 - Leia paginado. Respeite `proxima_pagina` e os avisos de limite.
-- Front: contato não tem dono (o dono vem da carteira); não há produto nem empresa; funis `MANAGEMENT` são de atendimento.
-- **Front: painéis "Minhas tarefas" ficam fora.** São listas pessoais, uma por usuário, não funis. Não entram no de/para, nas planilhas nem no total de funis mostrado ao cliente; diga só quantos ficaram de fora.
-- Kommo: as etapas 142 (ganho) e 143 (perdido) existem em todo funil; não as conte como etapas de trabalho.
-- Salve o que leu em `1_sistema_antigo/leitura/` como CSV datado, igual a um export, para o de/para e as planilhas de importação.
+- Front: contato não tem dono (o dono vem da carteira); não há produto nem empresa; pipelines `MANAGEMENT` são de atendimento.
+- **Front: painéis "Minhas tarefas" ficam fora.** São listas pessoais, uma por usuário, não pipelines. Não entram no de/para, nas planilhas nem no total de pipelines mostrado ao cliente; diga só quantos ficaram de fora.
+- Kommo: as etapas 142 (ganho) e 143 (perdido) existem em todo pipeline; não as conte como etapas de trabalho.
+- Grave o que leu só na aba `inventario_origem` da `controle_migracao.xlsx`, uma linha por item (cada etapa em linha própria), para o de/para e as planilhas de importação. Não crie um CSV por leitura.
 - Kommo e Datacrazy também têm conector oficial próprio (Kommo: Automações e IA › Conexões de IA, que não pode ser desativado depois; Datacrazy: Configurações › Servidor MCP). Para a migração, use o conector do plugin: um caminho só e só leitura.
+
+
+**Termos:** a leitura de alguns sistemas devolve as pipelines como "funis" ou "painéis". Ao gravar e ao falar com o cliente, é sempre **pipeline**, com as etapas em linhas próprias (uma por etapa).

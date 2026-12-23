@@ -8,6 +8,8 @@ description: 'Caminho "manter como está": leva a operação do cliente para a W
 
 **Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: faça a pergunta da decisão exatamente como está em `worksales-migracao-orquestrador/references/decisao-de-caminho.md` (sem recomendar nenhuma opção), grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill é do caminho "manter como está": se `caminho` for `completo`, não rode; indique a conversa da etapa em que o projeto está (veja `onde_parou`).
 
+**Confira a leitura antes do de/para:** abra a aba `inventario_origem` e confira se tem **cada etapa de cada pipeline em linha própria**, os campos de contato e de oportunidade e as etiquetas. Se faltar algo (por exemplo, só a contagem de etapas), não comece o de/para: com conexão, leia de novo as pipelines com as etapas, os campos e as etiquetas e regrave a aba, uma linha por etapa; sem conexão, peça ao cliente só o que falta, uma pergunta por vez. Diga em uma linha o que faltava e que já completou. Projeto de versão anterior com a pasta `1_sistema_antigo/leitura/` cheia de CSVs: passe o conteúdo deles para a aba (uma linha por item; as etapas, que esses arquivos não têm, leia de novo), diga ao cliente que a estrutura agora fica só na planilha e que a pasta `leitura` pode ser apagada por ele.
+
 ## Como conduzir a conversa
 **Onde estamos:** Caminho "manter como está" · Importar como está. Mapa deste caminho (marque a etapa atual com ▶ e as concluídas com ✓):
 ```
@@ -21,7 +23,7 @@ description: 'Caminho "manter como está": leva a operação do cliente para a W
 **Abra assim:** "Combinado: vamos levar sua operação do jeito que ela está hoje. Os mesmos pipelines, etapas, campos e tags, com os mesmos nomes. Eu só arrumo o mínimo para a importação funcionar e preparo as planilhas para você subir. Melhorar a estrutura fica para depois, quando você quiser."
 
 **Pergunte, uma por vez:**
-1. (Só se o sistema não tiver conector.) Você consegue me passar a lista de funis e etapas, campos e etiquetas de hoje? Pode copiar da tela de configurações. Contatos e negócios eu peço depois, quando a estrutura estiver montada.
+1. (Só se o sistema não tiver conector.) Você consegue me passar a lista de pipelines e etapas, campos e etiquetas de hoje? Pode copiar da tela de configurações. Contatos e negócios eu peço depois, quando a estrutura estiver montada.
 2. Os nomes ficam exatamente iguais aos de hoje? (O padrão é sim. Se quiser corrigir só um erro de digitação, me diga qual.)
 3. Cada responsável de hoje já tem usuário na WorkSales, com o mesmo e-mail? (Sem isso, os contatos e oportunidades dele entram sem dono.)
 4. As conversas antigas existem onde, de fato: no sistema antigo, só no WhatsApp do celular ou no provedor do WhatsApp? E elas vêm para a WorkSales, ficam guardadas fora ou ficam para trás?
@@ -33,7 +35,7 @@ description: 'Caminho "manter como está": leva a operação do cliente para a W
 **Feche assim:** Depois de cada lote, diga o que entrou, o que ficou de fora e por quê, em números, e qual é o próximo lote. No fim, diga que o caminho "reorganizar (de/para)" do Playbook continua disponível quando quiserem melhorar.
 
 ### Regras de conversa (valem em toda a jornada)
-- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e peça para gerar outra chave e colocá-la no campo do plugin. Se não der, siga com a estrutura (funis, etapas, campos, etiquetas) passada pelo cliente; contatos, oportunidades e conversas só na etapa 5. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto.
+- **Chave, token ou senha nunca passam pelo chat.** Se o cliente colar uma, não use nem teste: avise que ela ficou exposta, peça para revogar e gerar outra, e peça para gerar outra chave e colocá-la no campo do plugin. Se não der, siga com a estrutura (pipelines, etapas, campos, etiquetas) passada pelo cliente; contatos, oportunidades e conversas só na etapa 5. A chave do sistema antigo entra só no campo do plugin (`/plugin configure worksales-migracao@worksales`), nunca no chat nem em arquivo do projeto.
 - Fale com o cliente em português simples, como um consultor paciente. Explique o porquê de cada passo em uma frase.
 - Faça uma pergunta por vez e dê um exemplo de resposta. Se a pessoa não souber, ofereça a opção mais comum e siga.
 - Nunca mostre nome de ferramenta, código interno ou nome de gate. Os comandos que o cliente digita (`/worksales-migracao:...`) podem e devem ser mostrados. Fale do efeito: "vou ler seus pipelines", "salvei o desenho na pasta do projeto".
