@@ -28,6 +28,7 @@ migracao_worksales/
     conferencia/                conflitos, consentimento e regras de duplicados (têm dados de pessoas)
   3_documentos/
     contexto_empresa/           ficha da empresa, fontes e discovery
+    raio_x/                     resumo visual do sistema antigo (raio_x.html), só contagens
     planta_casa_nova/           desenho da operação na WorkSales
     base_conhecimento/          bruto/, extraido/, final/ e a triagem
     agentes_ia/                 uma subpasta por agente (prompt, comportamento, testes)

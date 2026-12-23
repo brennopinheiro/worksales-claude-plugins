@@ -30,6 +30,11 @@ Leia os arquivos em `1_sistema_antigo/` e compare com as abas `de_para`, `campos
 8. **Motivos de perda:** todo motivo usado tem destino na aba `motivos_perda`.
 9. **Responsáveis e carteiras:** todo responsável e toda carteira usados nos dados estão na aba `times`. Responsável que não está mais na empresa: pergunte para quem vão as oportunidades dele.
 10. **Contatos sem oportunidade e oportunidades sem contato:** só as contagens, para o cliente saber o que vai entrar.
+11. **Caminho dos contatos entre pipelines** (se a auditoria já mostrou o mapa pelo conector, aqui só confirme com todos os registros): para cada contato com oportunidades em mais de um pipeline, ordene as oportunidades pela data de criação e conte as passagens de um pipeline para outro (ex.: "1 Funil Vendas → 4 Acomp +3 Meses: 120 contatos"). Para cada passagem, diga:
+    - em quantas a oportunidade anterior já estava fechada (ganha ou perdida) quando a nova foi criada, e em quantas as duas ficaram abertas ao mesmo tempo (duplicidade);
+    - o motivo de perda mais comum da anterior, quando houver (ex.: "Movido para +3 meses");
+    - o tempo médio entre uma e outra.
+    Mostre ao cliente as passagens com mais contatos (até 10) e pergunte se esse caminho é de propósito. Isso ajuda a decidir se na WorkSales a passagem vira uma automação (perdeu com tal motivo, cria oportunidade no outro pipeline), se os dois pipelines viram um só ou se as duplicadas abertas precisam ser fechadas antes de importar. No caminho "manter como está", só mostre e anote: não proponha juntar pipelines. Grave só as contagens em `4_registros/caminho_entre_pipelines.md`, sem dados de pessoas.
 
 ## Como mostrar e gravar
 
@@ -37,6 +42,8 @@ Leia os arquivos em `1_sistema_antigo/` e compare com as abas `de_para`, `campos
 - Cada decisão atualiza a aba da planilha certa (`de_para`, `campos`, `tags`, `motivos_perda` ou `times`). Na `de_para`, anote em `regra_transformacao` "conferido com os dados em <data>".
 - Na planilha de controle, só contagens. A lista de registros com problema (com nome, telefone ou e-mail) fica em `2_importacao_worksales/conferencia/conferencia_depara.csv`.
 - No fim, peça um "sim" para o de/para conferido e grave o gate `depara_conferido_com_dados` (quem, data e um resumo: quantos pontos, quantos resolvidos).
+
+No fim, atualize o resumo visual (`references/relatorio-html.md`) com uma seção "Conferência com os dados" e os números completos.
 
 ## Depois
 
