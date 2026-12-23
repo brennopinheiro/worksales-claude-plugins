@@ -70,7 +70,7 @@ Conduzir projetos de nivelamento e migração de clientes na WorkSales do iníci
 
 - Nome do cliente, CRM de origem e conta WorkSales de destino (vêm do setup).
 - Dono da migração e aprovadores (negócio, LGPD/consentimento e dia da virada).
-- Caminho: completo ou rápido.
+- Decisão: manter a operação como está ou reorganizar antes de importar (de/para).
 - Ferramentas externas em uso (formulários, ManyChat, n8n/Make, chatbots, origem do número de WhatsApp): só registradas no setup; cada uma é tratada na sua frente.
 
 ## Passo a passo executável
@@ -85,6 +85,7 @@ Conduzir projetos de nivelamento e migração de clientes na WorkSales do iníci
 
 ## Regras invioláveis
 
+- **Decisão gravada é do cliente.** Nunca sugira trocar de caminho nem use os números da origem (quantidade de etiquetas, pipelines, negócios) para dizer que a outra opção vale mais. Regra completa em `worksales-migracao-orquestrador/references/decisao-de-caminho.md`.
 - Leitura é livre; esta skill **nunca chama nenhuma ferramenta de escrita** na WorkSales.
 - Nunca avançar para de/para sem `planta_aprovada`, nem para carga sem `depara_assinado` e `regras_limpeza_aprovadas`, nem para publicação de automações sem `templates_whatsapp_aprovados`.
 - Artefato em arquivo é o contrato entre etapas; nunca depender só do histórico do chat.

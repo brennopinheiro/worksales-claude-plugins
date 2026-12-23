@@ -44,7 +44,7 @@ Os modelos ficam em `assets/modelos-importacao/` desta skill. **Gere sempre com 
 - Em campos, `entidade` = `contato` ou `oportunidade`; listas em `opcoes`, `pipelines`, `etapas` e `obrigatorio_em` separadas por `; ` dentro da mesma célula.
 - **Identidade:** mantenha os mesmos `external_id` da origem em todas as planilhas relacionadas. É o que liga a oportunidade e a conversa ao contato certo.
 - Campo personalizado sem coluna no modelo: acrescente uma coluna com o nome do campo no fim do arquivo e avise o cliente que ela é ligada ao campo no passo **Mapeamento** da tela. Confira no teste pequeno antes do piloto. A coluna extra vale **só para campo personalizado**.
-- Motivo de perda e etiquetas de oportunidade: o modelo de oportunidades não tem coluna para eles. Não prometa que entram (a confirmar com o time WorkSales).
+- Motivo de perda e etiquetas de oportunidade: o modelo de oportunidades não tem coluna para eles. Não prometa que entram nem diga que você vai confirmar: diga ao cliente que isso ainda está em aberto e que ele pode perguntar ao time WorkSales.
 - Linhas repetidas pelo mesmo e-mail ou telefone dentro do mesmo arquivo são puladas. Deduplique antes.
 
 **Nome, pasta e divisão dos arquivos**

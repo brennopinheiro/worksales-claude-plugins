@@ -102,8 +102,8 @@ Só estrutura: pipelines, etapas, campos, etiquetas, usuários, motivos de perda
 
 1. Preencha a aba `inventario_origem` da `controle_migracao.xlsx`, sem dados de pessoas, **uma linha por item**, com `tipo` = `pipeline`, `etapa`, `campo`, `etiqueta`, `motivo_perda`, `usuario`, `time`, `canal`, `modelo_mensagem` ou `produto`:
    - **pipeline:** nome, finalidade e se está arquivada em `observacao`, cards abertos e fechados em 12 meses em `volume`.
-   - **etapa:** uma linha **por etapa de cada pipeline**, nunca só a contagem: nome da etapa, a pipeline dela, `ordem` (como no sistema), `tipo_etapa`, cards abertos em `volume`.
-   - **campo:** `fica_no` (Contato, Oportunidade ou Empresa), pipelines onde aparece, `preenchimento_pct` e `valores_distintos` (opções).
+   - **etapa:** uma linha **por etapa de cada pipeline**, nunca só a contagem: nome da etapa, a pipeline dela, `ordem` (como no sistema), cards abertos em `volume` e `tipo_etapa` só com `aberta`, `ganho` ou `perdido` (etapa comum, de entrada ou "normal" é `aberta`; etapa final de venda/ganho é `ganho`; etapa final de perda é `perdido`; na dúvida, `aberta` e anote em `observacao`).
+   - **campo:** uma linha por campo, os personalizados **e os nativos** que a leitura trouxer (UTMs, origem do cadastro, valor, responsável, vencimento, motivo de perda), com `fica_no` (Contato, Oportunidade ou Empresa), pipelines onde aparece e `preenchimento_pct`. Em `valores_distintos`, escreva os valores usados com a quantidade de cada um (`Iniciante (120); Avançado (40)`) e, se for campo de lista, as opções. Quando a leitura disser que um campo de texto se comporta como lista (`sugestao_tipo`), anote em `observacao`: "texto hoje, parece lista: <motivo>". Nunca escreva valores de e-mail, telefone ou nome de pessoa.
    - **etiqueta, motivo, usuário, time, canal, modelo, produto:** uma linha cada, com volume quando houver.
    - `id_origem` sempre que a leitura trouxer. Se não der para editar o xlsx, grave `controle_migracao_inventario_origem.csv` na raiz da pasta, nas mesmas colunas, e avise.
 2. Responda com o semáforo, um item por linha:

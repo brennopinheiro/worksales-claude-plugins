@@ -87,4 +87,4 @@ No fim de cada etapa, lembre o cliente de atualizar a `controle_migracao.xlsx` n
 
 ## `LEIA-ME.md`
 
-Modelo em `assets/pasta-projeto/LEIA-ME.md`. Tem uma seção por conversa; cada conversa atualiza só a sua (onde parou e próximo passo), relendo o arquivo na hora. O caminho escolhido (completo ou rápido) fica no topo.
+Modelo em `assets/pasta-projeto/LEIA-ME.md`. Tem uma seção por conversa; cada conversa atualiza só a sua (onde parou e próximo passo), relendo o arquivo na hora. O caminho escolhido (manter como está ou reorganizar (de/para)) fica no topo.

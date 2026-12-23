@@ -2,7 +2,7 @@
 
 Esta pasta guarda tudo da sua migração. O assistente cria e atualiza os arquivos; você confere e aprova.
 
-**Caminho escolhido:** (a definir no fim do setup: completo ou rápido)
+**Decisão:** (a definir no fim do setup: manter a operação como está ou reorganizar antes de importar, com de/para)
 
 ## Onde cada conversa parou
 

@@ -8,7 +8,9 @@ description: 'Caminho "manter como está": leva a operação do cliente para a W
 
 **Caminho escolhido (leia antes de tudo):** leia `caminho` no `estado_do_projeto.yaml`. Se estiver vazio, não siga: faça a pergunta da decisão exatamente como está em `worksales-migracao-orquestrador/references/decisao-de-caminho.md` (sem recomendar nenhuma opção), grave a resposta em `caminho` (`completo` ou `importar_como_esta`) e anote no `LEIA-ME.md`. Nunca force o de/para. Esta skill é do caminho "manter como está": se `caminho` for `completo`, não rode; indique a conversa da etapa em que o projeto está (veja `onde_parou`).
 
-**Confira a leitura antes do de/para:** abra a aba `inventario_origem` e confira se tem **cada etapa de cada pipeline em linha própria**, os campos de contato e de oportunidade e as etiquetas. Se faltar algo (por exemplo, só a contagem de etapas), não comece o de/para: com conexão, leia de novo as pipelines com as etapas, os campos e as etiquetas e regrave a aba, uma linha por etapa; sem conexão, peça ao cliente só o que falta, uma pergunta por vez. Diga em uma linha o que faltava e que já completou. Projeto de versão anterior com a pasta `1_sistema_antigo/leitura/` cheia de CSVs: passe o conteúdo deles para a aba (uma linha por item; as etapas, que esses arquivos não têm, leia de novo), diga ao cliente que a estrutura agora fica só na planilha e que a pasta `leitura` pode ser apagada por ele.
+**Confira a leitura antes do de/para:** abra a aba `inventario_origem` e confira se tem **cada etapa de cada pipeline em linha própria**, os campos de contato e de oportunidade (os personalizados e os nativos, como UTMs, origem, valor e responsável) **com os valores usados em `valores_distintos`**, e as etiquetas. Se faltar algo (por exemplo, só a contagem de etapas, ou campos sem os valores), não comece o de/para: com conexão, leia de novo as pipelines com as etapas, os campos e as etiquetas e regrave a aba, uma linha por etapa; sem conexão, peça ao cliente só o que falta, uma pergunta por vez. Diga em uma linha o que faltava e que já completou. Projeto de versão anterior com a pasta `1_sistema_antigo/leitura/` cheia de CSVs: passe o conteúdo deles para a aba (uma linha por item; as etapas, que esses arquivos não têm, leia de novo), diga ao cliente que a estrutura agora fica só na planilha e que a pasta `leitura` pode ser apagada por ele.
+
+**Campos de texto que são listas:** quando a aba `inventario_origem` (ou a leitura) mostrar um campo de texto com poucos valores que se repetem ("texto hoje, parece lista"), por exemplo o que chega de um seletor de outra plataforma por webhook, proponha criar na WorkSales um campo de **lista** com essas opções (as grafias diferentes do mesmo valor viram uma opção só, e o de/para dos valores fica na aba `de_para`). Vale nos dois caminhos, porque não muda a operação, só guarda o dado do jeito certo. Mostre as opções com a quantidade de cada uma e peça o ok do cliente.
 
 ## Como conduzir a conversa
 **Onde estamos:** Caminho "manter como está" · Importar como está. Mapa deste caminho (marque a etapa atual com ▶ e as concluídas com ✓):
@@ -60,7 +62,7 @@ Levar a operação atual para a WorkSales sem nivelar pelo método do Playbook. 
 - Quem pediu para não receber mensagens fica numa lista à parte, protegida. Como ela é aplicada na WorkSales está (a confirmar com o time WorkSales). Nunca descartar, nunca virar etiqueta comum.
 - O código de cada registro no sistema antigo é preservado, para ligar contato, negócio e conversa.
 
-**Dicas, sem travar:** se notar algo que o Playbook mudaria (uma pipeline por produto, tag duplicando etapa, campo de texto livre com muitas grafias), mencione no máximo 3 pontos, em uma linha cada, como sugestão para depois. Não insista e siga o caminho "manter como está".
+**Dicas, sem travar:** se notar algo que o Playbook mudaria (uma pipeline por produto, tag duplicando etapa, campo de texto livre com muitas grafias), mencione no máximo 3 pontos, em uma linha cada, como sugestão para depois, sem citar o outro caminho nem sugerir trocar. Não insista e siga o caminho "manter como está".
 
 ## Passo a passo executável
 1. **Conexões:** se ainda não foram testadas, chame `worksales-migracao-setup`. Confira que o `estado_do_projeto.yaml` tem `caminho: importar_como_esta`.
@@ -82,6 +84,7 @@ Levar a operação atual para a WorkSales sem nivelar pelo método do Playbook. 
 12. **Fim do caminho "manter como está" nesta conversa:** não conduza a virada aqui. Diga: "Esta parte acabou. Abra uma conversa nova nesta mesma pasta e mande `/worksales-migracao:virada`." O delta do Dia D acontece lá.
 
 ## Regras invioláveis
+- **Decisão gravada é do cliente.** Nunca sugira trocar de caminho nem use os números da origem (quantidade de etiquetas, pipelines, negócios) para dizer que a outra opção vale mais. Regra completa em `worksales-migracao-orquestrador/references/decisao-de-caminho.md`.
 - **A importação de dados é do cliente, pela tela de importação. Nunca importar dados pelo MCP** (`crm_import_contacts_start` ou escrita do painel `crm_import`).
 - **Nunca chamar `worksales_confirmar` ou `worksales_painel_confirmar` sem aprovação explícita daquela prévia.**
 - Não redesenhar a estrutura por conta própria: neste caminho, o cliente manda nos nomes.
