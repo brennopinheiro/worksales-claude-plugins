@@ -47,6 +47,6 @@ Blocos (todos aceitam `titulo` e `sub`):
 6. **Chatbots** (`automacao`): na Front, grupo com "De atendimento" e "De automação" (uma seção cada: cartões total, publicados, em rascunho, e a tabela nome, publicado, canais, time padrão, alterado em e "No sistema antigo" com `{texto: "Abrir", link}` = endereço da conta + `caminho_na_tela`, quando o cliente já informou o endereço). Nos outros sistemas, uma seção só, "Chatbots", com a lista que o cliente passou.
 7. **Canais** (`canais`): cartões por tipo e a tabela de todos os números e contas (canal, número, tipo, parceiro, ativo, times, modelos aprovados), de `origem_canais`.
 8. **Time e carteiras** (`pessoas`): times com quantas pessoas, pessoas com perfil e times, carteiras.
-9. **Conferência com os dados** (quando houver) e **Para decidir** (`decidir`): `notas` com `decidir: true`.
+9. **Conferência com os dados** (quando houver) e **Para decidir** (`decidir`): `notas` com `decidir: true`. Perda automática por inatividade, quando houver, vira uma nota com o prazo de hoje, os pipelines e a pergunta da configuração de inatividade do pipeline (nunca "automação a recriar").
 
 Textos curtos, na linguagem do cliente: "pipeline", "etapa", "oportunidade"; nunca "funil" como nome de objeto. Números como número (`1377`), não texto: a página formata em português.

@@ -19,6 +19,8 @@
 3. Em empate, registro atualizado mais recentemente ganha.
 4. Conflito de significado (ex.: donos diferentes em oportunidades abertas) vai para `2_importacao_worksales/conferencia/conflitos.csv` com decisão humana.
 
+**Motivo de perda:** o modelo de oportunidades não tem coluna de motivo de perda. Siga a escolha do cliente anotada no de/para (só no arquivo exportado, ou um campo de lista na oportunidade); nunca crie esse campo sem o ok dele.
+
 **Mapa de merge:** cada perdedor vira uma linha em `2_importacao_worksales/conferencia/mapa_merge.csv` (`external_id_perdedor;external_id_sobrevivente;chave;motivo`). Antes de dividir em partes, troque o `contact_external_id` dos arquivos 04 e 05 pelo id do sobrevivente e confira que nenhuma linha aponta para um perdedor.
 
 **Opt-out:** fica em `2_importacao_worksales/conferencia/consentimento.csv`. O modelo de contatos não tem coluna para isso; como aplicar na WorkSales está (a confirmar com o time WorkSales). Nunca vira tag comum e nunca é gravado em lote pelo assistente.
