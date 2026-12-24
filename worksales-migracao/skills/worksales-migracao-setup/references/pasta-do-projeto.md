@@ -75,6 +75,7 @@ Cada conversa grava só a sua aba, abrindo o arquivo de novo na hora. Se o ambie
    - `04_oportunidades_parte01.csv`…
    - `05_conversas_parte01.csv`…
    - `06_delta_<tipo>.csv` no Dia D, depois do go
+   - contatos e oportunidades podem sair em `.json` com os mesmos nomes, quando a importação da conta aceitar (`worksales-higienizacao-carga/references/formato-json.md`)
    - `00_teste_<tipo>.csv` para o teste pequeno e `piloto_<tipo>.csv` para o piloto, tirados das partes finais (as partes saem sem os `external_id` já usados neles).
    - Sem Empresas nem Tarefas como lote (não têm modelo).
 3. **Dividir:** corte cada parte no que vier primeiro, **19.000 linhas ou 9,5 MB**, medido no arquivo final (com aspas e cabeçalho); nunca mais de **19.950** linhas nem 10 MB (limite da tela: 20 mil linhas e 10 MB). Cabeçalho repetido em todas as partes. Contatos de uma oportunidade sempre entram antes dela. Diga ao cliente quantas subidas são; se o histórico de conversas for gigante, ofereça deixar as conversas antigas fora, guardadas no backup.

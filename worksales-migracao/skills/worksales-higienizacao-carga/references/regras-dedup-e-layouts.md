@@ -36,6 +36,8 @@ Os modelos ficam em `assets/modelos-importacao/` desta skill. **Gere sempre com 
 | `modelo-deals.csv` | Oportunidades | `source_pipeline;source_stage;status;owner_source;external_id;contact_external_id;contact_phone;title;amount;currency;created_at;closed_at` |
 | `modelo-messages.csv` | Conversas | `external_id;contact_external_id;contact_phone;conversation_external_id;deal_external_id;body;direction;sent_at;sender_name` |
 
+Contatos e oportunidades também podem sair em JSON (`modelo-contacts.json` e `modelo-deals.json`), quando a importação da conta aceitar: regras em `references/formato-json.md`. O resto desta página vale para os dois formatos, salvo o que é só de planilha (separador, aspas, aba Importar, coluna extra e Mapeamento).
+
 **Formato do arquivo**
 - CSV em UTF-8, separador **ponto e vírgula** (`;`), todos os valores entre aspas duplas, uma linha de cabeçalho. Vazio é `""`.
 - Se entregar em Excel (.xlsx), os dados vão numa aba chamada **Importar**; só essa aba é selecionada na tela.

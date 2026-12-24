@@ -1,0 +1,72 @@
+[
+  {
+    "_instrucoes": {
+      "como_usar": "O primeiro objeto só explica o arquivo e é ignorado. Cada objeto seguinte é uma oportunidade: copie o exemplo, troque os valores e apague o que não usar. Importe os contatos antes e use o mesmo ID de origem em contact_external_id.",
+      "tags": "Lista de nomes. Vão para o contato: oportunidade não tem tag própria.",
+      "internal_note": {
+        "formato": "Lista de notas. Só o texto é obrigatório.",
+        "texto": "O que está escrito na nota.",
+        "data_criacao": "AAAA-MM-DD (pode ter hora). Vazio = data da importação.",
+        "autor": "E-mail de alguém do time. Vazio = sem autor. Se não for do time, o nome fica escrito no fim da nota."
+      },
+      "pipelines": [
+        {
+          "pipeline": "Nome do seu pipeline",
+          "stages": [
+            "Nome da sua etapa",
+            "Ganho",
+            "Perdido"
+          ]
+        }
+      ],
+      "tags_existentes": [
+        "Cliente"
+      ],
+      "campos_existentes": [
+        {
+          "nome": "Origem",
+          "de": "oportunidade",
+          "tipo": "text"
+        },
+        {
+          "nome": "Plano",
+          "de": "contato",
+          "tipo": "text"
+        }
+      ]
+    }
+  },
+  {
+    "source_pipeline": "Nome do seu pipeline",
+    "source_stage": "Nome da sua etapa",
+    "status": "open",
+    "owner_source": "",
+    "external_id": "negocio_001",
+    "contact_external_id": "contato_001",
+    "contact_phone": "",
+    "title": "Negócio de exemplo",
+    "amount": "1500.00",
+    "currency": "BRL",
+    "created_at": "",
+    "closed_at": "",
+    "tags": [
+      "Cliente"
+    ],
+    "internal_note": [
+      {
+        "texto": "Proposta enviada por e-mail",
+        "data_criacao": "2026-03-15",
+        "autor": "pessoa@suaempresa.com"
+      },
+      {
+        "texto": "Aguardando aprovação do sócio",
+        "data_criacao": "",
+        "autor": ""
+      }
+    ],
+    "campos_personalizados": {
+      "Origem": "Texto de exemplo",
+      "Plano": "Texto de exemplo"
+    }
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "_instrucoes": {
+      "como_usar": "O primeiro objeto só explica o arquivo e é ignorado. Cada objeto seguinte é um contato: copie o exemplo, troque os valores e apague o que não usar.",
+      "instagram": "Usuário (@perfil) ou link do perfil. Vazio não muda nada.",
+      "opt_out": "1 = não contatar; 0 ou vazio não muda nada.",
+      "tags": "Lista de nomes. Tag que não existe é criada.",
+      "internal_note": {
+        "formato": "Lista de notas. Só o texto é obrigatório.",
+        "texto": "O que está escrito na nota.",
+        "data_criacao": "AAAA-MM-DD (pode ter hora). Vazio = data da importação.",
+        "autor": "E-mail de alguém do time. Vazio = sem autor. Se não for do time, o nome fica escrito no fim da nota."
+      },
+      "tags_existentes": [
+        "Cliente"
+      ],
+      "campos_existentes": [
+        {
+          "nome": "Plano",
+          "tipo": "text"
+        }
+      ]
+    }
+  },
+  {
+    "external_id": "contato_001",
+    "full_name": "Contato de exemplo",
+    "email": "contato@example.test",
+    "phone_e164": "",
+    "instagram": "@perfil_exemplo",
+    "company": "Empresa de exemplo",
+    "owner_email": "pessoa@suaempresa.com",
+    "created_at": "2026-01-01T10:00:00-03:00",
+    "tags": [
+      "Cliente",
+      "VIP"
+    ],
+    "opt_out": 0,
+    "internal_note": [
+      {
+        "texto": "Cliente pediu retorno sobre a proposta",
+        "data_criacao": "2026-03-15",
+        "autor": "pessoa@suaempresa.com"
+      },
+      {
+        "texto": "Prefere falar pela manhã",
+        "data_criacao": "",
+        "autor": ""
+      }
+    ],
+    "campos_personalizados": {
+      "Plano": "Texto de exemplo"
+    }
+  }
+]
