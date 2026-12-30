@@ -1,0 +1,39 @@
+[
+  {
+    "_instrucoes": {
+      "como_usar": "O primeiro objeto só explica o arquivo e é ignorado. Cada objeto seguinte é uma mensagem de texto; anexos não são transferidos. O canal é escolhido na tela. Importe os contatos antes.",
+      "external_id": "ID da mensagem na origem. Obrigatório e único.",
+      "contact_external_id": "ID do contato na origem. Sem ele, use contact_phone.",
+      "contact_phone": "Telefone do contato com +DDI, só para localizar o contato quando não houver ID. Não altera o cadastro.",
+      "troca_de_telefone": "Esta importação não muda telefone. Para trocar o número, importe Contatos com o mesmo external_id e o phone_e164 novo, escolhendo atualizar os contatos já existentes.",
+      "conversation_external_id": "ID da conversa: mensagens com o mesmo ID ficam juntas. Obrigatório.",
+      "deal_external_id": "ID da oportunidade na origem. Opcional.",
+      "body": "Texto da mensagem. Obrigatório.",
+      "direction": "inbound (recebida) ou outbound (enviada). Obrigatório.",
+      "sent_at": "Data e hora com fuso, como 2026-01-01T10:00:00-03:00. Obrigatório.",
+      "sender_name": "Nome de quem enviou. Opcional."
+    }
+  },
+  {
+    "external_id": "mensagem_001",
+    "contact_external_id": "contato_001",
+    "contact_phone": "",
+    "conversation_external_id": "conversa_001",
+    "deal_external_id": "",
+    "body": "Mensagem de exemplo",
+    "direction": "inbound",
+    "sent_at": "2026-01-01T10:00:00-03:00",
+    "sender_name": "Contato de exemplo"
+  },
+  {
+    "external_id": "mensagem_002",
+    "contact_external_id": "contato_001",
+    "contact_phone": "",
+    "conversation_external_id": "conversa_001",
+    "deal_external_id": "",
+    "body": "Resposta de exemplo",
+    "direction": "outbound",
+    "sent_at": "2026-01-01T10:05:00-03:00",
+    "sender_name": "Pessoa do time"
+  }
+]

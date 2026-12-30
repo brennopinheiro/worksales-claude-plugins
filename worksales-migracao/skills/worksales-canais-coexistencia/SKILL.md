@@ -68,6 +68,7 @@ Inventariar canais e comportamentos no início do projeto, definir a estratégia
 - `automation_draft_create` salva rascunho direto sem prévia: só chamar com pedido explícito.
 - Nenhum envio em e-mail ou WhatsApp antes de a lista de quem não quer receber mensagens estar na WorkSales. Como essa lista entra na WorkSales é a confirmar com o time WorkSales; não importe nem grave nada em massa pelo MCP.
 - Nesta frente não se exporta nem se importa histórico. Histórico só entra na etapa 5, pela tela, **depois dos contatos importados**: se alguém pedir antes, confira o gate `piloto_aprovado` no `estado_do_projeto.yaml` e, na aba `importacoes`, se os arquivos `03_contatos_parteNN.csv` já subiram; se faltar qualquer um, grave `pendente_do_cliente`: "aguardando etapa 5 (contatos importados)" e pare.
+- **Número trocado:** se o cliente trocou o número de alguém (ou vai trocar o da empresa), a conversa não muda telefone: o `contact_phone` das conversas só localiza o contato. Anote em `3_documentos/canais/inventario_canais.md` quem trocou de número; na etapa 5, a troca entra importando Contatos de novo com o mesmo `external_id` e o telefone novo, escolhendo atualizar os que já existem, antes de subir as conversas.
 
 ## Critérios de aceite (Definition of Done)
 - Cliente recebeu o resumo desta etapa em linguagem simples e sabe qual é o próximo passo.
