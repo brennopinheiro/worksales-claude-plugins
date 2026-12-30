@@ -38,12 +38,14 @@ Os modelos ficam em `assets/modelos-importacao/` desta skill. **Gere sempre com 
 
 Contatos e oportunidades também podem sair em JSON (`modelo-contacts.json` e `modelo-deals.json`), quando a importação da conta aceitar: regras em `references/formato-json.md`. O resto desta página vale para os dois formatos, salvo o que é só de planilha (separador, aspas, aba Importar, coluna extra e Mapeamento).
 
+**Regras do sistema de origem:** ao montar as planilhas, aplique as regras do sistema antigo em `worksales-migracao-setup/references/origem-por-chave.md`. Na Front: `BLOCKED` vira `opt_out` = `1`, `company` vazio, `currency` = `BRL`, `closed_at` aproximado pela última alteração do card fechado, o primeiro contato do card é o principal e as UTMs vão para os campos de origem que o cliente aprovou no de/para.
+
 **Formato do arquivo**
 - CSV em UTF-8, separador **ponto e vírgula** (`;`), todos os valores entre aspas duplas, uma linha de cabeçalho. Vazio é `""`.
 - Se entregar em Excel (.xlsx), os dados vão numa aba chamada **Importar**; só essa aba é selecionada na tela.
 - Datas em texto ISO com fuso: `2026-01-01T10:00:00-03:00`.
 - Telefone em `phone_e164`: `+55` + DDD + número (ex.: `+5511987654321`).
-- Valores: `amount` com ponto decimal (`1500.00`), `currency` = `BRL`. `status` = `open`, `won` ou `lost`.
+- Valores: `amount` com ponto decimal (`1500.00`), `currency` = `BRL`. `status` = `open`, `won` ou `lost`. Oportunidade sem valor na origem (ou valor zero) vai com `amount` vazio, nunca com um valor inventado ou médio; conta inteira sem valor (sistema antigo que não tinha o recurso) também segue, com `amount` vazio e um aviso de uma linha ao cliente.
 - `source_pipeline` e `source_stage` usam o **nome exato** do pipeline e da etapa já criados na WorkSales.
 - Em campos, `entidade` = `contato` ou `oportunidade`; listas em `opcoes`, `pipelines`, `etapas` e `obrigatorio_em` separadas por `; ` dentro da mesma célula.
 - **Identidade:** mantenha os mesmos `external_id` da origem em todas as planilhas relacionadas. É o que liga a oportunidade e a conversa ao contato certo.
